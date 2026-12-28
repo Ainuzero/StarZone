@@ -1,4 +1,6 @@
-[gd_scene load_steps=1 format=3]
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/mobile_hud.gd" id="1"]
 
 [node name="MobileHUD" type="CanvasLayer"]
 script = ExtResource("1")
@@ -15,8 +17,6 @@ mouse_filter = 2
 [node name="StatusPanel" type="PanelContainer" parent="SafeRoot"]
 layout_mode = 1
 anchors_preset = 10
-anchor_right = 0.0
-anchor_bottom = 0.0
 offset_left = 12.0
 offset_top = 12.0
 offset_right = 180.0
@@ -56,9 +56,7 @@ offset_top = -112.0
 offset_right = -16.0
 offset_bottom = -12.0
 grow_horizontal = 2
-grow_vertical = 0
 theme_override_constants/separation = 12
-alignment = 0
 
 [node name="Joystick" type="Control" parent="SafeRoot/BottomRow"]
 custom_minimum_size = Vector2(96, 96)
