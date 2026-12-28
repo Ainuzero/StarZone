@@ -10,7 +10,7 @@ func _ready() -> void:
  hud.crouch_pressed.connect(_on_crouch)
 
 func _on_attack() -> void:
- print("Star Zone: attack input")
+ player.play_action("unarmed_combo", 0.65)
 
 func _on_crouch() -> void:
  player.set_posture("crouch")
