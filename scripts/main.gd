@@ -14,3 +14,9 @@ func _on_attack() -> void:
 
 func _on_crouch() -> void:
  player.set_posture("crouch")
+
+func _unhandled_key_input(event: InputEvent) -> void:
+ if event is InputEventKey and event.pressed and not event.echo:
+  if event.keycode == KEY_ESCAPE or event.keycode == KEY_BACK:
+   get_viewport().set_input_as_handled()
+   get_tree().quit()
