@@ -16,6 +16,7 @@ var facing := Vector2.DOWN
 var mobile_vector := Vector2.ZERO
 var current_target: Node2D
 var posture := "stand"
+var action_lock_remaining := 0.0
 
 const CORE_ANIMS := ["idle_down","idle_up","idle_left","idle_right","walk_down","walk_up","walk_left","walk_right","crouch","jump","roll","open_stand","open_crouch"]
 const LIFE_ANIMS := ["sit","sit_cross_legged","eat_stand","eat_sit","crawl","prone","sleep","faint","dead"]
@@ -29,7 +30,8 @@ func _ready() -> void:
  camera.position_smoothing_speed = 7.0
  _update_weapon_socket()
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+ action_lock_remaining = maxf(0.0, action_lock_remaining - delta)
  var keyboard := Input.get_vector("move_left", "move_right", "move_up", "move_down")
  var input_vector := (keyboard + mobile_vector).limit_length()
  velocity = input_vector * move_speed
@@ -40,7 +42,8 @@ func _physics_process(_delta: float) -> void:
  global_position.x = clampf(global_position.x, room_bounds.position.x, room_bounds.end.x)
  global_position.y = clampf(global_position.y, room_bounds.position.y, room_bounds.end.y)
  _update_weapon_socket()
- _update_animation(input_vector)
+ if action_lock_remaining <= 0.0:
+  _update_animation(input_vector)
  queue_redraw()
 
 func set_mobile_vector(value: Vector2) -> void:
@@ -70,21 +73,24 @@ func _ensure_animation_slots() -> void:
   sprite.sprite_frames.set_animation_speed(anim, 8.0)
  sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
+func play_action(animation_name: String, duration: float = 0.7) -> void:
+ posture = animation_name
+ action_lock_remaining = duration
+ if sprite.sprite_frames and sprite.sprite_frames.has_animation(animation_name) and sprite.sprite_frames.get_frame_count(animation_name) > 0:
+  sprite.play(animation_name)
+
 func _update_weapon_socket() -> void:
  weapon_socket.position = facing * 13.0 + Vector2(0, -2)
  weapon_socket.rotation = facing.angle()
 
 func request_interaction() -> void:
- if is_instance_valid(current_target):
-  if current_target.has_method("interact"):
-   current_target.interact(self)
-  elif current_target.has_signal("interacted"):
-   current_target.emit_signal("interacted")
+ if is_instance_valid(current_target) and current_target.has_method("interact"):
+  current_target.interact(self)
  else:
   interaction_requested.emit()
 
 func set_posture(next_posture: String) -> void:
- posture = next_posture
+ play_action(next_posture, 1.0)
 
 func _on_area_entered(area: Area2D) -> void:
  if area.is_in_group("interactable"):
