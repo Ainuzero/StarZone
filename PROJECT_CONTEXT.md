@@ -1,0 +1,13 @@
+# Star Zone — Project Context
+- Version: v0.1 | Engine: Godot 4.x | Branch: main
+- Target: Android landscape; 640x360 logical viewport; stretch=canvas_items, aspect=expand.
+- Renderer: gl_compatibility; pixel art uses Nearest filtering and integer-friendly scaling.
+- Palette: deep space #071321, panel #101F30, steel #26394D, white #F1F5F9, red #DC2626, gold #F59E0B, cyan #38BDF8.
+- Character: Ryu, original Custom Chibi Sci-Fi; 48x48 frame target, transparent PNG, dark 1–2 px outline.
+- Outfit: white Normal Suit, red panel accents, gold collar/shoulder/buckle, short dark wolfcut.
+- Weapons are modular: empty-hand poses only; attach weapon scenes at WeaponSocket (Marker2D).
+- No Universal LPC. Wardrobe uses full outfits + palette swaps.
+- Vertical Slice: first ship interior (cockpit + crew quarters), mobile controls, interaction loop.
+- Folders: scenes/{ship,player,ui}, scripts/{autoload,player,ui}, assets/{sprites/characters,ui/icons,tilesets/ship}.
+- Character animation sheets planned: ryu_core_sheet.png, ryu_life_sheet.png, ryu_combat_sheet.png.
+- Status: scaffold + playable placeholder ship slice in progress; generated animation sheets pending AutoSprite credits.
