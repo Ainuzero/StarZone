@@ -64,8 +64,8 @@ anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 12.0
 offset_top = 12.0
-offset_right = 180.0
-offset_bottom = 86.0
+offset_right = 184.0
+offset_bottom = 94.0
 [node name="StatusMargin" type="MarginContainer" parent="SafeRoot/StatusPanel"]
 layout_mode = 1
 anchors_preset = 15
@@ -77,19 +77,37 @@ offset_right = -8.0
 offset_bottom = -5.0
 [node name="Vitals" type="VBoxContainer" parent="SafeRoot/StatusPanel/StatusMargin"]
 layout_mode = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = 1
 [node name="HP" type="Label" parent="SafeRoot/StatusPanel/StatusMargin/Vitals"]
 layout_mode = 2
-text = "HP 100"
+text = "HP"
 theme_override_colors/font_color = Color(0.95, 0.96, 0.98, 1)
+[node name="HPBar" type="ProgressBar" parent="SafeRoot/StatusPanel/StatusMargin/Vitals"]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+max_value = 100.0
+value = 100.0
+show_percentage = false
 [node name="O2" type="Label" parent="SafeRoot/StatusPanel/StatusMargin/Vitals"]
 layout_mode = 2
-text = "O2 100"
+text = "O2"
 theme_override_colors/font_color = Color(0.95, 0.96, 0.98, 1)
+[node name="O2Bar" type="ProgressBar" parent="SafeRoot/StatusPanel/StatusMargin/Vitals"]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+max_value = 100.0
+value = 100.0
+show_percentage = false
 [node name="Energy" type="Label" parent="SafeRoot/StatusPanel/StatusMargin/Vitals"]
 layout_mode = 2
-text = "ENERGY 100"
+text = "ENERGY"
 theme_override_colors/font_color = Color(0.95, 0.96, 0.98, 1)
+[node name="EnergyBar" type="ProgressBar" parent="SafeRoot/StatusPanel/StatusMargin/Vitals"]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+max_value = 100.0
+value = 100.0
+show_percentage = false
 [node name="BottomRow" type="HBoxContainer" parent="SafeRoot"]
 layout_mode = 1
 anchors_preset = 12
