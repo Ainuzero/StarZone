@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/mobile_hud.gd" id="1"]
 [sub_resource type="Gradient" id="PanelGradient"]
-colors = PackedColorArray(Color(0.035, 0.075, 0.12, 0.96), Color(0.06, 0.12, 0.19, 0.96))
+colors = PackedColorArray([Color(0.035, 0.075, 0.12, 0.96), Color(0.06, 0.12, 0.19, 0.96)])
 [sub_resource type="GradientTexture2D" id="PanelTexture"]
 gradient = SubResource("PanelGradient")
 width = 8
