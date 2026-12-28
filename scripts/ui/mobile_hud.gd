@@ -20,6 +20,7 @@ func _ready() -> void:
  crouch_button.pressed.connect(func(): crouch_pressed.emit(); _press_feedback(crouch_button))
  joystick.gui_input.connect(_on_joystick_input)
  joystick.draw.connect(_draw_joystick)
+ joystick.queue_redraw()
 
 func _apply_safe_area() -> void:
  var safe := DisplayServer.get_display_safe_area()
