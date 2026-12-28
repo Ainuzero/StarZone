@@ -32,6 +32,9 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
  action_lock_remaining = maxf(0.0, action_lock_remaining - delta)
+ if Input.is_action_just_pressed("interact"): request_interaction()
+ if Input.is_action_just_pressed("attack"): play_action("unarmed_combo", 0.65)
+ if Input.is_action_just_pressed("crouch"): set_posture("crouch")
  var keyboard := Input.get_vector("move_left", "move_right", "move_up", "move_down")
  var input_vector := (keyboard + mobile_vector).limit_length()
  velocity = input_vector * move_speed
