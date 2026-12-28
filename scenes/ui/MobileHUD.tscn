@@ -1,6 +1,45 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/mobile_hud.gd" id="1"]
+[sub_resource type="Gradient" id="PanelGradient"]
+colors = PackedColorArray(Color(0.035, 0.075, 0.12, 0.96), Color(0.06, 0.12, 0.19, 0.96))
+[sub_resource type="GradientTexture2D" id="PanelTexture"]
+gradient = SubResource("PanelGradient")
+width = 8
+height = 8
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
+bg_color = Color(0.07, 0.14, 0.22, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.22, 0.74, 0.97, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
+bg_color = Color(0.15, 0.3, 0.4, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.96, 0.62, 0.04, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+[sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
+bg_color = Color(0.08, 0.09, 0.12, 0.75)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.32, 0.38, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [node name="MobileHUD" type="CanvasLayer"]
 script = ExtResource("1")
@@ -12,7 +51,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-[node name="StatusPanel" type="PanelContainer" parent="SafeRoot"]
+[node name="StatusPanel" type="NinePatchRect" parent="SafeRoot"]
+texture = SubResource("PanelTexture")
+texture_filter = 1
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
 layout_mode = 1
 anchors_preset = 0
 anchor_right = 0.0
@@ -22,23 +67,29 @@ offset_top = 12.0
 offset_right = 180.0
 offset_bottom = 86.0
 [node name="StatusMargin" type="MarginContainer" parent="SafeRoot/StatusPanel"]
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 5
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = -8.0
+offset_bottom = -5.0
 [node name="Vitals" type="VBoxContainer" parent="SafeRoot/StatusPanel/StatusMargin"]
 layout_mode = 2
 theme_override_constants/separation = 2
 [node name="HP" type="Label" parent="SafeRoot/StatusPanel/StatusMargin/Vitals"]
 layout_mode = 2
 text = "HP 100"
+theme_override_colors/font_color = Color(0.95, 0.96, 0.98, 1)
 [node name="O2" type="Label" parent="SafeRoot/StatusPanel/StatusMargin/Vitals"]
 layout_mode = 2
 text = "O2 100"
+theme_override_colors/font_color = Color(0.95, 0.96, 0.98, 1)
 [node name="Energy" type="Label" parent="SafeRoot/StatusPanel/StatusMargin/Vitals"]
 layout_mode = 2
 text = "ENERGY 100"
+theme_override_colors/font_color = Color(0.95, 0.96, 0.98, 1)
 [node name="BottomRow" type="HBoxContainer" parent="SafeRoot"]
 layout_mode = 1
 anchors_preset = 12
@@ -65,11 +116,20 @@ theme_override_constants/separation = 8
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 text = "USE"
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+theme_override_styles/disabled = SubResource("ButtonDisabled")
 [node name="Attack" type="Button" parent="SafeRoot/BottomRow/ActionButtons"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 text = "ATK"
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+theme_override_styles/disabled = SubResource("ButtonDisabled")
 [node name="Crouch" type="Button" parent="SafeRoot/BottomRow/ActionButtons"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 text = "LOW"
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+theme_override_styles/disabled = SubResource("ButtonDisabled")
