@@ -44,7 +44,7 @@ func _draw_joystick() -> void:
  var center := joystick.size * 0.5
  joystick.draw_circle(center, 39.0, Color(0.05, 0.10, 0.17, 0.72))
  joystick.draw_arc(center, 39.0, 0, TAU, 32, Color("#64748B"), 2.0)
- joystick.draw_circle(center, 17.0, Color("#38BDF8", 0.65))
+ joystick.draw_circle(center, 17.0, Color(0.22, 0.74, 0.97, 0.65))
 
 func _press_feedback(button: Button) -> void:
  var tween := create_tween()
