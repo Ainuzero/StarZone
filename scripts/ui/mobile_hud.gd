@@ -37,9 +37,10 @@ func _on_joystick_input(event: InputEvent) -> void:
  if event is InputEventScreenTouch:
   if not event.pressed: move_vector_changed.emit(Vector2.ZERO)
  elif event is InputEventScreenDrag:
-  var center := joystick.size * 0.5
-  var v := (event.position - center) / maxf(joystick.size.x * 0.36, 1.0)
-  move_vector_changed.emit(v.limit_length())
+  var drag_event := event as InputEventScreenDrag
+  var center: Vector2 = joystick.size * 0.5
+  var vector: Vector2 = (drag_event.position - center) / maxf(joystick.size.x * 0.36, 1.0)
+  move_vector_changed.emit(vector.limit_length())
 
 func _draw_joystick() -> void:
  var center := joystick.size * 0.5
