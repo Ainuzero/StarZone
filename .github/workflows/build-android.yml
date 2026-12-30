@@ -1,4 +1,4 @@
-name: Star Zone Android Debug APK
+name: Star Zone Android Test APK
 
 on:
   push:
@@ -45,19 +45,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.4.1.stable"
+          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.8.stable"
           mkdir -p "$TEMPLATE_DIR" "$RUNNER_TEMP/godot" "$RUNNER_TEMP/templates"
-          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip" -o "$RUNNER_TEMP/godot.zip"
+          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip" -o "$RUNNER_TEMP/godot.zip"
           unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
-          sudo install "$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64" /usr/local/bin/godot
-          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_export_templates.tpz" -o "$RUNNER_TEMP/templates.tpz"
+          sudo install "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" /usr/local/bin/godot
+          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz" -o "$RUNNER_TEMP/templates.tpz"
           unzip -oq "$RUNNER_TEMP/templates.tpz" -d "$RUNNER_TEMP/templates"
           if [ -d "$RUNNER_TEMP/templates/templates" ]; then
             cp -a "$RUNNER_TEMP/templates/templates/." "$TEMPLATE_DIR/"
           else
             cp -a "$RUNNER_TEMP/templates/." "$TEMPLATE_DIR/"
           fi
-          printf '4.4.1.stable\n' > "$TEMPLATE_DIR/version.txt"
+          printf '4.8.stable\n' > "$TEMPLATE_DIR/version.txt"
           test -s "$TEMPLATE_DIR/android_debug.apk"
           godot --version
       - name: Configure Godot Android SDK paths
@@ -65,7 +65,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$HOME/.config/godot"
-          cat > "$HOME/.config/godot/editor_settings-4.4.tres" <<EOF
+          cat > "$HOME/.config/godot/editor_settings-4.8.tres" <<EOF
           [gd_resource type="EditorSettings" format=3]
           [resource]
           export/android/java_sdk_path = "$JAVA_HOME"
@@ -95,15 +95,15 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build
-          godot --headless --path . --verbose --export-debug "Android" "build/StarZone-debug.apk" 2>&1 | tee export.log
+          godot --headless --path . --verbose --export-debug "Android" "build/StarZone-test.apk" 2>&1 | tee export.log
           if grep -E "SCRIPT ERROR|Parse Error|ERROR:" export.log; then
             echo "::error::Godot Android export reported errors."
             exit 1
           fi
-          test -s build/StarZone-debug.apk
-          unzip -t build/StarZone-debug.apk
-          unzip -l build/StarZone-debug.apk | grep -q 'lib/arm64-v8a/'
-          ls -lh build/StarZone-debug.apk
+          test -s build/StarZone-test.apk
+          unzip -t build/StarZone-test.apk
+          unzip -l build/StarZone-test.apk | grep -q 'lib/arm64-v8a/'
+          ls -lh build/StarZone-test.apk
       - name: Move rolling latest tag to this successful build
         run: |
           set -euo pipefail
@@ -113,14 +113,14 @@ jobs:
         with:
           tag_name: latest
           target_commitish: ${{ github.sha }}
-          name: Star Zone — Latest Debug APK
+          name: Star Zone — Latest Test APK
           body: |
-            Automated Android ARM64 debug build from main.
+            Automated Android ARM64 test build from main.
             Commit: ${{ github.sha }}
             Replaced on every successful main build.
           prerelease: true
           make_latest: false
-          files: build/StarZone-debug.apk
+          files: build/StarZone-test.apk
           overwrite_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
