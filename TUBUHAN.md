@@ -3,7 +3,9 @@
 > Dokumen **inti** proyek. Tujuan: supaya orang lain (atau aku di sesi lain) bisa
 > lanjut mengembangkan tanpa harus bertanya ke pemilik ide lagi.
 >
-> **Status baseline saat ini:** `v0.0.3-dokumen` — belum ada kode game yang berjalan.
+> **Status baseline saat ini:** `v0.1.0` — proyek Godot ada (kandang kokpit + player
+> placeholder). Karakter belum diimpor (pipeline PixelForge/LPC belum terhubung),
+> build APK belum diuji.
 
 ---
 
@@ -111,7 +113,7 @@ Lihat diagram di chat (Denah Kapal Apollo 01) dan `GDD.md`.
 | **PixelForge** (generator karakter LPC, web) | ✅ berjalan & aset 15/15 termuat | `PixelForge/app/` (repo referensi lokalisasi) |
 | — Test otomatis (`tests/test.py`) | ⚠️ Playwright gagal pasang di sini | — |
 | **App debug "Star Zone Test" (Godot)** | ⚠️ konfigurasi siap, build **belum diuji** (Godot belum ada di mesin) | `game/`→`starzone_tmp/` |
-| **Repo GitHub** | ✅ ada & di-update | `Ainuzero/Star-Zone` (public) |
+| **Repo GitHub** | ✅ ada, commit lokal siap push | `Ainuzero/Star-Zone` (public) — push **tertunda**: butuh token/autentikasi |
 | `docs/spritebank_guide.md` | ✅ dokumentasi sprite bank | `docs/spritebank_guide.md` |
 | `nemotron-test/` (uji model AI, bukan game) | ⚠️ bukan bagian proyek game | `nemotron-test/` |
 
