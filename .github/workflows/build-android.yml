@@ -1,4 +1,4 @@
-name: Star Zone Android Debug APK
+name: Star Zone Android Test APK
 
 on:
   push:
@@ -113,20 +113,20 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build
-          godot --headless --path . --verbose --export-debug "Android" "build/StarZone-debug.apk" 2>&1 | tee export.log
+          godot --headless --path . --verbose --export-debug "Android" "build/StarZone-test.apk" 2>&1 | tee export.log
           if grep -E "SCRIPT ERROR|Parse Error|ERROR:" export.log; then
             echo "::error::Godot Android export reported errors."
             exit 1
           fi
-          test -s build/StarZone-debug.apk
-          unzip -t build/StarZone-debug.apk
-          unzip -l build/StarZone-debug.apk | grep -q 'lib/arm64-v8a/'
-          ls -lh build/StarZone-debug.apk
+          test -s build/StarZone-test.apk
+          unzip -t build/StarZone-test.apk
+          unzip -l build/StarZone-test.apk | grep -q 'lib/arm64-v8a/'
+          ls -lh build/StarZone-test.apk
       - name: Upload APK for manual testing
         uses: actions/upload-artifact@v4
         with:
-          name: StarZone-debug-apk
-          path: build/StarZone-debug.apk
+          name: StarZone-test-apk
+          path: build/StarZone-test.apk
           retention-days: 14
       - name: Move rolling latest tag to this successful build
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish_release)
@@ -139,14 +139,14 @@ jobs:
         with:
           tag_name: latest
           target_commitish: ${{ github.sha }}
-          name: Star Zone — Latest Debug APK
+          name: Star Zone — Latest Test APK
           body: |
             Automated Android ARM64 debug build from main.
             Commit: ${{ github.sha }}
             Replaced on every successful main build.
           prerelease: true
           make_latest: false
-          files: build/StarZone-debug.apk
+          files: build/StarZone-test.apk
           overwrite_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
