@@ -1,16 +1,18 @@
 extends CharacterBody2D
 class_name StarZonePlayer
 
+const Look := preload("res://scripts/player/look.gd")
+
 signal interaction_requested
 signal target_changed(target: Node2D)
 
 @export var move_speed := 115.0
-@export var room_bounds := Rect2(16, 16, 608, 328)
+var walkable: Callable
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var weapon_socket: Marker2D = $WeaponSocket
 @onready var detector: Area2D = $InteractionDetector
-@onready var camera: Camera2D = $Camera2D
+@onready var camera: ZoomCamera = $Camera2D
 
 var facing := Vector2.DOWN
 var mobile_vector := Vector2.ZERO
@@ -24,10 +26,9 @@ const COMBAT_ANIMS := ["unarmed_punch","unarmed_kick","unarmed_block","unarmed_c
 
 func _ready() -> void:
  _ensure_animation_slots()
+ _load_ryu(Look.sheet(false))
  detector.area_entered.connect(_on_area_entered)
  detector.area_exited.connect(_on_area_exited)
- camera.position_smoothing_enabled = true
- camera.position_smoothing_speed = 7.0
  _update_weapon_socket()
 
 func _physics_process(delta: float) -> void:
@@ -41,13 +42,13 @@ func _physics_process(delta: float) -> void:
  if input_vector.length_squared() > 0.01:
   facing = _cardinal(input_vector)
   posture = "stand"
- move_and_slide()
- global_position.x = clampf(global_position.x, room_bounds.position.x, room_bounds.end.x)
- global_position.y = clampf(global_position.y, room_bounds.position.y, room_bounds.end.y)
+ # Gerak per sumbu supaya bisa meluncur di sepanjang dinding.
+ for step in [Vector2(velocity.x * delta, 0), Vector2(0, velocity.y * delta)]:
+  if not walkable.is_valid() or walkable.call(position + step + Vector2(0, 14)):
+   position += step
  _update_weapon_socket()
  if action_lock_remaining <= 0.0:
   _update_animation(input_vector)
- queue_redraw()
 
 func set_mobile_vector(value: Vector2) -> void:
  mobile_vector = value.limit_length()
@@ -107,14 +108,29 @@ func _on_area_exited(area: Area2D) -> void:
   current_target = null
   target_changed.emit(null)
 
+func _load_ryu(sheet: Texture2D) -> void:
+ # Baris LPC 64x64: 0-3 jalan (atas, kiri, bawah, kanan), 4-7 diam.
+ var dirs := ["up", "left", "down", "right"]
+ for i in 4:
+  _fill("walk_" + dirs[i], sheet, i, 1, 9)
+  _fill("idle_" + dirs[i], sheet, i + 4, 0, 2)
+ sprite.sprite_frames.set_animation_speed("walk_down", 10.0)
+ for i in 4:
+  sprite.sprite_frames.set_animation_speed("idle_" + dirs[i], 2.0)
+ sprite.position = Vector2(0, -12)
+ sprite.play("idle_down")
+
+func _fill(anim: String, sheet: Texture2D, row: int, first: int, last: int) -> void:
+ sprite.sprite_frames.clear(anim)
+ for col in range(first, last):
+  var frame := AtlasTexture.new()
+  frame.atlas = sheet
+  frame.region = Rect2(col * 64, row * 64, 64, 64)
+  sprite.sprite_frames.add_frame(anim, frame)
+
+func set_eva(on: bool) -> void:
+ _load_ryu(Look.sheet(on))
+
 func _draw() -> void:
- # Procedural stand-in until the 48x48 animation atlas is imported.
- draw_rect(Rect2(-8, -2, 16, 13), Color("#F1F5F9"))
- draw_rect(Rect2(-9, -1, 18, 14), Color("#172536"), false, 1.0)
- draw_rect(Rect2(-7, -17, 14, 13), Color("#F1F5F9"))
- draw_rect(Rect2(-8, -18, 16, 14), Color("#172536"), false, 1.0)
- draw_rect(Rect2(-7, -19, 14, 4), Color("#202A39"))
- draw_rect(Rect2(-6, -5, 12, 3), Color("#DC2626"))
- draw_rect(Rect2(-3, -2, 6, 3), Color("#F59E0B"))
- draw_rect(Rect2(-7, 11, 5, 6), Color("#334155"))
- draw_rect(Rect2(2, 11, 5, 6), Color("#334155"))
+ draw_set_transform(Vector2(0, 16), 0.0, Vector2(1.0, 0.4))
+ draw_circle(Vector2.ZERO, 12.0, Color(0, 0, 0, 0.45))

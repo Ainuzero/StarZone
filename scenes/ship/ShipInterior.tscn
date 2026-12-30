@@ -1,93 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="1_player"]
-[ext_resource type="Script" path="res://scripts/ship/interactable.gd" id="2_interact"]
-[ext_resource type="Script" path="res://scripts/ship/floor_grid.gd" id="3_grid"]
-
-[sub_resource type="RectangleShape2D" id="WallShape"]
-size = Vector2(640, 16)
-[sub_resource type="CircleShape2D" id="ConsoleArea"]
-radius = 34.0
-[sub_resource type="CircleShape2D" id="BedArea"]
-radius = 34.0
-[sub_resource type="CircleShape2D" id="AirlockArea"]
-radius = 34.0
+[ext_resource type="Script" path="res://scripts/ship/ship.gd" id="2_ship"]
 
 [node name="ShipInterior" type="Node2D"]
-[node name="Floor" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
-color = Color(0.035, 0.075, 0.12, 1)
-[node name="FloorGrid" type="Node2D" parent="."]
-script = ExtResource("3_grid")
-
-[node name="TopWall" type="StaticBody2D" parent="."]
-position = Vector2(320, 4)
-collision_layer = 1
-collision_mask = 0
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall"]
-shape = SubResource("WallShape")
-[node name="BottomWall" type="StaticBody2D" parent="."]
-position = Vector2(320, 356)
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall"]
-shape = SubResource("WallShape")
-[node name="LeftWall" type="StaticBody2D" parent="."]
-position = Vector2(4, 180)
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
-shape = SubResource("WallShape")
-rotation = 1.5708
-[node name="RightWall" type="StaticBody2D" parent="."]
-position = Vector2(636, 180)
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
-shape = SubResource("WallShape")
-rotation = 1.5708
-
-[node name="CockpitConsole" type="Area2D" parent="."]
-position = Vector2(510, 92)
-collision_layer = 2
-collision_mask = 0
-script = ExtResource("2_interact")
-display_name = "Cockpit Console"
-accent = Color(0.22, 0.74, 0.97, 1)
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CockpitConsole"]
-shape = SubResource("ConsoleArea")
-[node name="Label" type="Label" parent="CockpitConsole"]
-offset_left = -48.0
-offset_top = 20.0
-offset_right = 70.0
-offset_bottom = 42.0
-text = "COCKPIT"
-
-[node name="MedPod" type="Area2D" parent="."]
-position = Vector2(145, 105)
-collision_layer = 2
-collision_mask = 0
-script = ExtResource("2_interact")
-display_name = "Crew Med-Pod"
-accent = Color(0.96, 0.62, 0.04, 1)
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MedPod"]
-shape = SubResource("BedArea")
-[node name="Label" type="Label" parent="MedPod"]
-offset_left = -44.0
-offset_top = 20.0
-offset_right = 64.0
-offset_bottom = 42.0
-text = "MED-POD"
-
-[node name="AirlockDoor" type="Area2D" parent="."]
-position = Vector2(510, 270)
-collision_layer = 2
-collision_mask = 0
-script = ExtResource("2_interact")
-display_name = "Airlock Door"
-accent = Color(0.86, 0.15, 0.15, 1)
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AirlockDoor"]
-shape = SubResource("AirlockArea")
-[node name="Label" type="Label" parent="AirlockDoor"]
-offset_left = -42.0
-offset_top = 20.0
-offset_right = 62.0
-offset_bottom = 42.0
-text = "AIRLOCK"
+script = ExtResource("2_ship")
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
-position = Vector2(320, 180)
+position = Vector2(1287, 560)

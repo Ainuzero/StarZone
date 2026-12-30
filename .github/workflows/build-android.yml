@@ -1,9 +1,14 @@
-name: Star Zone Android Test APK
+name: Star Zone Android Debug APK
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Perbarui rilis 'latest' juga"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -71,12 +76,18 @@ jobs:
           export/android/java_sdk_path = "$JAVA_HOME"
           export/android/android_sdk_path = "$ANDROID_HOME"
           EOF
-      - name: Generate temporary Android debug signing key
+      - name: Prepare Android debug signing key
         shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
         run: |
           set -euo pipefail
           mkdir -p "$HOME/.android"
-          keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$HOME/.android/debug.keystore"
+          else
+            keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
@@ -90,37 +101,52 @@ jobs:
             exit 1
           fi
           echo "Godot import completed."
+      - name: Run game tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "== tests/test_npc.gd"; timeout -k 10 300 godot --headless --path . -s tests/test_npc.gd
+          echo "== tests/test_game.gd"; timeout -k 10 300 godot --headless --path . -s tests/test_game.gd
+          echo "== tests/test_v03.gd"; timeout -k 10 300 godot --headless --path . -s tests/test_v03.gd
       - name: Export Android debug APK (ARM64)
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p build
-          godot --headless --path . --verbose --export-debug "Android" "build/StarZone-test.apk" 2>&1 | tee export.log
+          godot --headless --path . --verbose --export-debug "Android" "build/StarZone-debug.apk" 2>&1 | tee export.log
           if grep -E "SCRIPT ERROR|Parse Error|ERROR:" export.log; then
             echo "::error::Godot Android export reported errors."
             exit 1
           fi
-          test -s build/StarZone-test.apk
-          unzip -t build/StarZone-test.apk
-          unzip -l build/StarZone-test.apk | grep -q 'lib/arm64-v8a/'
-          ls -lh build/StarZone-test.apk
+          test -s build/StarZone-debug.apk
+          unzip -t build/StarZone-debug.apk
+          unzip -l build/StarZone-debug.apk | grep -q 'lib/arm64-v8a/'
+          ls -lh build/StarZone-debug.apk
+      - name: Upload APK for manual testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: StarZone-debug-apk
+          path: build/StarZone-debug.apk
+          retention-days: 14
       - name: Move rolling latest tag to this successful build
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish_release)
         run: |
           set -euo pipefail
           git push --force origin "${GITHUB_SHA}:refs/tags/latest"
       - name: Publish rolling GitHub Release
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish_release)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
           target_commitish: ${{ github.sha }}
-          name: Star Zone — Latest Test APK
+          name: Star Zone — Latest Debug APK
           body: |
-            Automated Android ARM64 test build from main.
+            Automated Android ARM64 debug build from main.
             Commit: ${{ github.sha }}
             Replaced on every successful main build.
           prerelease: true
           make_latest: false
-          files: build/StarZone-test.apk
+          files: build/StarZone-debug.apk
           overwrite_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

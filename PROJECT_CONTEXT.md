@@ -17,3 +17,6 @@
   (LPC sheets; 64x64 source). Generated animation sheets pending AutoSprite credits.
 - Status: scaffold + playable placeholder ship slice in progress; karakter dihasilkan via PixelForge.
   Sheet animasi karakter LPC dipakai saat atlas diimpor; placeholder prosedural sementara.
+
+## v0.3.0
+Zoom kapal/planet, ruang kebun, lemari Ryu, rakit pod. Rincian dan status uji: `PROMPT-lanjutan.md`.

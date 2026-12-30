@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/camera/zoom_camera.gd" id="2"]
 
 [sub_resource type="RectangleShape2D" id="BodyShape"]
 size = Vector2(13, 18)
@@ -25,12 +26,7 @@ position = Vector2(0, 6)
 shape = SubResource("BodyShape")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position_smoothing_enabled = true
-position_smoothing_speed = 7.0
-limit_left = 0
-limit_top = 0
-limit_right = 640
-limit_bottom = 360
+script = ExtResource("2")
 
 [node name="InteractionDetector" type="Area2D" parent="."]
 collision_layer = 0
