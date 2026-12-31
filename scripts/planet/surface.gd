@@ -20,6 +20,8 @@ var hud: StarZoneMobileHUD
 
 func _ready() -> void:
 	planet = PlanetGen.make(int(GameState.data.planet))
+	if str(GameState.data.get("planet_name", "")) != "":
+		planet.name = GameState.data.planet_name
 	var ground := Sprite2D.new()
 	ground.texture = load("res://assets/env/ground_%s.png" % planet.biome)
 	ground.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
@@ -36,6 +38,7 @@ func _ready() -> void:
 		dialog.open("Pod", "Kembali ke Apollo 01?", [["Kembali", go_home], ["Rakit pod", open_pod_builder]]))
 	_place_pod()
 	_scatter()
+	_decorate()
 	player = preload("res://scenes/player/Player.tscn").instantiate()
 	player.position = Vector2(LANDER.x, _pod_block.end.y + 56.0)
 	world.add_child(player)
@@ -167,3 +170,17 @@ func _process(delta: float) -> void:
 			set_process(false)
 			go_home()
 	hud.set_status(d.energy, d.o2, "%s · kristal %d" % [planet.name, int(d.crystal)])
+
+## Hiasan bioma, selalu sama untuk planet yang sama.
+func _decorate() -> void:
+	var r := RandomNumberGenerator.new()
+	r.seed = int(planet.seed) + 999
+	for i in 40:
+		var at := Vector2(r.randf_range(50, SIZE.x - 50), r.randf_range(120, SIZE.y - 30)).round()
+		var path := "res://assets/env/deco_%s_%d.png" % [planet.biome, r.randi() % 4]
+		if at.distance_to(LANDER) < 220.0 or not ResourceLoader.exists(path):
+			continue
+		if world.get_children().any(func(n): return n is Node2D and n.position.distance_to(at) < 66.0):
+			continue
+		_prop(path, at)
+		blocks.append(Rect2(at + Vector2(-14, -14), Vector2(28, 16)))

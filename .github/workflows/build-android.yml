@@ -108,6 +108,7 @@ jobs:
           echo "== tests/test_npc.gd"; timeout -k 10 300 godot --headless --path . -s tests/test_npc.gd
           echo "== tests/test_game.gd"; timeout -k 10 300 godot --headless --path . -s tests/test_game.gd
           echo "== tests/test_v03.gd"; timeout -k 10 300 godot --headless --path . -s tests/test_v03.gd
+          echo "== tests/test_v08.gd"; timeout -k 10 300 godot --headless --path . -s tests/test_v08.gd
       - name: Export Android debug APK (ARM64)
         shell: bash
         run: |

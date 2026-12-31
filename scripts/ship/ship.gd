@@ -9,7 +9,7 @@ const DATA := "res://assets/ship/parts/parts.json"
 const SAVE := "user://layout_v3.json"
 const LAYER := {"floor": -3, "wall": -2, "door": -1, "furn": 0}
 var parts := {}
-var layout: Array = []  # [[nama, x, y], ...]
+var layout: Array = []  # [[nama, x, y, balik?], ...]  balik: 1 mendatar, 2 tegak, 3 keduanya
 var default_layout: Array = []
 var inside: Array[Rect2] = []
 var nodes: Array[Node2D] = []  # sejajar dengan layout
@@ -103,7 +103,7 @@ func load_layout() -> void:
 	if FileAccess.file_exists(SAVE):
 		var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE))
 		if saved is Array:
-			layout = saved.filter(func(p): return p is Array and p.size() == 3 and parts.has(p[0]))
+			layout = saved.filter(func(p): return p is Array and p.size() >= 3 and parts.has(p[0]))
 
 func save_layout() -> void:
 	var f := FileAccess.open(SAVE, FileAccess.WRITE)
@@ -113,6 +113,9 @@ func save_layout() -> void:
 func piece_rect(i: int) -> Rect2:
 	var p: Dictionary = parts[layout[i][0]]
 	return Rect2(layout[i][1], layout[i][2], p.w, p.h)
+
+func flip_of(i: int) -> int:
+	return int(layout[i][3]) if layout[i].size() > 3 else 0
 
 func rebuild() -> void:
 	for n in nodes + _extra:
@@ -127,6 +130,7 @@ func rebuild() -> void:
 	for i in layout.size():
 		var p: Dictionary = parts[layout[i][0]]
 		var r := piece_rect(i)
+		var flip := flip_of(i)
 		var n: Node2D
 		if p.kind == "door":
 			n = preload("res://scripts/ship/door.gd").new()
@@ -134,19 +138,27 @@ func rebuild() -> void:
 			n.theme = p.theme
 			n.kind = p.door
 			n.vertical = p.vertical
+			n.scale = Vector2(-1.0 if flip & 1 else 1.0, -1.0 if flip & 2 else 1.0)
 		else:
 			var s := Sprite2D.new()
 			s.texture = load("res://assets/ship/parts/%s.png" % layout[i][0])
 			s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 			s.position = Vector2(r.get_center().x, r.end.y - 14.0)
 			s.offset = Vector2(0, 14.0 - r.size.y * 0.5)
+			s.flip_h = flip & 1 != 0
+			s.flip_v = flip & 2 != 0
 			n = s
 		n.z_index = LAYER[p.kind]
 		add_child(n)
 		nodes.append(n)
 		for f in [p.foot, p.get("foot2", [0, 0, 0, 0])]:
 			if f[2] > 0 and f[3] > 0:
-				_solid.append(Rect2(r.position + Vector2(f[0], f[1]), Vector2(f[2], f[3])))
+				var at := Vector2(f[0], f[1])
+				if flip & 1:
+					at.x = p.w - f[0] - f[2]
+				if flip & 2:
+					at.y = p.h - f[1] - f[3]
+				_solid.append(Rect2(r.position + at, Vector2(f[2], f[3])))
 		if p.action != "":
 			_add_spot(p.action, Vector2(r.get_center().x, r.get_center().y - 14.0 if p.action == "Deploy Pad" else r.end.y - 22.0))
 

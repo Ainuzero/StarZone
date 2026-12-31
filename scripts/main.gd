@@ -4,6 +4,8 @@ const Dialog := preload("res://scripts/ui/dialog.gd")
 const Wardrobe := preload("res://scripts/ui/wardrobe.gd")
 const PodBuilder := preload("res://scripts/ui/pod_builder.gd")
 const PlanetGen := preload("res://scripts/planet/planet_gen.gd")
+const GalaxyMap := preload("res://scripts/ui/galaxy_map.gd")
+const Flight := preload("res://scripts/ui/flight.gd")
 
 @onready var player: StarZonePlayer = $ShipInterior/Player
 @onready var hud: StarZoneMobileHUD = $MobileHUD
@@ -99,13 +101,28 @@ func sleep() -> void:
 	GameState.new_day()
 
 func show_scan() -> void:
-	var actions := []
-	for i in 3:
-		var p := PlanetGen.make(int(crew.state.day) * 10 + i)
-		actions.append(["%s (%s)" % [p.name, p.biome], set_course.bind(p.seed)])
-	dialog.open("Pemindai Kokpit", "Pilih tujuan auto-pilot:", actions)
+	var map := GalaxyMap.new()
+	map.player = player
+	map.travel.connect(fly)
+	add_child(map)
+
+func fly(dest: Dictionary) -> void:
+	var f := Flight.new()
+	f.dest = dest
+	f.player = player
+	f.finished.connect(arrive.bind(dest))
+	add_child(f)
+
+func arrive(dest: Dictionary) -> void:
+	GameState.data["loc"] = dest.path.slice(0, 3)
+	GameState.data["planet_name"] = dest.name
+	GameState.data.planet = dest.seed
+	GameState.data.mined = []
+	GameState.save_game()
+	dialog.open("Auto-Pilot", "Tiba di atmosfer %s. Pakai baju EVA, lalu ke Airlock." % dest.name)
 
 func set_course(planet_seed: int) -> void:
+	GameState.data["planet_name"] = ""
 	GameState.data.planet = planet_seed
 	GameState.save_game()
 	var p := PlanetGen.make(planet_seed)
@@ -119,6 +136,8 @@ func show_airlock() -> void:
 		dialog.open("Airlock", "Pakai baju EVA dulu (Lemari baju EVA di Pantry).", [["Rakit pod", open_pod_builder]])
 	else:
 		var p := PlanetGen.make(int(d.planet))
+		if str(d.get("planet_name", "")) != "":
+			p.name = d.planet_name
 		dialog.open("Airlock", "Turun ke %s?" % p.name, [["Mendarat", func():
 			get_tree().change_scene_to_file.call_deferred("res://scenes/Planet.tscn")], ["Rakit pod", open_pod_builder]])
 
