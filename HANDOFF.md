@@ -3,6 +3,8 @@ Repo `Ainuzero/StarZone`, branch `main`. Godot 4.8, GDScript, gl_compatibility, 
 Preview: `docs/preview_v0.9.0.png`.
 APK: https://github.com/Ainuzero/StarZone/releases/download/latest/StarZone-test.apk
 
+- Prompt pembuatan aset: `docs/PROMPT-asset.md` + `docs/referensi_gaya_aset.png`.
+
 ## Selesai di v0.9.0
 - Editor pesawat: `scripts/ui/dpad.gd` menggantikan joystick. Ketuk = geser 2 px; tahan = terus, makin cepat.
   Magnet ON menarik saat ketukan mendekati garis bantu (<= 6 px).
