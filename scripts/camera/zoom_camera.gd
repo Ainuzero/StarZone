@@ -148,5 +148,9 @@ func _build_buttons() -> void:
 		b.add_theme_font_size_override("font_size", 12)
 		b.pressed.connect(def[1])
 		b.add_to_group("no_pinch")
+		if def[0] == "LIHAT":
+			b.text = ""
+			preload("res://scripts/ui/cozy.gd").icon(b, "lihat", 26)
+			b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		box.add_child(b)
 		_buttons.append(b)

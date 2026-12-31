@@ -6,6 +6,7 @@ const DEFAULT := {"energy": 100.0, "o2": 100.0, "food": 2, "crystal": 0, "cell":
 var data: Dictionary = DEFAULT.duplicate(true)
 
 func _ready() -> void:
+	preload("res://scripts/ui/cozy.gd").apply()
 	load_game()
 
 func load_game() -> void:

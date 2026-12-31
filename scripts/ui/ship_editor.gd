@@ -22,6 +22,7 @@ func _ready() -> void:
 	layer = 3
 	_open = _button("EDIT PESAWAT", enter)
 	_open.position = Vector2(10, 100)
+	preload("res://scripts/ui/cozy.gd").icon(_open, "edit", 16)
 	add_child(_open)
 	_bar.position = Vector2(8, 6)
 	_bar.visible = false
