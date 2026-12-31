@@ -43,6 +43,10 @@ func _on_spot(spot: String) -> void:
 	match spot:
 		"Cockpit Console":
 			show_scan()
+		"Star Map":
+			show_scan()
+		"Main Hatch":
+			dialog.open("Pintu Pesawat", "Pendaratan pesawat utama belum tersedia. Gunakan pad deploy.")
 		"Ryu Bed":
 			dialog.open("Kamar Ryu", "Tidur sampai besok?", [["Tidur", sleep]])
 		"Crew Bed":

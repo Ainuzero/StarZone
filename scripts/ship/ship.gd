@@ -6,7 +6,7 @@ signal spot_used(action: String)
 const SHELL := preload("res://assets/ship/apollo01_shell.png")
 const EXTERIOR := preload("res://assets/ship/apollo01_exterior.png")
 const DATA := "res://assets/ship/parts/parts.json"
-const SAVE := "user://layout_v2.json"
+const SAVE := "user://layout_v3.json"
 const LAYER := {"floor": -3, "wall": -2, "door": -1, "furn": 0}
 var parts := {}
 var layout: Array = []  # [[nama, x, y], ...]

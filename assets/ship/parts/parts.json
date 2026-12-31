@@ -857,16 +857,16 @@
   },
   "hatch": {
    "kind": "furn",
-   "label": "Palka darurat",
-   "action": "",
+   "label": "Pintu pesawat utama",
+   "action": "Main Hatch",
    "foot": [
-    0,
-    0,
+    -16,
+    36,
     112,
     30
    ],
-   "w": 112,
-   "h": 30
+   "w": 80,
+   "h": 66
   },
   "planter": {
    "kind": "furn",
@@ -1082,12 +1082,12 @@
    "action": "Cockpit Console",
    "foot": [
     0,
-    32,
-    68,
-    75
+    30,
+    130,
+    60
    ],
-   "w": 68,
-   "h": 107
+   "w": 130,
+   "h": 90
   },
   "cabinet": {
    "kind": "furn",
@@ -1192,6 +1192,383 @@
    ],
    "w": 72,
    "h": 63
+  },
+  "starmap": {
+   "kind": "furn",
+   "label": "Peta bintang",
+   "action": "Star Map",
+   "foot": [
+    0,
+    38,
+    90,
+    38
+   ],
+   "w": 90,
+   "h": 76
+  },
+  "ramp": {
+   "kind": "furn",
+   "label": "Pintu rampa",
+   "action": "",
+   "foot": [
+    0,
+    65,
+    90,
+    65
+   ],
+   "w": 90,
+   "h": 130
+  },
+  "hatchopen": {
+   "kind": "furn",
+   "label": "Pintu pesawat terbuka",
+   "action": "",
+   "foot": [
+    0,
+    54,
+    100,
+    54
+   ],
+   "w": 100,
+   "h": 108
+  },
+  "ladder": {
+   "kind": "furn",
+   "label": "Tangga turun",
+   "action": "",
+   "foot": [
+    0,
+    29,
+    60,
+    29
+   ],
+   "w": 60,
+   "h": 58
+  },
+  "container": {
+   "kind": "furn",
+   "label": "Peti kargo",
+   "action": "",
+   "foot": [
+    0,
+    40,
+    110,
+    40
+   ],
+   "w": 110,
+   "h": 80
+  },
+  "cargorack": {
+   "kind": "furn",
+   "label": "Rak modular",
+   "action": "",
+   "foot": [
+    0,
+    45,
+    100,
+    45
+   ],
+   "w": 100,
+   "h": 90
+  },
+  "bigcabinet": {
+   "kind": "furn",
+   "label": "Lemari industri",
+   "action": "",
+   "foot": [
+    0,
+    43,
+    62,
+    43
+   ],
+   "w": 62,
+   "h": 86
+  },
+  "cargostack": {
+   "kind": "furn",
+   "label": "Tumpukan kargo",
+   "action": "",
+   "foot": [
+    0,
+    35,
+    80,
+    35
+   ],
+   "w": 80,
+   "h": 70
+  },
+  "gasrack": {
+   "kind": "furn",
+   "label": "Rak gas",
+   "action": "",
+   "foot": [
+    0,
+    41,
+    62,
+    41
+   ],
+   "w": 62,
+   "h": 82
+  },
+  "bar": {
+   "kind": "furn",
+   "label": "Konter bar",
+   "action": "",
+   "foot": [
+    0,
+    50,
+    150,
+    50
+   ],
+   "w": 150,
+   "h": 100
+  },
+  "fridge": {
+   "kind": "furn",
+   "label": "Kulkas",
+   "action": "",
+   "foot": [
+    0,
+    45,
+    54,
+    45
+   ],
+   "w": 54,
+   "h": 90
+  },
+  "coffee": {
+   "kind": "furn",
+   "label": "Mesin kopi",
+   "action": "",
+   "foot": [
+    0,
+    38,
+    56,
+    38
+   ],
+   "w": 56,
+   "h": 76
+  },
+  "galleysink": {
+   "kind": "furn",
+   "label": "Wastafel dapur",
+   "action": "",
+   "foot": [
+    0,
+    41,
+    68,
+    41
+   ],
+   "w": 68,
+   "h": 82
+  },
+  "barshelf": {
+   "kind": "furn",
+   "label": "Rak minuman",
+   "action": "",
+   "foot": [
+    0,
+    44,
+    76,
+    44
+   ],
+   "w": 76,
+   "h": 88
+  },
+  "sofa": {
+   "kind": "furn",
+   "label": "Sofa",
+   "action": "",
+   "foot": [
+    0,
+    35,
+    130,
+    35
+   ],
+   "w": 130,
+   "h": 70
+  },
+  "coffeetable": {
+   "kind": "furn",
+   "label": "Meja kopi",
+   "action": "",
+   "foot": [
+    0,
+    29,
+    80,
+    29
+   ],
+   "w": 80,
+   "h": 58
+  },
+  "armchair": {
+   "kind": "furn",
+   "label": "Kursi santai",
+   "action": "",
+   "foot": [
+    0,
+    38,
+    60,
+    38
+   ],
+   "w": 60,
+   "h": 76
+  },
+  "dispenser": {
+   "kind": "furn",
+   "label": "Dispenser makanan",
+   "action": "",
+   "foot": [
+    0,
+    45,
+    58,
+    45
+   ],
+   "w": 58,
+   "h": 90
+  },
+  "chair": {
+   "kind": "furn",
+   "label": "Kursi putar",
+   "action": "",
+   "foot": [
+    0,
+    38,
+    50,
+    38
+   ],
+   "w": 50,
+   "h": 76
+  },
+  "bookshelf": {
+   "kind": "furn",
+   "label": "Rak buku",
+   "action": "",
+   "foot": [
+    0,
+    43,
+    64,
+    43
+   ],
+   "w": 64,
+   "h": 86
+  },
+  "nightstand": {
+   "kind": "furn",
+   "label": "Meja samping",
+   "action": "",
+   "foot": [
+    0,
+    35,
+    54,
+    35
+   ],
+   "w": 54,
+   "h": 70
+  },
+  "footlocker": {
+   "kind": "furn",
+   "label": "Peti barang",
+   "action": "",
+   "foot": [
+    0,
+    33,
+    76,
+    33
+   ],
+   "w": 76,
+   "h": 66
+  },
+  "showerpod": {
+   "kind": "furn",
+   "label": "Bilik mandi",
+   "action": "",
+   "foot": [
+    0,
+    50,
+    70,
+    50
+   ],
+   "w": 70,
+   "h": 100
+  },
+  "vactoilet": {
+   "kind": "furn",
+   "label": "Toilet vakum",
+   "action": "",
+   "foot": [
+    0,
+    38,
+    80,
+    38
+   ],
+   "w": 80,
+   "h": 76
+  },
+  "washbasin": {
+   "kind": "furn",
+   "label": "Wastafel cermin",
+   "action": "",
+   "foot": [
+    0,
+    43,
+    56,
+    43
+   ],
+   "w": 56,
+   "h": 86
+  },
+  "medcab": {
+   "kind": "furn",
+   "label": "Lemari obat",
+   "action": "",
+   "foot": [
+    0,
+    41,
+    58,
+    41
+   ],
+   "w": 58,
+   "h": 82
+  },
+  "towel": {
+   "kind": "furn",
+   "label": "Rak handuk",
+   "action": "",
+   "foot": [
+    0,
+    40,
+    62,
+    40
+   ],
+   "w": 62,
+   "h": 80
+  },
+  "washer": {
+   "kind": "furn",
+   "label": "Mesin cuci",
+   "action": "",
+   "foot": [
+    0,
+    41,
+    58,
+    41
+   ],
+   "w": 58,
+   "h": 82
+  },
+  "thruster": {
+   "kind": "furn",
+   "label": "Nosel pendorong",
+   "action": "",
+   "foot": [
+    0,
+    38,
+    90,
+    38
+   ],
+   "w": 90,
+   "h": 76
   }
  },
  "layout": [
@@ -1677,8 +2054,8 @@
   ],
   [
    "hatch",
-   1610,
-   908
+   1626,
+   872
   ],
   [
    "planter",
@@ -1777,7 +2154,7 @@
   ],
   [
    "mapconsole",
-   2077,
+   2050,
    500
   ],
   [
@@ -1819,6 +2196,11 @@
    "chest",
    2035,
    667
+  ],
+  [
+   "starmap",
+   1960,
+   590
   ]
  ],
  "inside": [
