@@ -11,3 +11,7 @@ Riset, pelajari, kerjakan. Lihat PROMPT-lanjutan.md. Di akhir: preview, handoff,
 https://github.com/Ainuzero/StarZone/releases/download/latest/StarZone-test.apk, zip proyek lengkap, prompt artifact, dan ketentuan ini.
 ## Prompt artifact
 Buat preview interaktif Star Zone v0.4.0 (Indonesia, ramah ponsel): pesawat Apollo 01 dari assets/ship/parts/parts.json, bisa seret, hapus, bongkar semua, dan kembali ke denah awal.
+
+## v0.4.1 — set dinding dan pintu
+- `tools/make_walls.py` -> `assets/ship/walls/{lobi,tidur,mandi,mesin}`: dinding datar/tegak, tiang, kusen, pintu geser/besar/kecil (4 bingkai buka). Preview `docs/preview-dinding.png`.
+- Belum dipasang ke game (menunggu persetujuan tampilan).
