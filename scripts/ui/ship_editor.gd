@@ -8,7 +8,13 @@ var active := false
 var selected := -1
 var _open := Button.new()
 var _bar := VBoxContainer.new()
-var _palette := ScrollContainer.new()
+var _dock := PanelContainer.new()
+var _tabs := HBoxContainer.new()
+var _items := HBoxContainer.new()
+var _items_scroll: ScrollContainer
+var _cat := "Kamar"
+var _rotate: Button
+const CATS := ["Kamar", "Mandi", "Dapur", "Santai", "Gudang", "Mesin", "Kokpit", "Akses", "Tembok", "Pintu", "Lantai", "Lain"]
 var _info := Label.new()
 var _mark := Node2D.new()
 var _drag := false
@@ -29,7 +35,9 @@ func _ready() -> void:
 	add_child(_bar)
 	var row := HBoxContainer.new()
 	_bar.add_child(row)
-	row.add_child(_button("Pasang", func(): _palette.visible = not _palette.visible))
+	row.add_child(_button("Pasang", func(): _dock.visible = not _dock.visible))
+	_rotate = _button("Putar", rotate_selected)
+	row.add_child(_rotate)
 	row.add_child(_button("Hapus", remove_selected))
 	_wipe = _button("Bongkar semua", _ask_wipe)
 	row.add_child(_wipe)
@@ -39,26 +47,88 @@ func _ready() -> void:
 	_info.add_theme_constant_override("outline_size", 4)
 	_info.add_theme_color_override("font_outline_color", Color("#071321"))
 	_bar.add_child(_info)
-	_palette.custom_minimum_size = Vector2(620, 70)
-	_palette.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_palette.add_to_group("no_pinch")
-	_palette.visible = false
-	_bar.add_child(_palette)
-	var items := HBoxContainer.new()
-	_palette.add_child(items)
-	for name in ship.parts:
-		var b := _button("", add_piece.bind(name))
-		b.icon = load("res://assets/ship/parts/%s.png" % name) if ship.parts[name].kind != "door" else null
-		b.text = "Pintu" if ship.parts[name].kind == "door" else ""
-		b.expand_icon = true
-		b.tooltip_text = ship.parts[name].label
-		b.custom_minimum_size = Vector2(56, 56)
-		items.add_child(b)
+	_build_dock()
 	_mark.z_index = 90
 	_mark.draw.connect(func():
 		if active and selected >= 0:
 			_mark.draw_rect(ship.piece_rect(selected), Color("#F59E0B"), false, 3.0))
 	ship.add_child.call_deferred(_mark)
+
+func _build_dock() -> void:
+	_dock.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_dock.offset_left = 8.0
+	_dock.offset_right = -8.0
+	_dock.offset_top = -128.0
+	_dock.offset_bottom = -4.0
+	_dock.visible = false
+	_dock.add_to_group("no_pinch")
+	add_child(_dock)
+	var box := VBoxContainer.new()
+	_dock.add_child(box)
+	box.add_child(_scroller(_tabs, 32))
+	_items_scroll = _scroller(_items, 74)
+	box.add_child(_items_scroll)
+	for cat in CATS:
+		if ship.parts.keys().any(func(n): return _cat_of(n) == cat and not ship.parts[n].has("base")):
+			var tab := _button(cat, _show_cat.bind(cat))
+			tab.name = cat
+			tab.mouse_filter = Control.MOUSE_FILTER_PASS
+			_tabs.add_child(tab)
+	_show_cat(_cat)
+
+func _scroller(row: HBoxContainer, height: float) -> ScrollContainer:
+	var s := ScrollContainer.new()
+	s.custom_minimum_size = Vector2(0, height)
+	s.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	s.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	s.add_child(row)
+	return s
+
+func _cat_of(n: String) -> String:
+	var kind: String = ship.parts[n].kind
+	if kind == "furn":
+		return ship.parts[n].get("cat", "Lain")
+	return {"floor": "Lantai", "wall": "Tembok", "door": "Pintu"}[kind]
+
+func _show_cat(cat: String) -> void:
+	_cat = cat
+	for tab in _tabs.get_children():
+		tab.modulate = Color("#ff9d7a") if tab.name == cat else Color.WHITE
+	for old in _items.get_children():
+		_items.remove_child(old)
+		old.queue_free()
+	for n in ship.parts:
+		if ship.parts[n].has("base") or _cat_of(n) != cat:
+			continue
+		var b := _button(ship.parts[n].label, add_piece.bind(n))
+		if ship.parts[n].kind != "door":
+			b.icon = load("res://assets/ship/parts/%s.png" % n)
+		b.expand_icon = true
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		b.clip_text = true
+		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		b.tooltip_text = ship.parts[n].label
+		b.custom_minimum_size = Vector2(86, 72)
+		b.add_theme_font_size_override("font_size", 9)
+		b.mouse_filter = Control.MOUSE_FILTER_PASS
+		_items.add_child(b)
+	_items_scroll.scroll_horizontal = 0
+
+func _views(i: int) -> Array:
+	var n: String = ship.layout[i][0]
+	return ship.parts[ship.parts[n].get("base", n)].get("views", [])
+
+func rotate_selected() -> void:
+	if selected < 0 or _views(selected).size() < 2:
+		return
+	var views := _views(selected)
+	var next: String = views[(views.find(ship.layout[selected][0]) + 1) % views.size()]
+	var r: Rect2 = ship.piece_rect(selected)
+	var p: Dictionary = ship.parts[next]
+	ship.layout[selected] = [next, roundf(r.get_center().x - p.w * 0.5), roundf(r.end.y - p.h)]
+	ship.rebuild()
+	_mark.queue_redraw()
 
 func _button(text: String, action: Callable) -> Button:
 	var b := Button.new()
@@ -93,7 +163,7 @@ func leave() -> void:
 		ui.visible = true
 	_open.visible = true
 	_bar.visible = false
-	_palette.visible = false
+	_dock.visible = false
 	player.camera.set_zoom_target(player.camera.NORMAL)
 	_select(-1)
 
@@ -108,6 +178,7 @@ func _select(i: int) -> void:
 	_info.text = "Dipilih: " + ship.parts[ship.layout[i][0]].label if i >= 0 else "Ketuk benda lalu seret. Seret area kosong untuk geser layar."
 	if not missing.is_empty():
 		_info.text += "\nBelum terpasang: " + ", ".join(missing)
+	_rotate.disabled = i < 0 or _views(i).size() < 2
 	_mark.queue_redraw()
 
 func add_piece(name: String) -> void:
@@ -115,7 +186,7 @@ func add_piece(name: String) -> void:
 	var at: Vector2 = (player.camera.global_position - Vector2(p.w, p.h) * 0.5).snapped(Vector2.ONE * SNAP)
 	ship.layout.append([name, at.x, at.y])
 	ship.rebuild()
-	_palette.visible = false
+	_dock.visible = false
 	_select(ship.layout.size() - 1)
 
 func remove_selected() -> void:

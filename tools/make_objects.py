@@ -100,5 +100,43 @@ fit(cut(*SRC['flightdeck']), 130, 90).save(D + 'mapconsole.png')
 P['mapconsole'].update(w=130, h=90, foot=[0, 30, 130, 60])
 for e in L:
     if e[0] == 'mapconsole': e[1:] = [2050, 500]
+# 4 arah (depan, kanan, belakang, kiri) dan kategori untuk editor
+DIRS = {'work': [240, 1208, 723, 1723], 'bath2': [265, 1205, 725, 1690], 'deploy': [206, 1035, 620, 1450],
+        'storage': [387, 589, 792, 994], 'engine': [595, 955, 1318, 1680]}
+CATS = {'Kamar': 'bed bunk locker wardrobe desk chair nightstand footlocker bookshelf dbllocker',
+        'Mandi': 'shower sink toilet showerpod vactoilet washbasin medcab towel washer',
+        'Dapur': 'kitchen dining bar fridge coffee galleysink barshelf dispenser bio planter herb',
+        'Santai': 'sofa coffeetable armchair screen briefing plant',
+        'Gudang': 'bench shelf crates crates_g container cargorack bigcabinet cargostack gasrack chest',
+        'Mesin': 'tank reactor engconsole toolchest generator engbench machine thruster',
+        'Kokpit': 'mapconsole starmap cabinet rack seat_a seat_b dash_a dash_b',
+        'Akses': 'eva deploy hatch hatchopen ramp ladder scanpod pod'}
+for name in [n for n, p in P.items() if p['kind'] == 'furn' and '@' not in n]:
+    p = P[name]
+    p['cat'] = next((c for c, v in CATS.items() if name in v.split()), 'Lain')
+    src = 'radar' if name == 'starmap' else SAME.get(name, name)
+    if name in ('hatch', 'deploy', 'ladder', 'crates_g') or src not in SRC:
+        continue
+    n, ref, x, y, hx, hy, xmin = SRC[src]
+    xs = DIRS.get(n, [743, 1130, 1520, 1907])
+    if name == 'scanpod':
+        xs = [1208, 723, 1723, 240]
+    front = cut(*SRC[src])
+    s = min(p['w'] / front.width, p['h'] / front.height)
+    views = [name]
+    for k, vx in enumerate(xs[1:], 1):
+        try:
+            img = cut(n, ref, vx, y, hx, hy, 0)
+        except AssertionError:
+            print('lewati', name, k)
+            continue
+        w, h = max(1, round(img.width * s)), max(1, round(img.height * s))
+        v = f'{name}@{k}'
+        fit(img, w, h).save(D + v + '.png')
+        top = round(h * p['foot'][1] / p['h']) if p['foot'][3] else h
+        P[v] = dict(p, w=w, h=h, foot=[0, top, w if p['foot'][3] else 0, h - top], base=name)
+        P[v].pop('views', None)
+        views.append(v)
+    p['views'] = views
 json.dump(data, open(D + 'parts.json', 'w'), indent=1)
 print('ditimpa', len(done), 'baru', len(NEW))

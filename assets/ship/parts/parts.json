@@ -684,7 +684,14 @@
     47
    ],
    "w": 64,
-   "h": 105
+   "h": 105,
+   "cat": "Mandi",
+   "views": [
+    "shower",
+    "shower@1",
+    "shower@2",
+    "shower@3"
+   ]
   },
   "sink": {
    "kind": "furn",
@@ -697,7 +704,14 @@
     20
    ],
    "w": 33,
-   "h": 68
+   "h": 68,
+   "cat": "Mandi",
+   "views": [
+    "sink",
+    "sink@1",
+    "sink@2",
+    "sink@3"
+   ]
   },
   "toilet": {
    "kind": "furn",
@@ -710,7 +724,14 @@
     37
    ],
    "w": 32,
-   "h": 62
+   "h": 62,
+   "cat": "Mandi",
+   "views": [
+    "toilet",
+    "toilet@1",
+    "toilet@2",
+    "toilet@3"
+   ]
   },
   "bunk": {
    "kind": "furn",
@@ -723,7 +744,14 @@
     91
    ],
    "w": 128,
-   "h": 121
+   "h": 121,
+   "cat": "Kamar",
+   "views": [
+    "bunk",
+    "bunk@1",
+    "bunk@2",
+    "bunk@3"
+   ]
   },
   "locker": {
    "kind": "furn",
@@ -736,7 +764,14 @@
     50
    ],
    "w": 49,
-   "h": 72
+   "h": 72,
+   "cat": "Kamar",
+   "views": [
+    "locker",
+    "locker@1",
+    "locker@2",
+    "locker@3"
+   ]
   },
   "bed": {
    "kind": "furn",
@@ -749,7 +784,14 @@
     91
    ],
    "w": 69,
-   "h": 130
+   "h": 130,
+   "cat": "Kamar",
+   "views": [
+    "bed",
+    "bed@1",
+    "bed@2",
+    "bed@3"
+   ]
   },
   "wardrobe": {
    "kind": "furn",
@@ -762,7 +804,14 @@
     40
    ],
    "w": 69,
-   "h": 100
+   "h": 100,
+   "cat": "Kamar",
+   "views": [
+    "wardrobe",
+    "wardrobe@1",
+    "wardrobe@2",
+    "wardrobe@3"
+   ]
   },
   "desk": {
    "kind": "furn",
@@ -775,7 +824,14 @@
     29
    ],
    "w": 62,
-   "h": 48
+   "h": 48,
+   "cat": "Kamar",
+   "views": [
+    "desk",
+    "desk@1",
+    "desk@2",
+    "desk@3"
+   ]
   },
   "kitchen": {
    "kind": "furn",
@@ -788,7 +844,14 @@
     51
    ],
    "w": 146,
-   "h": 92
+   "h": 92,
+   "cat": "Dapur",
+   "views": [
+    "kitchen",
+    "kitchen@1",
+    "kitchen@2",
+    "kitchen@3"
+   ]
   },
   "eva": {
    "kind": "furn",
@@ -801,7 +864,14 @@
     37
    ],
    "w": 63,
-   "h": 92
+   "h": 92,
+   "cat": "Akses",
+   "views": [
+    "eva",
+    "eva@1",
+    "eva@2",
+    "eva@3"
+   ]
   },
   "dining": {
    "kind": "furn",
@@ -814,7 +884,14 @@
     44
    ],
    "w": 92,
-   "h": 73
+   "h": 73,
+   "cat": "Dapur",
+   "views": [
+    "dining",
+    "dining@1",
+    "dining@2",
+    "dining@3"
+   ]
   },
   "screen": {
    "kind": "furn",
@@ -827,7 +904,14 @@
     0
    ],
    "w": 80,
-   "h": 50
+   "h": 50,
+   "cat": "Santai",
+   "views": [
+    "screen",
+    "screen@1",
+    "screen@2",
+    "screen@3"
+   ]
   },
   "briefing": {
    "kind": "furn",
@@ -840,7 +924,14 @@
     79
    ],
    "w": 132,
-   "h": 113
+   "h": 113,
+   "cat": "Santai",
+   "views": [
+    "briefing",
+    "briefing@1",
+    "briefing@2",
+    "briefing@3"
+   ]
   },
   "deploy": {
    "kind": "furn",
@@ -853,7 +944,8 @@
     0
    ],
    "w": 150,
-   "h": 150
+   "h": 150,
+   "cat": "Akses"
   },
   "hatch": {
    "kind": "furn",
@@ -866,7 +958,8 @@
     30
    ],
    "w": 80,
-   "h": 66
+   "h": 66,
+   "cat": "Akses"
   },
   "planter": {
    "kind": "furn",
@@ -879,7 +972,14 @@
     31
    ],
    "w": 97,
-   "h": 45
+   "h": 45,
+   "cat": "Dapur",
+   "views": [
+    "planter",
+    "planter@1",
+    "planter@2",
+    "planter@3"
+   ]
   },
   "herb": {
    "kind": "furn",
@@ -892,7 +992,14 @@
     31
    ],
    "w": 97,
-   "h": 45
+   "h": 45,
+   "cat": "Dapur",
+   "views": [
+    "herb",
+    "herb@1",
+    "herb@2",
+    "herb@3"
+   ]
   },
   "bio": {
    "kind": "furn",
@@ -905,7 +1012,14 @@
     55
    ],
    "w": 82,
-   "h": 78
+   "h": 78,
+   "cat": "Dapur",
+   "views": [
+    "bio",
+    "bio@1",
+    "bio@2",
+    "bio@3"
+   ]
   },
   "bench": {
    "kind": "furn",
@@ -918,7 +1032,14 @@
     56
    ],
    "w": 112,
-   "h": 94
+   "h": 94,
+   "cat": "Gudang",
+   "views": [
+    "bench",
+    "bench@1",
+    "bench@2",
+    "bench@3"
+   ]
   },
   "shelf": {
    "kind": "furn",
@@ -931,7 +1052,14 @@
     64
    ],
    "w": 92,
-   "h": 98
+   "h": 98,
+   "cat": "Gudang",
+   "views": [
+    "shelf",
+    "shelf@1",
+    "shelf@2",
+    "shelf@3"
+   ]
   },
   "crates": {
    "kind": "furn",
@@ -944,7 +1072,14 @@
     54
    ],
    "w": 86,
-   "h": 77
+   "h": 77,
+   "cat": "Gudang",
+   "views": [
+    "crates",
+    "crates@1",
+    "crates@2",
+    "crates@3"
+   ]
   },
   "crates_g": {
    "kind": "furn",
@@ -957,7 +1092,8 @@
     53
    ],
    "w": 86,
-   "h": 76
+   "h": 76,
+   "cat": "Gudang"
   },
   "scanpod": {
    "kind": "furn",
@@ -970,7 +1106,14 @@
     68
    ],
    "w": 138,
-   "h": 85
+   "h": 85,
+   "cat": "Akses",
+   "views": [
+    "scanpod",
+    "scanpod@1",
+    "scanpod@2",
+    "scanpod@3"
+   ]
   },
   "pod": {
    "kind": "furn",
@@ -983,7 +1126,14 @@
     92
    ],
    "w": 80,
-   "h": 122
+   "h": 122,
+   "cat": "Akses",
+   "views": [
+    "pod",
+    "pod@1",
+    "pod@2",
+    "pod@3"
+   ]
   },
   "tank": {
    "kind": "furn",
@@ -996,7 +1146,14 @@
     69
    ],
    "w": 70,
-   "h": 98
+   "h": 98,
+   "cat": "Mesin",
+   "views": [
+    "tank",
+    "tank@1",
+    "tank@2",
+    "tank@3"
+   ]
   },
   "reactor": {
    "kind": "furn",
@@ -1009,7 +1166,14 @@
     88
    ],
    "w": 126,
-   "h": 125
+   "h": 125,
+   "cat": "Mesin",
+   "views": [
+    "reactor",
+    "reactor@1",
+    "reactor@2",
+    "reactor@3"
+   ]
   },
   "engconsole": {
    "kind": "furn",
@@ -1022,7 +1186,14 @@
     56
    ],
    "w": 130,
-   "h": 80
+   "h": 80,
+   "cat": "Mesin",
+   "views": [
+    "engconsole",
+    "engconsole@1",
+    "engconsole@2",
+    "engconsole@3"
+   ]
   },
   "toolchest": {
    "kind": "furn",
@@ -1035,7 +1206,14 @@
     38
    ],
    "w": 54,
-   "h": 55
+   "h": 55,
+   "cat": "Mesin",
+   "views": [
+    "toolchest",
+    "toolchest@1",
+    "toolchest@2",
+    "toolchest@3"
+   ]
   },
   "generator": {
    "kind": "furn",
@@ -1048,7 +1226,14 @@
     63
    ],
    "w": 120,
-   "h": 90
+   "h": 90,
+   "cat": "Mesin",
+   "views": [
+    "generator",
+    "generator@1",
+    "generator@2",
+    "generator@3"
+   ]
   },
   "engbench": {
    "kind": "furn",
@@ -1061,7 +1246,14 @@
     49
    ],
    "w": 100,
-   "h": 70
+   "h": 70,
+   "cat": "Mesin",
+   "views": [
+    "engbench",
+    "engbench@1",
+    "engbench@2",
+    "engbench@3"
+   ]
   },
   "machine": {
    "kind": "furn",
@@ -1074,7 +1266,14 @@
     53
    ],
    "w": 90,
-   "h": 76
+   "h": 76,
+   "cat": "Mesin",
+   "views": [
+    "machine",
+    "machine@1",
+    "machine@2",
+    "machine@3"
+   ]
   },
   "mapconsole": {
    "kind": "furn",
@@ -1087,7 +1286,14 @@
     60
    ],
    "w": 130,
-   "h": 90
+   "h": 90,
+   "cat": "Kokpit",
+   "views": [
+    "mapconsole",
+    "mapconsole@1",
+    "mapconsole@2",
+    "mapconsole@3"
+   ]
   },
   "cabinet": {
    "kind": "furn",
@@ -1100,7 +1306,14 @@
     72
    ],
    "w": 52,
-   "h": 103
+   "h": 103,
+   "cat": "Kokpit",
+   "views": [
+    "cabinet",
+    "cabinet@1",
+    "cabinet@2",
+    "cabinet@3"
+   ]
   },
   "rack": {
    "kind": "furn",
@@ -1113,7 +1326,14 @@
     56
    ],
    "w": 68,
-   "h": 80
+   "h": 80,
+   "cat": "Kokpit",
+   "views": [
+    "rack",
+    "rack@1",
+    "rack@2",
+    "rack@3"
+   ]
   },
   "seat_a": {
    "kind": "furn",
@@ -1126,7 +1346,14 @@
     76
    ],
    "w": 85,
-   "h": 108
+   "h": 108,
+   "cat": "Kokpit",
+   "views": [
+    "seat_a",
+    "seat_a@1",
+    "seat_a@2",
+    "seat_a@3"
+   ]
   },
   "seat_b": {
    "kind": "furn",
@@ -1139,7 +1366,14 @@
     76
    ],
    "w": 85,
-   "h": 108
+   "h": 108,
+   "cat": "Kokpit",
+   "views": [
+    "seat_b",
+    "seat_b@1",
+    "seat_b@2",
+    "seat_b@3"
+   ]
   },
   "dash_a": {
    "kind": "furn",
@@ -1152,7 +1386,14 @@
     77
    ],
    "w": 72,
-   "h": 110
+   "h": 110,
+   "cat": "Kokpit",
+   "views": [
+    "dash_a",
+    "dash_a@1",
+    "dash_a@2",
+    "dash_a@3"
+   ]
   },
   "dash_b": {
    "kind": "furn",
@@ -1165,7 +1406,14 @@
     77
    ],
    "w": 72,
-   "h": 110
+   "h": 110,
+   "cat": "Kokpit",
+   "views": [
+    "dash_b",
+    "dash_b@1",
+    "dash_b@2",
+    "dash_b@3"
+   ]
   },
   "plant": {
    "kind": "furn",
@@ -1178,7 +1426,8 @@
     47
    ],
    "w": 45,
-   "h": 67
+   "h": 67,
+   "cat": "Santai"
   },
   "chest": {
    "kind": "furn",
@@ -1191,7 +1440,14 @@
     44
    ],
    "w": 72,
-   "h": 63
+   "h": 63,
+   "cat": "Gudang",
+   "views": [
+    "chest",
+    "chest@1",
+    "chest@2",
+    "chest@3"
+   ]
   },
   "starmap": {
    "kind": "furn",
@@ -1204,7 +1460,14 @@
     38
    ],
    "w": 90,
-   "h": 76
+   "h": 76,
+   "cat": "Kokpit",
+   "views": [
+    "starmap",
+    "starmap@1",
+    "starmap@2",
+    "starmap@3"
+   ]
   },
   "ramp": {
    "kind": "furn",
@@ -1217,7 +1480,14 @@
     65
    ],
    "w": 90,
-   "h": 130
+   "h": 130,
+   "cat": "Akses",
+   "views": [
+    "ramp",
+    "ramp@1",
+    "ramp@2",
+    "ramp@3"
+   ]
   },
   "hatchopen": {
    "kind": "furn",
@@ -1230,7 +1500,14 @@
     54
    ],
    "w": 100,
-   "h": 108
+   "h": 108,
+   "cat": "Akses",
+   "views": [
+    "hatchopen",
+    "hatchopen@1",
+    "hatchopen@2",
+    "hatchopen@3"
+   ]
   },
   "ladder": {
    "kind": "furn",
@@ -1243,7 +1520,8 @@
     29
    ],
    "w": 60,
-   "h": 58
+   "h": 58,
+   "cat": "Akses"
   },
   "container": {
    "kind": "furn",
@@ -1256,7 +1534,14 @@
     40
    ],
    "w": 110,
-   "h": 80
+   "h": 80,
+   "cat": "Gudang",
+   "views": [
+    "container",
+    "container@1",
+    "container@2",
+    "container@3"
+   ]
   },
   "cargorack": {
    "kind": "furn",
@@ -1269,7 +1554,14 @@
     45
    ],
    "w": 100,
-   "h": 90
+   "h": 90,
+   "cat": "Gudang",
+   "views": [
+    "cargorack",
+    "cargorack@1",
+    "cargorack@2",
+    "cargorack@3"
+   ]
   },
   "bigcabinet": {
    "kind": "furn",
@@ -1282,7 +1574,14 @@
     43
    ],
    "w": 62,
-   "h": 86
+   "h": 86,
+   "cat": "Gudang",
+   "views": [
+    "bigcabinet",
+    "bigcabinet@1",
+    "bigcabinet@2",
+    "bigcabinet@3"
+   ]
   },
   "cargostack": {
    "kind": "furn",
@@ -1295,7 +1594,14 @@
     35
    ],
    "w": 80,
-   "h": 70
+   "h": 70,
+   "cat": "Gudang",
+   "views": [
+    "cargostack",
+    "cargostack@1",
+    "cargostack@2",
+    "cargostack@3"
+   ]
   },
   "gasrack": {
    "kind": "furn",
@@ -1308,7 +1614,14 @@
     41
    ],
    "w": 62,
-   "h": 82
+   "h": 82,
+   "cat": "Gudang",
+   "views": [
+    "gasrack",
+    "gasrack@1",
+    "gasrack@2",
+    "gasrack@3"
+   ]
   },
   "bar": {
    "kind": "furn",
@@ -1321,7 +1634,14 @@
     50
    ],
    "w": 150,
-   "h": 100
+   "h": 100,
+   "cat": "Dapur",
+   "views": [
+    "bar",
+    "bar@1",
+    "bar@2",
+    "bar@3"
+   ]
   },
   "fridge": {
    "kind": "furn",
@@ -1334,7 +1654,14 @@
     45
    ],
    "w": 54,
-   "h": 90
+   "h": 90,
+   "cat": "Dapur",
+   "views": [
+    "fridge",
+    "fridge@1",
+    "fridge@2",
+    "fridge@3"
+   ]
   },
   "coffee": {
    "kind": "furn",
@@ -1347,7 +1674,14 @@
     38
    ],
    "w": 56,
-   "h": 76
+   "h": 76,
+   "cat": "Dapur",
+   "views": [
+    "coffee",
+    "coffee@1",
+    "coffee@2",
+    "coffee@3"
+   ]
   },
   "galleysink": {
    "kind": "furn",
@@ -1360,7 +1694,14 @@
     41
    ],
    "w": 68,
-   "h": 82
+   "h": 82,
+   "cat": "Dapur",
+   "views": [
+    "galleysink",
+    "galleysink@1",
+    "galleysink@2",
+    "galleysink@3"
+   ]
   },
   "barshelf": {
    "kind": "furn",
@@ -1373,7 +1714,14 @@
     44
    ],
    "w": 76,
-   "h": 88
+   "h": 88,
+   "cat": "Dapur",
+   "views": [
+    "barshelf",
+    "barshelf@1",
+    "barshelf@2",
+    "barshelf@3"
+   ]
   },
   "sofa": {
    "kind": "furn",
@@ -1386,7 +1734,14 @@
     35
    ],
    "w": 130,
-   "h": 70
+   "h": 70,
+   "cat": "Santai",
+   "views": [
+    "sofa",
+    "sofa@1",
+    "sofa@2",
+    "sofa@3"
+   ]
   },
   "coffeetable": {
    "kind": "furn",
@@ -1399,7 +1754,14 @@
     29
    ],
    "w": 80,
-   "h": 58
+   "h": 58,
+   "cat": "Santai",
+   "views": [
+    "coffeetable",
+    "coffeetable@1",
+    "coffeetable@2",
+    "coffeetable@3"
+   ]
   },
   "armchair": {
    "kind": "furn",
@@ -1412,7 +1774,14 @@
     38
    ],
    "w": 60,
-   "h": 76
+   "h": 76,
+   "cat": "Santai",
+   "views": [
+    "armchair",
+    "armchair@1",
+    "armchair@2",
+    "armchair@3"
+   ]
   },
   "dispenser": {
    "kind": "furn",
@@ -1425,7 +1794,14 @@
     45
    ],
    "w": 58,
-   "h": 90
+   "h": 90,
+   "cat": "Dapur",
+   "views": [
+    "dispenser",
+    "dispenser@1",
+    "dispenser@2",
+    "dispenser@3"
+   ]
   },
   "chair": {
    "kind": "furn",
@@ -1438,7 +1814,14 @@
     38
    ],
    "w": 50,
-   "h": 76
+   "h": 76,
+   "cat": "Kamar",
+   "views": [
+    "chair",
+    "chair@1",
+    "chair@2",
+    "chair@3"
+   ]
   },
   "bookshelf": {
    "kind": "furn",
@@ -1451,7 +1834,14 @@
     43
    ],
    "w": 64,
-   "h": 86
+   "h": 86,
+   "cat": "Kamar",
+   "views": [
+    "bookshelf",
+    "bookshelf@1",
+    "bookshelf@2",
+    "bookshelf@3"
+   ]
   },
   "nightstand": {
    "kind": "furn",
@@ -1464,7 +1854,14 @@
     35
    ],
    "w": 54,
-   "h": 70
+   "h": 70,
+   "cat": "Kamar",
+   "views": [
+    "nightstand",
+    "nightstand@1",
+    "nightstand@2",
+    "nightstand@3"
+   ]
   },
   "footlocker": {
    "kind": "furn",
@@ -1477,7 +1874,14 @@
     33
    ],
    "w": 76,
-   "h": 66
+   "h": 66,
+   "cat": "Kamar",
+   "views": [
+    "footlocker",
+    "footlocker@1",
+    "footlocker@2",
+    "footlocker@3"
+   ]
   },
   "showerpod": {
    "kind": "furn",
@@ -1490,7 +1894,14 @@
     50
    ],
    "w": 70,
-   "h": 100
+   "h": 100,
+   "cat": "Mandi",
+   "views": [
+    "showerpod",
+    "showerpod@1",
+    "showerpod@2",
+    "showerpod@3"
+   ]
   },
   "vactoilet": {
    "kind": "furn",
@@ -1503,7 +1914,14 @@
     38
    ],
    "w": 80,
-   "h": 76
+   "h": 76,
+   "cat": "Mandi",
+   "views": [
+    "vactoilet",
+    "vactoilet@1",
+    "vactoilet@2",
+    "vactoilet@3"
+   ]
   },
   "washbasin": {
    "kind": "furn",
@@ -1516,7 +1934,14 @@
     43
    ],
    "w": 56,
-   "h": 86
+   "h": 86,
+   "cat": "Mandi",
+   "views": [
+    "washbasin",
+    "washbasin@1",
+    "washbasin@2",
+    "washbasin@3"
+   ]
   },
   "medcab": {
    "kind": "furn",
@@ -1529,7 +1954,14 @@
     41
    ],
    "w": 58,
-   "h": 82
+   "h": 82,
+   "cat": "Mandi",
+   "views": [
+    "medcab",
+    "medcab@1",
+    "medcab@2",
+    "medcab@3"
+   ]
   },
   "towel": {
    "kind": "furn",
@@ -1542,7 +1974,14 @@
     40
    ],
    "w": 62,
-   "h": 80
+   "h": 80,
+   "cat": "Mandi",
+   "views": [
+    "towel",
+    "towel@1",
+    "towel@2",
+    "towel@3"
+   ]
   },
   "washer": {
    "kind": "furn",
@@ -1555,7 +1994,14 @@
     41
    ],
    "w": 58,
-   "h": 82
+   "h": 82,
+   "cat": "Mandi",
+   "views": [
+    "washer",
+    "washer@1",
+    "washer@2",
+    "washer@3"
+   ]
   },
   "thruster": {
    "kind": "furn",
@@ -1568,7 +2014,2894 @@
     38
    ],
    "w": 90,
-   "h": 76
+   "h": 76,
+   "cat": "Mesin",
+   "views": [
+    "thruster",
+    "thruster@1",
+    "thruster@2",
+    "thruster@3"
+   ]
+  },
+  "shower@1": {
+   "kind": "furn",
+   "label": "Pancuran",
+   "action": "",
+   "foot": [
+    0,
+    58,
+    63,
+    47
+   ],
+   "w": 63,
+   "h": 105,
+   "cat": "Mandi",
+   "base": "shower"
+  },
+  "shower@2": {
+   "kind": "furn",
+   "label": "Pancuran",
+   "action": "",
+   "foot": [
+    0,
+    58,
+    63,
+    47
+   ],
+   "w": 63,
+   "h": 105,
+   "cat": "Mandi",
+   "base": "shower"
+  },
+  "shower@3": {
+   "kind": "furn",
+   "label": "Pancuran",
+   "action": "",
+   "foot": [
+    0,
+    58,
+    63,
+    47
+   ],
+   "w": 63,
+   "h": 105,
+   "cat": "Mandi",
+   "base": "shower"
+  },
+  "sink@1": {
+   "kind": "furn",
+   "label": "Wastafel",
+   "action": "",
+   "foot": [
+    0,
+    48,
+    25,
+    20
+   ],
+   "w": 25,
+   "h": 68,
+   "cat": "Mandi",
+   "base": "sink"
+  },
+  "sink@2": {
+   "kind": "furn",
+   "label": "Wastafel",
+   "action": "",
+   "foot": [
+    0,
+    48,
+    33,
+    20
+   ],
+   "w": 33,
+   "h": 68,
+   "cat": "Mandi",
+   "base": "sink"
+  },
+  "sink@3": {
+   "kind": "furn",
+   "label": "Wastafel",
+   "action": "",
+   "foot": [
+    0,
+    48,
+    25,
+    20
+   ],
+   "w": 25,
+   "h": 68,
+   "cat": "Mandi",
+   "base": "sink"
+  },
+  "toilet@1": {
+   "kind": "furn",
+   "label": "Toilet",
+   "action": "",
+   "foot": [
+    0,
+    15,
+    29,
+    23
+   ],
+   "w": 29,
+   "h": 38,
+   "cat": "Mandi",
+   "base": "toilet"
+  },
+  "toilet@2": {
+   "kind": "furn",
+   "label": "Toilet",
+   "action": "",
+   "foot": [
+    0,
+    13,
+    32,
+    19
+   ],
+   "w": 32,
+   "h": 32,
+   "cat": "Mandi",
+   "base": "toilet"
+  },
+  "toilet@3": {
+   "kind": "furn",
+   "label": "Toilet",
+   "action": "",
+   "foot": [
+    0,
+    15,
+    30,
+    23
+   ],
+   "w": 30,
+   "h": 38,
+   "cat": "Mandi",
+   "base": "toilet"
+  },
+  "bunk@1": {
+   "kind": "furn",
+   "label": "Ranjang kru",
+   "action": "Crew Bed",
+   "foot": [
+    0,
+    30,
+    126,
+    93
+   ],
+   "w": 126,
+   "h": 123,
+   "cat": "Kamar",
+   "base": "bunk"
+  },
+  "bunk@2": {
+   "kind": "furn",
+   "label": "Ranjang kru",
+   "action": "Crew Bed",
+   "foot": [
+    0,
+    30,
+    128,
+    91
+   ],
+   "w": 128,
+   "h": 121,
+   "cat": "Kamar",
+   "base": "bunk"
+  },
+  "bunk@3": {
+   "kind": "furn",
+   "label": "Ranjang kru",
+   "action": "Crew Bed",
+   "foot": [
+    0,
+    30,
+    126,
+    93
+   ],
+   "w": 126,
+   "h": 123,
+   "cat": "Kamar",
+   "base": "bunk"
+  },
+  "locker@1": {
+   "kind": "furn",
+   "label": "Lemari",
+   "action": "Wardrobe",
+   "foot": [
+    0,
+    21,
+    35,
+    49
+   ],
+   "w": 35,
+   "h": 70,
+   "cat": "Kamar",
+   "base": "locker"
+  },
+  "locker@2": {
+   "kind": "furn",
+   "label": "Lemari",
+   "action": "Wardrobe",
+   "foot": [
+    0,
+    21,
+    49,
+    49
+   ],
+   "w": 49,
+   "h": 70,
+   "cat": "Kamar",
+   "base": "locker"
+  },
+  "locker@3": {
+   "kind": "furn",
+   "label": "Lemari",
+   "action": "Wardrobe",
+   "foot": [
+    0,
+    21,
+    35,
+    49
+   ],
+   "w": 35,
+   "h": 70,
+   "cat": "Kamar",
+   "base": "locker"
+  },
+  "bed@1": {
+   "kind": "furn",
+   "label": "Ranjang Ryu",
+   "action": "Ryu Bed",
+   "foot": [
+    0,
+    24,
+    110,
+    55
+   ],
+   "w": 110,
+   "h": 79,
+   "cat": "Kamar",
+   "base": "bed"
+  },
+  "bed@2": {
+   "kind": "furn",
+   "label": "Ranjang Ryu",
+   "action": "Ryu Bed",
+   "foot": [
+    0,
+    26,
+    70,
+    61
+   ],
+   "w": 70,
+   "h": 87,
+   "cat": "Kamar",
+   "base": "bed"
+  },
+  "bed@3": {
+   "kind": "furn",
+   "label": "Ranjang Ryu",
+   "action": "Ryu Bed",
+   "foot": [
+    0,
+    24,
+    110,
+    55
+   ],
+   "w": 110,
+   "h": 79,
+   "cat": "Kamar",
+   "base": "bed"
+  },
+  "wardrobe@1": {
+   "kind": "furn",
+   "label": "Lemari Ryu",
+   "action": "Wardrobe",
+   "foot": [
+    0,
+    61,
+    34,
+    40
+   ],
+   "w": 34,
+   "h": 101,
+   "cat": "Kamar",
+   "base": "wardrobe"
+  },
+  "wardrobe@2": {
+   "kind": "furn",
+   "label": "Lemari Ryu",
+   "action": "Wardrobe",
+   "foot": [
+    0,
+    60,
+    69,
+    40
+   ],
+   "w": 69,
+   "h": 100,
+   "cat": "Kamar",
+   "base": "wardrobe"
+  },
+  "wardrobe@3": {
+   "kind": "furn",
+   "label": "Lemari Ryu",
+   "action": "Wardrobe",
+   "foot": [
+    0,
+    61,
+    34,
+    40
+   ],
+   "w": 34,
+   "h": 101,
+   "cat": "Kamar",
+   "base": "wardrobe"
+  },
+  "desk@1": {
+   "kind": "furn",
+   "label": "Meja komputer",
+   "action": "",
+   "foot": [
+    0,
+    19,
+    37,
+    29
+   ],
+   "w": 37,
+   "h": 48,
+   "cat": "Kamar",
+   "base": "desk"
+  },
+  "desk@2": {
+   "kind": "furn",
+   "label": "Meja komputer",
+   "action": "",
+   "foot": [
+    0,
+    19,
+    60,
+    29
+   ],
+   "w": 60,
+   "h": 48,
+   "cat": "Kamar",
+   "base": "desk"
+  },
+  "desk@3": {
+   "kind": "furn",
+   "label": "Meja komputer",
+   "action": "",
+   "foot": [
+    0,
+    19,
+    38,
+    29
+   ],
+   "w": 38,
+   "h": 48,
+   "cat": "Kamar",
+   "base": "desk"
+  },
+  "kitchen@1": {
+   "kind": "furn",
+   "label": "Meja dapur",
+   "action": "",
+   "foot": [
+    0,
+    43,
+    60,
+    54
+   ],
+   "w": 60,
+   "h": 97,
+   "cat": "Dapur",
+   "base": "kitchen"
+  },
+  "kitchen@2": {
+   "kind": "furn",
+   "label": "Meja dapur",
+   "action": "",
+   "foot": [
+    0,
+    38,
+    145,
+    48
+   ],
+   "w": 145,
+   "h": 86,
+   "cat": "Dapur",
+   "base": "kitchen"
+  },
+  "kitchen@3": {
+   "kind": "furn",
+   "label": "Meja dapur",
+   "action": "",
+   "foot": [
+    0,
+    43,
+    60,
+    53
+   ],
+   "w": 60,
+   "h": 96,
+   "cat": "Dapur",
+   "base": "kitchen"
+  },
+  "eva@1": {
+   "kind": "furn",
+   "label": "Lemari baju EVA",
+   "action": "EVA Locker",
+   "foot": [
+    0,
+    44,
+    40,
+    29
+   ],
+   "w": 40,
+   "h": 73,
+   "cat": "Akses",
+   "base": "eva"
+  },
+  "eva@2": {
+   "kind": "furn",
+   "label": "Lemari baju EVA",
+   "action": "EVA Locker",
+   "foot": [
+    0,
+    44,
+    61,
+    29
+   ],
+   "w": 61,
+   "h": 73,
+   "cat": "Akses",
+   "base": "eva"
+  },
+  "eva@3": {
+   "kind": "furn",
+   "label": "Lemari baju EVA",
+   "action": "EVA Locker",
+   "foot": [
+    0,
+    44,
+    40,
+    29
+   ],
+   "w": 40,
+   "h": 73,
+   "cat": "Akses",
+   "base": "eva"
+  },
+  "dining@1": {
+   "kind": "furn",
+   "label": "Meja makan",
+   "action": "Pantry",
+   "foot": [
+    0,
+    27,
+    98,
+    42
+   ],
+   "w": 98,
+   "h": 69,
+   "cat": "Dapur",
+   "base": "dining"
+  },
+  "dining@2": {
+   "kind": "furn",
+   "label": "Meja makan",
+   "action": "Pantry",
+   "foot": [
+    0,
+    28,
+    92,
+    42
+   ],
+   "w": 92,
+   "h": 70,
+   "cat": "Dapur",
+   "base": "dining"
+  },
+  "dining@3": {
+   "kind": "furn",
+   "label": "Meja makan",
+   "action": "Pantry",
+   "foot": [
+    0,
+    26,
+    97,
+    40
+   ],
+   "w": 97,
+   "h": 66,
+   "cat": "Dapur",
+   "base": "dining"
+  },
+  "screen@1": {
+   "kind": "furn",
+   "label": "Layar misi",
+   "action": "",
+   "foot": [
+    0,
+    51,
+    0,
+    0
+   ],
+   "w": 22,
+   "h": 51,
+   "cat": "Santai",
+   "base": "screen"
+  },
+  "screen@2": {
+   "kind": "furn",
+   "label": "Layar misi",
+   "action": "",
+   "foot": [
+    0,
+    50,
+    0,
+    0
+   ],
+   "w": 46,
+   "h": 50,
+   "cat": "Santai",
+   "base": "screen"
+  },
+  "screen@3": {
+   "kind": "furn",
+   "label": "Layar misi",
+   "action": "",
+   "foot": [
+    0,
+    51,
+    0,
+    0
+   ],
+   "w": 22,
+   "h": 51,
+   "cat": "Santai",
+   "base": "screen"
+  },
+  "briefing@1": {
+   "kind": "furn",
+   "label": "Meja rapat",
+   "action": "Meeting Table",
+   "foot": [
+    0,
+    26,
+    152,
+    62
+   ],
+   "w": 152,
+   "h": 88,
+   "cat": "Santai",
+   "base": "briefing"
+  },
+  "briefing@2": {
+   "kind": "furn",
+   "label": "Meja rapat",
+   "action": "Meeting Table",
+   "foot": [
+    0,
+    29,
+    131,
+    69
+   ],
+   "w": 131,
+   "h": 98,
+   "cat": "Santai",
+   "base": "briefing"
+  },
+  "briefing@3": {
+   "kind": "furn",
+   "label": "Meja rapat",
+   "action": "Meeting Table",
+   "foot": [
+    0,
+    26,
+    152,
+    62
+   ],
+   "w": 152,
+   "h": 88,
+   "cat": "Santai",
+   "base": "briefing"
+  },
+  "planter@1": {
+   "kind": "furn",
+   "label": "Kebun tanaman",
+   "action": "Hydro Rack",
+   "foot": [
+    0,
+    18,
+    31,
+    39
+   ],
+   "w": 31,
+   "h": 57,
+   "cat": "Dapur",
+   "base": "planter"
+  },
+  "planter@2": {
+   "kind": "furn",
+   "label": "Kebun tanaman",
+   "action": "Hydro Rack",
+   "foot": [
+    0,
+    15,
+    57,
+    32
+   ],
+   "w": 57,
+   "h": 47,
+   "cat": "Dapur",
+   "base": "planter"
+  },
+  "planter@3": {
+   "kind": "furn",
+   "label": "Kebun tanaman",
+   "action": "Hydro Rack",
+   "foot": [
+    0,
+    18,
+    31,
+    39
+   ],
+   "w": 31,
+   "h": 57,
+   "cat": "Dapur",
+   "base": "planter"
+  },
+  "herb@1": {
+   "kind": "furn",
+   "label": "Kebun herbal",
+   "action": "Hydro Rack",
+   "foot": [
+    0,
+    18,
+    36,
+    41
+   ],
+   "w": 36,
+   "h": 59,
+   "cat": "Dapur",
+   "base": "herb"
+  },
+  "herb@2": {
+   "kind": "furn",
+   "label": "Kebun herbal",
+   "action": "Hydro Rack",
+   "foot": [
+    0,
+    14,
+    67,
+    32
+   ],
+   "w": 67,
+   "h": 46,
+   "cat": "Dapur",
+   "base": "herb"
+  },
+  "herb@3": {
+   "kind": "furn",
+   "label": "Kebun herbal",
+   "action": "Hydro Rack",
+   "foot": [
+    0,
+    17,
+    37,
+    39
+   ],
+   "w": 37,
+   "h": 56,
+   "cat": "Dapur",
+   "base": "herb"
+  },
+  "bio@1": {
+   "kind": "furn",
+   "label": "Bioreaktor daging",
+   "action": "",
+   "foot": [
+    0,
+    24,
+    51,
+    56
+   ],
+   "w": 51,
+   "h": 80,
+   "cat": "Dapur",
+   "base": "bio"
+  },
+  "bio@2": {
+   "kind": "furn",
+   "label": "Bioreaktor daging",
+   "action": "",
+   "foot": [
+    0,
+    22,
+    61,
+    54
+   ],
+   "w": 61,
+   "h": 76,
+   "cat": "Dapur",
+   "base": "bio"
+  },
+  "bio@3": {
+   "kind": "furn",
+   "label": "Bioreaktor daging",
+   "action": "",
+   "foot": [
+    0,
+    24,
+    51,
+    56
+   ],
+   "w": 51,
+   "h": 80,
+   "cat": "Dapur",
+   "base": "bio"
+  },
+  "bench@1": {
+   "kind": "furn",
+   "label": "Meja kerja",
+   "action": "Workshop",
+   "foot": [
+    0,
+    44,
+    56,
+    65
+   ],
+   "w": 56,
+   "h": 109,
+   "cat": "Gudang",
+   "base": "bench"
+  },
+  "bench@2": {
+   "kind": "furn",
+   "label": "Meja kerja",
+   "action": "Workshop",
+   "foot": [
+    0,
+    34,
+    111,
+    49
+   ],
+   "w": 111,
+   "h": 83,
+   "cat": "Gudang",
+   "base": "bench"
+  },
+  "bench@3": {
+   "kind": "furn",
+   "label": "Meja kerja",
+   "action": "Workshop",
+   "foot": [
+    0,
+    44,
+    56,
+    65
+   ],
+   "w": 56,
+   "h": 109,
+   "cat": "Gudang",
+   "base": "bench"
+  },
+  "shelf@1": {
+   "kind": "furn",
+   "label": "Rak barang",
+   "action": "",
+   "foot": [
+    0,
+    36,
+    40,
+    67
+   ],
+   "w": 40,
+   "h": 103,
+   "cat": "Gudang",
+   "base": "shelf"
+  },
+  "shelf@2": {
+   "kind": "furn",
+   "label": "Rak barang",
+   "action": "",
+   "foot": [
+    0,
+    34,
+    92,
+    64
+   ],
+   "w": 92,
+   "h": 98,
+   "cat": "Gudang",
+   "base": "shelf"
+  },
+  "shelf@3": {
+   "kind": "furn",
+   "label": "Rak barang",
+   "action": "",
+   "foot": [
+    0,
+    35,
+    40,
+    66
+   ],
+   "w": 40,
+   "h": 101,
+   "cat": "Gudang",
+   "base": "shelf"
+  },
+  "crates@1": {
+   "kind": "furn",
+   "label": "Peti tumpuk",
+   "action": "",
+   "foot": [
+    0,
+    23,
+    79,
+    54
+   ],
+   "w": 79,
+   "h": 77,
+   "cat": "Gudang",
+   "base": "crates"
+  },
+  "crates@2": {
+   "kind": "furn",
+   "label": "Peti tumpuk",
+   "action": "",
+   "foot": [
+    0,
+    23,
+    78,
+    54
+   ],
+   "w": 78,
+   "h": 77,
+   "cat": "Gudang",
+   "base": "crates"
+  },
+  "crates@3": {
+   "kind": "furn",
+   "label": "Peti tumpuk",
+   "action": "",
+   "foot": [
+    0,
+    23,
+    78,
+    54
+   ],
+   "w": 78,
+   "h": 77,
+   "cat": "Gudang",
+   "base": "crates"
+  },
+  "scanpod@1": {
+   "kind": "furn",
+   "label": "Pod pindai tubuh",
+   "action": "Body-Scan Pod",
+   "foot": [
+    0,
+    28,
+    92,
+    110
+   ],
+   "w": 92,
+   "h": 138,
+   "cat": "Akses",
+   "base": "scanpod"
+  },
+  "scanpod@2": {
+   "kind": "furn",
+   "label": "Pod pindai tubuh",
+   "action": "Body-Scan Pod",
+   "foot": [
+    0,
+    17,
+    138,
+    68
+   ],
+   "w": 138,
+   "h": 85,
+   "cat": "Akses",
+   "base": "scanpod"
+  },
+  "scanpod@3": {
+   "kind": "furn",
+   "label": "Pod pindai tubuh",
+   "action": "Body-Scan Pod",
+   "foot": [
+    0,
+    28,
+    92,
+    112
+   ],
+   "w": 92,
+   "h": 140,
+   "cat": "Akses",
+   "base": "scanpod"
+  },
+  "pod@1": {
+   "kind": "furn",
+   "label": "Kapsul pemulihan",
+   "action": "Body-Scan Pod",
+   "foot": [
+    0,
+    18,
+    120,
+    56
+   ],
+   "w": 120,
+   "h": 74,
+   "cat": "Akses",
+   "base": "pod"
+  },
+  "pod@2": {
+   "kind": "furn",
+   "label": "Kapsul pemulihan",
+   "action": "Body-Scan Pod",
+   "foot": [
+    0,
+    30,
+    80,
+    90
+   ],
+   "w": 80,
+   "h": 120,
+   "cat": "Akses",
+   "base": "pod"
+  },
+  "pod@3": {
+   "kind": "furn",
+   "label": "Kapsul pemulihan",
+   "action": "Body-Scan Pod",
+   "foot": [
+    0,
+    18,
+    120,
+    56
+   ],
+   "w": 120,
+   "h": 74,
+   "cat": "Akses",
+   "base": "pod"
+  },
+  "tank@1": {
+   "kind": "furn",
+   "label": "Tabung pendingin",
+   "action": "Reactor",
+   "foot": [
+    0,
+    29,
+    58,
+    70
+   ],
+   "w": 58,
+   "h": 99,
+   "cat": "Mesin",
+   "base": "tank"
+  },
+  "tank@2": {
+   "kind": "furn",
+   "label": "Tabung pendingin",
+   "action": "Reactor",
+   "foot": [
+    0,
+    29,
+    70,
+    69
+   ],
+   "w": 70,
+   "h": 98,
+   "cat": "Mesin",
+   "base": "tank"
+  },
+  "tank@3": {
+   "kind": "furn",
+   "label": "Tabung pendingin",
+   "action": "Reactor",
+   "foot": [
+    0,
+    29,
+    59,
+    70
+   ],
+   "w": 59,
+   "h": 99,
+   "cat": "Mesin",
+   "base": "tank"
+  },
+  "reactor@1": {
+   "kind": "furn",
+   "label": "Reaktor",
+   "action": "Reactor",
+   "foot": [
+    0,
+    41,
+    79,
+    93
+   ],
+   "w": 79,
+   "h": 134,
+   "cat": "Mesin",
+   "base": "reactor"
+  },
+  "reactor@2": {
+   "kind": "furn",
+   "label": "Reaktor",
+   "action": "Reactor",
+   "foot": [
+    0,
+    38,
+    120,
+    87
+   ],
+   "w": 120,
+   "h": 125,
+   "cat": "Mesin",
+   "base": "reactor"
+  },
+  "reactor@3": {
+   "kind": "furn",
+   "label": "Reaktor",
+   "action": "Reactor",
+   "foot": [
+    0,
+    41,
+    79,
+    94
+   ],
+   "w": 79,
+   "h": 135,
+   "cat": "Mesin",
+   "base": "reactor"
+  },
+  "engconsole@1": {
+   "kind": "furn",
+   "label": "Konsol mesin",
+   "action": "",
+   "foot": [
+    0,
+    22,
+    52,
+    53
+   ],
+   "w": 52,
+   "h": 75,
+   "cat": "Mesin",
+   "base": "engconsole"
+  },
+  "engconsole@2": {
+   "kind": "furn",
+   "label": "Konsol mesin",
+   "action": "",
+   "foot": [
+    0,
+    23,
+    131,
+    53
+   ],
+   "w": 131,
+   "h": 76,
+   "cat": "Mesin",
+   "base": "engconsole"
+  },
+  "engconsole@3": {
+   "kind": "furn",
+   "label": "Konsol mesin",
+   "action": "",
+   "foot": [
+    0,
+    22,
+    52,
+    53
+   ],
+   "w": 52,
+   "h": 75,
+   "cat": "Mesin",
+   "base": "engconsole"
+  },
+  "toolchest@1": {
+   "kind": "furn",
+   "label": "Laci alat",
+   "action": "",
+   "foot": [
+    0,
+    16,
+    30,
+    39
+   ],
+   "w": 30,
+   "h": 55,
+   "cat": "Mesin",
+   "base": "toolchest"
+  },
+  "toolchest@2": {
+   "kind": "furn",
+   "label": "Laci alat",
+   "action": "",
+   "foot": [
+    0,
+    16,
+    50,
+    39
+   ],
+   "w": 50,
+   "h": 55,
+   "cat": "Mesin",
+   "base": "toolchest"
+  },
+  "toolchest@3": {
+   "kind": "furn",
+   "label": "Laci alat",
+   "action": "",
+   "foot": [
+    0,
+    16,
+    30,
+    39
+   ],
+   "w": 30,
+   "h": 55,
+   "cat": "Mesin",
+   "base": "toolchest"
+  },
+  "generator@1": {
+   "kind": "furn",
+   "label": "Generator",
+   "action": "",
+   "foot": [
+    0,
+    28,
+    69,
+    65
+   ],
+   "w": 69,
+   "h": 93,
+   "cat": "Mesin",
+   "base": "generator"
+  },
+  "generator@2": {
+   "kind": "furn",
+   "label": "Generator",
+   "action": "",
+   "foot": [
+    0,
+    27,
+    128,
+    64
+   ],
+   "w": 128,
+   "h": 91,
+   "cat": "Mesin",
+   "base": "generator"
+  },
+  "generator@3": {
+   "kind": "furn",
+   "label": "Generator",
+   "action": "",
+   "foot": [
+    0,
+    28,
+    69,
+    65
+   ],
+   "w": 69,
+   "h": 93,
+   "cat": "Mesin",
+   "base": "generator"
+  },
+  "engbench@1": {
+   "kind": "furn",
+   "label": "Meja mesin",
+   "action": "",
+   "foot": [
+    0,
+    18,
+    59,
+    42
+   ],
+   "w": 59,
+   "h": 60,
+   "cat": "Mesin",
+   "base": "engbench"
+  },
+  "engbench@2": {
+   "kind": "furn",
+   "label": "Meja mesin",
+   "action": "",
+   "foot": [
+    0,
+    21,
+    97,
+    49
+   ],
+   "w": 97,
+   "h": 70,
+   "cat": "Mesin",
+   "base": "engbench"
+  },
+  "engbench@3": {
+   "kind": "furn",
+   "label": "Meja mesin",
+   "action": "",
+   "foot": [
+    0,
+    18,
+    60,
+    42
+   ],
+   "w": 60,
+   "h": 60,
+   "cat": "Mesin",
+   "base": "engbench"
+  },
+  "machine@1": {
+   "kind": "furn",
+   "label": "Mesin bubut",
+   "action": "",
+   "foot": [
+    0,
+    23,
+    73,
+    53
+   ],
+   "w": 73,
+   "h": 76,
+   "cat": "Mesin",
+   "base": "machine"
+  },
+  "machine@2": {
+   "kind": "furn",
+   "label": "Mesin bubut",
+   "action": "",
+   "foot": [
+    0,
+    23,
+    72,
+    53
+   ],
+   "w": 72,
+   "h": 76,
+   "cat": "Mesin",
+   "base": "machine"
+  },
+  "machine@3": {
+   "kind": "furn",
+   "label": "Mesin bubut",
+   "action": "",
+   "foot": [
+    0,
+    23,
+    73,
+    53
+   ],
+   "w": 73,
+   "h": 76,
+   "cat": "Mesin",
+   "base": "machine"
+  },
+  "mapconsole@1": {
+   "kind": "furn",
+   "label": "Peta navigasi",
+   "action": "Cockpit Console",
+   "foot": [
+    0,
+    25,
+    58,
+    50
+   ],
+   "w": 58,
+   "h": 75,
+   "cat": "Kokpit",
+   "base": "mapconsole"
+  },
+  "mapconsole@2": {
+   "kind": "furn",
+   "label": "Peta navigasi",
+   "action": "Cockpit Console",
+   "foot": [
+    0,
+    25,
+    129,
+    51
+   ],
+   "w": 129,
+   "h": 76,
+   "cat": "Kokpit",
+   "base": "mapconsole"
+  },
+  "mapconsole@3": {
+   "kind": "furn",
+   "label": "Peta navigasi",
+   "action": "Cockpit Console",
+   "foot": [
+    0,
+    25,
+    59,
+    50
+   ],
+   "w": 59,
+   "h": 75,
+   "cat": "Kokpit",
+   "base": "mapconsole"
+  },
+  "cabinet@1": {
+   "kind": "furn",
+   "label": "Loker kokpit",
+   "action": "",
+   "foot": [
+    0,
+    22,
+    38,
+    52
+   ],
+   "w": 38,
+   "h": 74,
+   "cat": "Kokpit",
+   "base": "cabinet"
+  },
+  "cabinet@2": {
+   "kind": "furn",
+   "label": "Loker kokpit",
+   "action": "",
+   "foot": [
+    0,
+    23,
+    52,
+    52
+   ],
+   "w": 52,
+   "h": 75,
+   "cat": "Kokpit",
+   "base": "cabinet"
+  },
+  "cabinet@3": {
+   "kind": "furn",
+   "label": "Loker kokpit",
+   "action": "",
+   "foot": [
+    0,
+    22,
+    37,
+    52
+   ],
+   "w": 37,
+   "h": 74,
+   "cat": "Kokpit",
+   "base": "cabinet"
+  },
+  "rack@1": {
+   "kind": "furn",
+   "label": "Rak kokpit",
+   "action": "",
+   "foot": [
+    0,
+    22,
+    30,
+    53
+   ],
+   "w": 30,
+   "h": 75,
+   "cat": "Kokpit",
+   "base": "rack"
+  },
+  "rack@2": {
+   "kind": "furn",
+   "label": "Rak kokpit",
+   "action": "",
+   "foot": [
+    0,
+    22,
+    68,
+    53
+   ],
+   "w": 68,
+   "h": 75,
+   "cat": "Kokpit",
+   "base": "rack"
+  },
+  "rack@3": {
+   "kind": "furn",
+   "label": "Rak kokpit",
+   "action": "",
+   "foot": [
+    0,
+    22,
+    31,
+    53
+   ],
+   "w": 31,
+   "h": 75,
+   "cat": "Kokpit",
+   "base": "rack"
+  },
+  "seat_a@1": {
+   "kind": "furn",
+   "label": "Kursi pilot",
+   "action": "",
+   "foot": [
+    0,
+    32,
+    72,
+    75
+   ],
+   "w": 72,
+   "h": 107,
+   "cat": "Kokpit",
+   "base": "seat_a"
+  },
+  "seat_a@2": {
+   "kind": "furn",
+   "label": "Kursi pilot",
+   "action": "",
+   "foot": [
+    0,
+    31,
+    71,
+    72
+   ],
+   "w": 71,
+   "h": 103,
+   "cat": "Kokpit",
+   "base": "seat_a"
+  },
+  "seat_a@3": {
+   "kind": "furn",
+   "label": "Kursi pilot",
+   "action": "",
+   "foot": [
+    0,
+    32,
+    71,
+    76
+   ],
+   "w": 71,
+   "h": 108,
+   "cat": "Kokpit",
+   "base": "seat_a"
+  },
+  "seat_b@1": {
+   "kind": "furn",
+   "label": "Kursi kopilot",
+   "action": "",
+   "foot": [
+    0,
+    32,
+    72,
+    75
+   ],
+   "w": 72,
+   "h": 107,
+   "cat": "Kokpit",
+   "base": "seat_b"
+  },
+  "seat_b@2": {
+   "kind": "furn",
+   "label": "Kursi kopilot",
+   "action": "",
+   "foot": [
+    0,
+    31,
+    71,
+    72
+   ],
+   "w": 71,
+   "h": 103,
+   "cat": "Kokpit",
+   "base": "seat_b"
+  },
+  "seat_b@3": {
+   "kind": "furn",
+   "label": "Kursi kopilot",
+   "action": "",
+   "foot": [
+    0,
+    32,
+    71,
+    76
+   ],
+   "w": 71,
+   "h": 108,
+   "cat": "Kokpit",
+   "base": "seat_b"
+  },
+  "dash_a@1": {
+   "kind": "furn",
+   "label": "Panel kemudi atas",
+   "action": "",
+   "foot": [
+    0,
+    31,
+    65,
+    72
+   ],
+   "w": 65,
+   "h": 103,
+   "cat": "Kokpit",
+   "base": "dash_a"
+  },
+  "dash_a@2": {
+   "kind": "furn",
+   "label": "Panel kemudi atas",
+   "action": "",
+   "foot": [
+    0,
+    32,
+    66,
+    75
+   ],
+   "w": 66,
+   "h": 107,
+   "cat": "Kokpit",
+   "base": "dash_a"
+  },
+  "dash_a@3": {
+   "kind": "furn",
+   "label": "Panel kemudi atas",
+   "action": "",
+   "foot": [
+    0,
+    31,
+    65,
+    72
+   ],
+   "w": 65,
+   "h": 103,
+   "cat": "Kokpit",
+   "base": "dash_a"
+  },
+  "dash_b@1": {
+   "kind": "furn",
+   "label": "Panel kemudi bawah",
+   "action": "",
+   "foot": [
+    0,
+    31,
+    65,
+    72
+   ],
+   "w": 65,
+   "h": 103,
+   "cat": "Kokpit",
+   "base": "dash_b"
+  },
+  "dash_b@2": {
+   "kind": "furn",
+   "label": "Panel kemudi bawah",
+   "action": "",
+   "foot": [
+    0,
+    32,
+    66,
+    75
+   ],
+   "w": 66,
+   "h": 107,
+   "cat": "Kokpit",
+   "base": "dash_b"
+  },
+  "dash_b@3": {
+   "kind": "furn",
+   "label": "Panel kemudi bawah",
+   "action": "",
+   "foot": [
+    0,
+    31,
+    65,
+    72
+   ],
+   "w": 65,
+   "h": 103,
+   "cat": "Kokpit",
+   "base": "dash_b"
+  },
+  "chest@1": {
+   "kind": "furn",
+   "label": "Peti kokpit",
+   "action": "",
+   "foot": [
+    0,
+    18,
+    54,
+    42
+   ],
+   "w": 54,
+   "h": 60,
+   "cat": "Gudang",
+   "base": "chest"
+  },
+  "chest@2": {
+   "kind": "furn",
+   "label": "Peti kokpit",
+   "action": "",
+   "foot": [
+    0,
+    18,
+    72,
+    41
+   ],
+   "w": 72,
+   "h": 59,
+   "cat": "Gudang",
+   "base": "chest"
+  },
+  "chest@3": {
+   "kind": "furn",
+   "label": "Peti kokpit",
+   "action": "",
+   "foot": [
+    0,
+    18,
+    52,
+    42
+   ],
+   "w": 52,
+   "h": 60,
+   "cat": "Gudang",
+   "base": "chest"
+  },
+  "starmap@1": {
+   "kind": "furn",
+   "label": "Peta bintang",
+   "action": "Star Map",
+   "foot": [
+    0,
+    37,
+    91,
+    37
+   ],
+   "w": 91,
+   "h": 74,
+   "cat": "Kokpit",
+   "base": "starmap"
+  },
+  "starmap@2": {
+   "kind": "furn",
+   "label": "Peta bintang",
+   "action": "Star Map",
+   "foot": [
+    0,
+    40,
+    81,
+    41
+   ],
+   "w": 81,
+   "h": 81,
+   "cat": "Kokpit",
+   "base": "starmap"
+  },
+  "starmap@3": {
+   "kind": "furn",
+   "label": "Peta bintang",
+   "action": "Star Map",
+   "foot": [
+    0,
+    37,
+    91,
+    37
+   ],
+   "w": 91,
+   "h": 74,
+   "cat": "Kokpit",
+   "base": "starmap"
+  },
+  "ramp@1": {
+   "kind": "furn",
+   "label": "Pintu rampa",
+   "action": "",
+   "foot": [
+    0,
+    53,
+    57,
+    53
+   ],
+   "w": 57,
+   "h": 106,
+   "cat": "Akses",
+   "base": "ramp"
+  },
+  "ramp@2": {
+   "kind": "furn",
+   "label": "Pintu rampa",
+   "action": "",
+   "foot": [
+    0,
+    53,
+    90,
+    53
+   ],
+   "w": 90,
+   "h": 106,
+   "cat": "Akses",
+   "base": "ramp"
+  },
+  "ramp@3": {
+   "kind": "furn",
+   "label": "Pintu rampa",
+   "action": "",
+   "foot": [
+    0,
+    53,
+    57,
+    53
+   ],
+   "w": 57,
+   "h": 106,
+   "cat": "Akses",
+   "base": "ramp"
+  },
+  "hatchopen@1": {
+   "kind": "furn",
+   "label": "Pintu pesawat terbuka",
+   "action": "",
+   "foot": [
+    0,
+    42,
+    48,
+    41
+   ],
+   "w": 48,
+   "h": 83,
+   "cat": "Akses",
+   "base": "hatchopen"
+  },
+  "hatchopen@2": {
+   "kind": "furn",
+   "label": "Pintu pesawat terbuka",
+   "action": "",
+   "foot": [
+    0,
+    46,
+    100,
+    45
+   ],
+   "w": 100,
+   "h": 91,
+   "cat": "Akses",
+   "base": "hatchopen"
+  },
+  "hatchopen@3": {
+   "kind": "furn",
+   "label": "Pintu pesawat terbuka",
+   "action": "",
+   "foot": [
+    0,
+    42,
+    49,
+    41
+   ],
+   "w": 49,
+   "h": 83,
+   "cat": "Akses",
+   "base": "hatchopen"
+  },
+  "container@1": {
+   "kind": "furn",
+   "label": "Peti kargo",
+   "action": "",
+   "foot": [
+    0,
+    40,
+    109,
+    40
+   ],
+   "w": 109,
+   "h": 80,
+   "cat": "Gudang",
+   "base": "container"
+  },
+  "container@2": {
+   "kind": "furn",
+   "label": "Peti kargo",
+   "action": "",
+   "foot": [
+    0,
+    40,
+    110,
+    40
+   ],
+   "w": 110,
+   "h": 80,
+   "cat": "Gudang",
+   "base": "container"
+  },
+  "container@3": {
+   "kind": "furn",
+   "label": "Peti kargo",
+   "action": "",
+   "foot": [
+    0,
+    40,
+    110,
+    40
+   ],
+   "w": 110,
+   "h": 80,
+   "cat": "Gudang",
+   "base": "container"
+  },
+  "cargorack@1": {
+   "kind": "furn",
+   "label": "Rak modular",
+   "action": "",
+   "foot": [
+    0,
+    42,
+    50,
+    41
+   ],
+   "w": 50,
+   "h": 83,
+   "cat": "Gudang",
+   "base": "cargorack"
+  },
+  "cargorack@2": {
+   "kind": "furn",
+   "label": "Rak modular",
+   "action": "",
+   "foot": [
+    0,
+    42,
+    100,
+    41
+   ],
+   "w": 100,
+   "h": 83,
+   "cat": "Gudang",
+   "base": "cargorack"
+  },
+  "cargorack@3": {
+   "kind": "furn",
+   "label": "Rak modular",
+   "action": "",
+   "foot": [
+    0,
+    42,
+    50,
+    41
+   ],
+   "w": 50,
+   "h": 83,
+   "cat": "Gudang",
+   "base": "cargorack"
+  },
+  "bigcabinet@1": {
+   "kind": "furn",
+   "label": "Lemari industri",
+   "action": "",
+   "foot": [
+    0,
+    43,
+    43,
+    43
+   ],
+   "w": 43,
+   "h": 86,
+   "cat": "Gudang",
+   "base": "bigcabinet"
+  },
+  "bigcabinet@2": {
+   "kind": "furn",
+   "label": "Lemari industri",
+   "action": "",
+   "foot": [
+    0,
+    43,
+    61,
+    43
+   ],
+   "w": 61,
+   "h": 86,
+   "cat": "Gudang",
+   "base": "bigcabinet"
+  },
+  "bigcabinet@3": {
+   "kind": "furn",
+   "label": "Lemari industri",
+   "action": "",
+   "foot": [
+    0,
+    43,
+    43,
+    43
+   ],
+   "w": 43,
+   "h": 86,
+   "cat": "Gudang",
+   "base": "bigcabinet"
+  },
+  "cargostack@1": {
+   "kind": "furn",
+   "label": "Tumpukan kargo",
+   "action": "",
+   "foot": [
+    0,
+    36,
+    67,
+    35
+   ],
+   "w": 67,
+   "h": 71,
+   "cat": "Gudang",
+   "base": "cargostack"
+  },
+  "cargostack@2": {
+   "kind": "furn",
+   "label": "Tumpukan kargo",
+   "action": "",
+   "foot": [
+    0,
+    36,
+    76,
+    35
+   ],
+   "w": 76,
+   "h": 71,
+   "cat": "Gudang",
+   "base": "cargostack"
+  },
+  "cargostack@3": {
+   "kind": "furn",
+   "label": "Tumpukan kargo",
+   "action": "",
+   "foot": [
+    0,
+    35,
+    67,
+    35
+   ],
+   "w": 67,
+   "h": 70,
+   "cat": "Gudang",
+   "base": "cargostack"
+  },
+  "gasrack@1": {
+   "kind": "furn",
+   "label": "Rak gas",
+   "action": "",
+   "foot": [
+    0,
+    32,
+    39,
+    32
+   ],
+   "w": 39,
+   "h": 64,
+   "cat": "Gudang",
+   "base": "gasrack"
+  },
+  "gasrack@2": {
+   "kind": "furn",
+   "label": "Rak gas",
+   "action": "",
+   "foot": [
+    0,
+    30,
+    61,
+    31
+   ],
+   "w": 61,
+   "h": 61,
+   "cat": "Gudang",
+   "base": "gasrack"
+  },
+  "gasrack@3": {
+   "kind": "furn",
+   "label": "Rak gas",
+   "action": "",
+   "foot": [
+    0,
+    32,
+    40,
+    32
+   ],
+   "w": 40,
+   "h": 64,
+   "cat": "Gudang",
+   "base": "gasrack"
+  },
+  "bar@1": {
+   "kind": "furn",
+   "label": "Konter bar",
+   "action": "",
+   "foot": [
+    0,
+    48,
+    95,
+    47
+   ],
+   "w": 95,
+   "h": 95,
+   "cat": "Dapur",
+   "base": "bar"
+  },
+  "bar@2": {
+   "kind": "furn",
+   "label": "Konter bar",
+   "action": "",
+   "foot": [
+    0,
+    47,
+    151,
+    47
+   ],
+   "w": 151,
+   "h": 94,
+   "cat": "Dapur",
+   "base": "bar"
+  },
+  "bar@3": {
+   "kind": "furn",
+   "label": "Konter bar",
+   "action": "",
+   "foot": [
+    0,
+    48,
+    94,
+    47
+   ],
+   "w": 94,
+   "h": 95,
+   "cat": "Dapur",
+   "base": "bar"
+  },
+  "fridge@1": {
+   "kind": "furn",
+   "label": "Kulkas",
+   "action": "",
+   "foot": [
+    0,
+    44,
+    48,
+    43
+   ],
+   "w": 48,
+   "h": 87,
+   "cat": "Dapur",
+   "base": "fridge"
+  },
+  "fridge@2": {
+   "kind": "furn",
+   "label": "Kulkas",
+   "action": "",
+   "foot": [
+    0,
+    44,
+    53,
+    43
+   ],
+   "w": 53,
+   "h": 87,
+   "cat": "Dapur",
+   "base": "fridge"
+  },
+  "fridge@3": {
+   "kind": "furn",
+   "label": "Kulkas",
+   "action": "",
+   "foot": [
+    0,
+    44,
+    48,
+    43
+   ],
+   "w": 48,
+   "h": 87,
+   "cat": "Dapur",
+   "base": "fridge"
+  },
+  "coffee@1": {
+   "kind": "furn",
+   "label": "Mesin kopi",
+   "action": "",
+   "foot": [
+    0,
+    38,
+    47,
+    38
+   ],
+   "w": 47,
+   "h": 76,
+   "cat": "Dapur",
+   "base": "coffee"
+  },
+  "coffee@2": {
+   "kind": "furn",
+   "label": "Mesin kopi",
+   "action": "",
+   "foot": [
+    0,
+    40,
+    67,
+    39
+   ],
+   "w": 67,
+   "h": 79,
+   "cat": "Dapur",
+   "base": "coffee"
+  },
+  "coffee@3": {
+   "kind": "furn",
+   "label": "Mesin kopi",
+   "action": "",
+   "foot": [
+    0,
+    38,
+    47,
+    38
+   ],
+   "w": 47,
+   "h": 76,
+   "cat": "Dapur",
+   "base": "coffee"
+  },
+  "galleysink@1": {
+   "kind": "furn",
+   "label": "Wastafel dapur",
+   "action": "",
+   "foot": [
+    0,
+    40,
+    44,
+    39
+   ],
+   "w": 44,
+   "h": 79,
+   "cat": "Dapur",
+   "base": "galleysink"
+  },
+  "galleysink@2": {
+   "kind": "furn",
+   "label": "Wastafel dapur",
+   "action": "",
+   "foot": [
+    0,
+    38,
+    66,
+    38
+   ],
+   "w": 66,
+   "h": 76,
+   "cat": "Dapur",
+   "base": "galleysink"
+  },
+  "galleysink@3": {
+   "kind": "furn",
+   "label": "Wastafel dapur",
+   "action": "",
+   "foot": [
+    0,
+    40,
+    44,
+    39
+   ],
+   "w": 44,
+   "h": 79,
+   "cat": "Dapur",
+   "base": "galleysink"
+  },
+  "barshelf@1": {
+   "kind": "furn",
+   "label": "Rak minuman",
+   "action": "",
+   "foot": [
+    0,
+    42,
+    26,
+    41
+   ],
+   "w": 26,
+   "h": 83,
+   "cat": "Dapur",
+   "base": "barshelf"
+  },
+  "barshelf@2": {
+   "kind": "furn",
+   "label": "Rak minuman",
+   "action": "",
+   "foot": [
+    0,
+    42,
+    76,
+    41
+   ],
+   "w": 76,
+   "h": 83,
+   "cat": "Dapur",
+   "base": "barshelf"
+  },
+  "barshelf@3": {
+   "kind": "furn",
+   "label": "Rak minuman",
+   "action": "",
+   "foot": [
+    0,
+    42,
+    26,
+    41
+   ],
+   "w": 26,
+   "h": 83,
+   "cat": "Dapur",
+   "base": "barshelf"
+  },
+  "sofa@1": {
+   "kind": "furn",
+   "label": "Sofa",
+   "action": "",
+   "foot": [
+    0,
+    40,
+    53,
+    39
+   ],
+   "w": 53,
+   "h": 79,
+   "cat": "Santai",
+   "base": "sofa"
+  },
+  "sofa@2": {
+   "kind": "furn",
+   "label": "Sofa",
+   "action": "",
+   "foot": [
+    0,
+    32,
+    129,
+    33
+   ],
+   "w": 129,
+   "h": 65,
+   "cat": "Santai",
+   "base": "sofa"
+  },
+  "sofa@3": {
+   "kind": "furn",
+   "label": "Sofa",
+   "action": "",
+   "foot": [
+    0,
+    40,
+    53,
+    39
+   ],
+   "w": 53,
+   "h": 79,
+   "cat": "Santai",
+   "base": "sofa"
+  },
+  "coffeetable@1": {
+   "kind": "furn",
+   "label": "Meja kopi",
+   "action": "",
+   "foot": [
+    0,
+    31,
+    52,
+    31
+   ],
+   "w": 52,
+   "h": 62,
+   "cat": "Santai",
+   "base": "coffeetable"
+  },
+  "coffeetable@2": {
+   "kind": "furn",
+   "label": "Meja kopi",
+   "action": "",
+   "foot": [
+    0,
+    28,
+    76,
+    28
+   ],
+   "w": 76,
+   "h": 56,
+   "cat": "Santai",
+   "base": "coffeetable"
+  },
+  "coffeetable@3": {
+   "kind": "furn",
+   "label": "Meja kopi",
+   "action": "",
+   "foot": [
+    0,
+    32,
+    52,
+    31
+   ],
+   "w": 52,
+   "h": 63,
+   "cat": "Santai",
+   "base": "coffeetable"
+  },
+  "armchair@1": {
+   "kind": "furn",
+   "label": "Kursi santai",
+   "action": "",
+   "foot": [
+    0,
+    37,
+    52,
+    37
+   ],
+   "w": 52,
+   "h": 74,
+   "cat": "Santai",
+   "base": "armchair"
+  },
+  "armchair@2": {
+   "kind": "furn",
+   "label": "Kursi santai",
+   "action": "",
+   "foot": [
+    0,
+    36,
+    56,
+    36
+   ],
+   "w": 56,
+   "h": 72,
+   "cat": "Santai",
+   "base": "armchair"
+  },
+  "armchair@3": {
+   "kind": "furn",
+   "label": "Kursi santai",
+   "action": "",
+   "foot": [
+    0,
+    37,
+    52,
+    37
+   ],
+   "w": 52,
+   "h": 74,
+   "cat": "Santai",
+   "base": "armchair"
+  },
+  "dispenser@1": {
+   "kind": "furn",
+   "label": "Dispenser makanan",
+   "action": "",
+   "foot": [
+    0,
+    44,
+    50,
+    45
+   ],
+   "w": 50,
+   "h": 89,
+   "cat": "Dapur",
+   "base": "dispenser"
+  },
+  "dispenser@2": {
+   "kind": "furn",
+   "label": "Dispenser makanan",
+   "action": "",
+   "foot": [
+    0,
+    46,
+    74,
+    45
+   ],
+   "w": 74,
+   "h": 91,
+   "cat": "Dapur",
+   "base": "dispenser"
+  },
+  "dispenser@3": {
+   "kind": "furn",
+   "label": "Dispenser makanan",
+   "action": "",
+   "foot": [
+    0,
+    44,
+    49,
+    45
+   ],
+   "w": 49,
+   "h": 89,
+   "cat": "Dapur",
+   "base": "dispenser"
+  },
+  "chair@1": {
+   "kind": "furn",
+   "label": "Kursi putar",
+   "action": "",
+   "foot": [
+    0,
+    36,
+    44,
+    37
+   ],
+   "w": 44,
+   "h": 73,
+   "cat": "Kamar",
+   "base": "chair"
+  },
+  "chair@2": {
+   "kind": "furn",
+   "label": "Kursi putar",
+   "action": "",
+   "foot": [
+    0,
+    36,
+    50,
+    35
+   ],
+   "w": 50,
+   "h": 71,
+   "cat": "Kamar",
+   "base": "chair"
+  },
+  "chair@3": {
+   "kind": "furn",
+   "label": "Kursi putar",
+   "action": "",
+   "foot": [
+    0,
+    37,
+    44,
+    37
+   ],
+   "w": 44,
+   "h": 74,
+   "cat": "Kamar",
+   "base": "chair"
+  },
+  "bookshelf@1": {
+   "kind": "furn",
+   "label": "Rak buku",
+   "action": "",
+   "foot": [
+    0,
+    43,
+    35,
+    43
+   ],
+   "w": 35,
+   "h": 86,
+   "cat": "Kamar",
+   "base": "bookshelf"
+  },
+  "bookshelf@2": {
+   "kind": "furn",
+   "label": "Rak buku",
+   "action": "",
+   "foot": [
+    0,
+    43,
+    63,
+    43
+   ],
+   "w": 63,
+   "h": 86,
+   "cat": "Kamar",
+   "base": "bookshelf"
+  },
+  "bookshelf@3": {
+   "kind": "furn",
+   "label": "Rak buku",
+   "action": "",
+   "foot": [
+    0,
+    43,
+    36,
+    43
+   ],
+   "w": 36,
+   "h": 86,
+   "cat": "Kamar",
+   "base": "bookshelf"
+  },
+  "nightstand@1": {
+   "kind": "furn",
+   "label": "Meja samping",
+   "action": "",
+   "foot": [
+    0,
+    35,
+    41,
+    35
+   ],
+   "w": 41,
+   "h": 70,
+   "cat": "Kamar",
+   "base": "nightstand"
+  },
+  "nightstand@2": {
+   "kind": "furn",
+   "label": "Meja samping",
+   "action": "",
+   "foot": [
+    0,
+    34,
+    54,
+    35
+   ],
+   "w": 54,
+   "h": 69,
+   "cat": "Kamar",
+   "base": "nightstand"
+  },
+  "nightstand@3": {
+   "kind": "furn",
+   "label": "Meja samping",
+   "action": "",
+   "foot": [
+    0,
+    35,
+    41,
+    35
+   ],
+   "w": 41,
+   "h": 70,
+   "cat": "Kamar",
+   "base": "nightstand"
+  },
+  "footlocker@1": {
+   "kind": "furn",
+   "label": "Peti barang",
+   "action": "",
+   "foot": [
+    0,
+    34,
+    55,
+    33
+   ],
+   "w": 55,
+   "h": 67,
+   "cat": "Kamar",
+   "base": "footlocker"
+  },
+  "footlocker@2": {
+   "kind": "furn",
+   "label": "Peti barang",
+   "action": "",
+   "foot": [
+    0,
+    32,
+    76,
+    33
+   ],
+   "w": 76,
+   "h": 65,
+   "cat": "Kamar",
+   "base": "footlocker"
+  },
+  "footlocker@3": {
+   "kind": "furn",
+   "label": "Peti barang",
+   "action": "",
+   "foot": [
+    0,
+    34,
+    53,
+    33
+   ],
+   "w": 53,
+   "h": 67,
+   "cat": "Kamar",
+   "base": "footlocker"
+  },
+  "showerpod@1": {
+   "kind": "furn",
+   "label": "Bilik mandi",
+   "action": "",
+   "foot": [
+    0,
+    42,
+    60,
+    41
+   ],
+   "w": 60,
+   "h": 83,
+   "cat": "Mandi",
+   "base": "showerpod"
+  },
+  "showerpod@2": {
+   "kind": "furn",
+   "label": "Bilik mandi",
+   "action": "",
+   "foot": [
+    0,
+    42,
+    70,
+    43
+   ],
+   "w": 70,
+   "h": 85,
+   "cat": "Mandi",
+   "base": "showerpod"
+  },
+  "showerpod@3": {
+   "kind": "furn",
+   "label": "Bilik mandi",
+   "action": "",
+   "foot": [
+    0,
+    42,
+    60,
+    41
+   ],
+   "w": 60,
+   "h": 83,
+   "cat": "Mandi",
+   "base": "showerpod"
+  },
+  "vactoilet@1": {
+   "kind": "furn",
+   "label": "Toilet vakum",
+   "action": "",
+   "foot": [
+    0,
+    36,
+    57,
+    37
+   ],
+   "w": 57,
+   "h": 73,
+   "cat": "Mandi",
+   "base": "vactoilet"
+  },
+  "vactoilet@2": {
+   "kind": "furn",
+   "label": "Toilet vakum",
+   "action": "",
+   "foot": [
+    0,
+    33,
+    76,
+    33
+   ],
+   "w": 76,
+   "h": 66,
+   "cat": "Mandi",
+   "base": "vactoilet"
+  },
+  "vactoilet@3": {
+   "kind": "furn",
+   "label": "Toilet vakum",
+   "action": "",
+   "foot": [
+    0,
+    37,
+    57,
+    37
+   ],
+   "w": 57,
+   "h": 74,
+   "cat": "Mandi",
+   "base": "vactoilet"
+  },
+  "washbasin@1": {
+   "kind": "furn",
+   "label": "Wastafel cermin",
+   "action": "",
+   "foot": [
+    0,
+    42,
+    42,
+    41
+   ],
+   "w": 42,
+   "h": 83,
+   "cat": "Mandi",
+   "base": "washbasin"
+  },
+  "washbasin@2": {
+   "kind": "furn",
+   "label": "Wastafel cermin",
+   "action": "",
+   "foot": [
+    0,
+    42,
+    56,
+    43
+   ],
+   "w": 56,
+   "h": 85,
+   "cat": "Mandi",
+   "base": "washbasin"
+  },
+  "washbasin@3": {
+   "kind": "furn",
+   "label": "Wastafel cermin",
+   "action": "",
+   "foot": [
+    0,
+    42,
+    42,
+    42
+   ],
+   "w": 42,
+   "h": 84,
+   "cat": "Mandi",
+   "base": "washbasin"
+  },
+  "medcab@1": {
+   "kind": "furn",
+   "label": "Lemari obat",
+   "action": "",
+   "foot": [
+    0,
+    41,
+    35,
+    41
+   ],
+   "w": 35,
+   "h": 82,
+   "cat": "Mandi",
+   "base": "medcab"
+  },
+  "medcab@2": {
+   "kind": "furn",
+   "label": "Lemari obat",
+   "action": "",
+   "foot": [
+    0,
+    41,
+    58,
+    41
+   ],
+   "w": 58,
+   "h": 82,
+   "cat": "Mandi",
+   "base": "medcab"
+  },
+  "medcab@3": {
+   "kind": "furn",
+   "label": "Lemari obat",
+   "action": "",
+   "foot": [
+    0,
+    41,
+    35,
+    41
+   ],
+   "w": 35,
+   "h": 82,
+   "cat": "Mandi",
+   "base": "medcab"
+  },
+  "towel@1": {
+   "kind": "furn",
+   "label": "Rak handuk",
+   "action": "",
+   "foot": [
+    0,
+    40,
+    35,
+    41
+   ],
+   "w": 35,
+   "h": 81,
+   "cat": "Mandi",
+   "base": "towel"
+  },
+  "towel@2": {
+   "kind": "furn",
+   "label": "Rak handuk",
+   "action": "",
+   "foot": [
+    0,
+    40,
+    62,
+    40
+   ],
+   "w": 62,
+   "h": 80,
+   "cat": "Mandi",
+   "base": "towel"
+  },
+  "towel@3": {
+   "kind": "furn",
+   "label": "Rak handuk",
+   "action": "",
+   "foot": [
+    0,
+    40,
+    35,
+    41
+   ],
+   "w": 35,
+   "h": 81,
+   "cat": "Mandi",
+   "base": "towel"
+  },
+  "washer@1": {
+   "kind": "furn",
+   "label": "Mesin cuci",
+   "action": "",
+   "foot": [
+    0,
+    41,
+    57,
+    41
+   ],
+   "w": 57,
+   "h": 82,
+   "cat": "Mandi",
+   "base": "washer"
+  },
+  "washer@2": {
+   "kind": "furn",
+   "label": "Mesin cuci",
+   "action": "",
+   "foot": [
+    0,
+    44,
+    77,
+    43
+   ],
+   "w": 77,
+   "h": 87,
+   "cat": "Mandi",
+   "base": "washer"
+  },
+  "washer@3": {
+   "kind": "furn",
+   "label": "Mesin cuci",
+   "action": "",
+   "foot": [
+    0,
+    41,
+    56,
+    41
+   ],
+   "w": 56,
+   "h": 82,
+   "cat": "Mandi",
+   "base": "washer"
+  },
+  "thruster@1": {
+   "kind": "furn",
+   "label": "Nosel pendorong",
+   "action": "",
+   "foot": [
+    0,
+    38,
+    89,
+    37
+   ],
+   "w": 89,
+   "h": 75,
+   "cat": "Mesin",
+   "base": "thruster"
+  },
+  "thruster@2": {
+   "kind": "furn",
+   "label": "Nosel pendorong",
+   "action": "",
+   "foot": [
+    0,
+    46,
+    70,
+    47
+   ],
+   "w": 70,
+   "h": 93,
+   "cat": "Mesin",
+   "base": "thruster"
+  },
+  "thruster@3": {
+   "kind": "furn",
+   "label": "Nosel pendorong",
+   "action": "",
+   "foot": [
+    0,
+    45,
+    69,
+    45
+   ],
+   "w": 69,
+   "h": 90,
+   "cat": "Mesin",
+   "base": "thruster"
   }
  },
  "layout": [
