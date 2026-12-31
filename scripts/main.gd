@@ -18,15 +18,18 @@ func _ready() -> void:
 	dialog = Dialog.new()
 	dialog.player = player
 	add_child(dialog)
-	for spot in $ShipInterior.get_children():
-		if spot is ShipInteractable:
-			spot.used.connect(_on_spot.bind(spot.display_name))
+	$ShipInterior.spot_used.connect(_on_spot)
+	var editor: CanvasLayer = preload("res://scripts/ui/ship_editor.gd").new()
+	editor.ship = $ShipInterior
+	editor.player = player
+	editor.hidden_ui = [hud, crew]
+	add_child(editor)
 	hud.bind(player)
 	hud.attack_pressed.connect(dialog.bag)
 	if GameState.data.eva:
 		player.set_eva(true)
 	if GameState.data.from_planet:
-		player.position = Vector2(1642, 540)
+		player.position = $ShipInterior.free_spot(Vector2(1666, 640))
 		player.camera.snap()
 		GameState.data.from_planet = false
 	GameState.data.o2 = 100.0
@@ -109,7 +112,7 @@ func show_airlock() -> void:
 	if int(d.planet) == 0:
 		dialog.open("Airlock", "Belum ada tujuan. Pindai planet di Kokpit.", [["Rakit pod", open_pod_builder]])
 	elif not d.eva:
-		dialog.open("Airlock", "Pakai baju EVA dulu (lemari di ruang santai).", [["Rakit pod", open_pod_builder]])
+		dialog.open("Airlock", "Pakai baju EVA dulu (Lemari baju EVA di Pantry).", [["Rakit pod", open_pod_builder]])
 	else:
 		var p := PlanetGen.make(int(d.planet))
 		dialog.open("Airlock", "Turun ke %s?" % p.name, [["Mendarat", func():

@@ -11,7 +11,7 @@ func _init() -> void:
 
 func _run() -> void:
 	var gs: Node = root.get_node("GameState")
-	for f in ["user://save.json", "user://crew.json"]:
+	for f in ["user://save.json", "user://crew.json", "user://layout.json"]:
 		DirAccess.remove_absolute(f)
 	gs.load_game()
 	var gen: GDScript = load("res://scripts/planet/planet_gen.gd")
@@ -20,12 +20,38 @@ func _run() -> void:
 	root.add_child(main)
 	await process_frame
 	var ship: Node = main.get_node("ShipInterior")
-	for s in ship.SPOTS:
+	ship.layout = ship.default_layout.duplicate(true)
+	ship.rebuild()
+	for s in ship.spots():
 		var near := false
 		for x in range(-56, 57, 8):
 			for y in range(-56, 57, 8):
-				near = near or (Vector2(x, y).length() <= 56 and ship.is_walkable(s[1] + Vector2(x, y + 14)))
-		check(near, "spot terjangkau " + s[2])
+				near = near or (Vector2(x, y).length() <= 56 and ship.is_walkable(s.position + Vector2(x, y + 14)))
+		check(near, "spot terjangkau " + s.display_name)
+	# Semua aksi harus bisa didatangi berjalan kaki dari lorong.
+	var seen := {Vector2i(80, 35): true}
+	var queue: Array[Vector2i] = [Vector2i(80, 35)]
+	while not queue.is_empty():
+		var c: Vector2i = queue.pop_back()
+		for d in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var q: Vector2i = c + d
+			if not seen.has(q) and ship.is_walkable(Vector2(q) * 16.0):
+				seen[q] = true
+				queue.append(q)
+	for s in ship.spots():
+		check(seen.keys().any(func(c): return (Vector2(c) * 16.0).distance_to(s.position + Vector2(0, 14)) <= 56.0), "tidak ada jalan ke " + s.display_name)
+	# Bongkar semua, pasang, simpan, muat.
+	ship.layout = []
+	ship.rebuild()
+	check(ship.spots().is_empty() and ship.is_walkable(Vector2(928, 440)), "bongkar semua")
+	ship.layout = [["deploy", 800, 500]]
+	ship.save_layout()
+	ship.load_layout()
+	ship.rebuild()
+	check(ship.layout.size() == 1 and ship.spots().size() == 1, "simpan/muat denah")
+	DirAccess.remove_absolute("user://layout.json")
+	ship.load_layout()
+	ship.rebuild()
 	main.set_course(11)
 	main._on_spot("EVA Locker")
 	check(gs.data.eva and gs.data.planet == 11, "tujuan dan EVA")
@@ -44,7 +70,7 @@ func _run() -> void:
 	check(int(gs.data.cell) == 1 and gs.data.mined.size() == 3, "simpan/muat")
 	gs.new_day()
 	check(gs.data.energy == 100.0 and gs.data.mined.is_empty(), "hari baru")
-	for f in ["user://save.json", "user://crew.json"]:
+	for f in ["user://save.json", "user://crew.json", "user://layout.json"]:
 		DirAccess.remove_absolute(f)
 	print("HASIL gagal=", fails)
 	quit(1 if fails else 0)
