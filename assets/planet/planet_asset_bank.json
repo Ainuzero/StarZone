@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "project": "Star Zone",
+  "camera": {
+    "projection": "orthographic_2d",
+    "style": "top_down_oblique_light",
+    "reference": "Stardew Valley-like top-down 3/4",
+    "tile_px": 32,
+    "depth_faces": true,
+    "full_isometric": false,
+    "rotation": "no_world_skew",
+    "y_sort": "feet_anchor"
+  },
+  "import_policy": {
+    "source_is_immutable": true,
+    "reference_panels_are_runtime_assets": false,
+    "remove_grid_and_labels_before_tile_extraction": true,
+    "nearest_filter": true,
+    "avoid_blur": true
+  },
+  "biomes": [
+    {
+      "id": "river",
+      "name": "River / Waterway",
+      "source": "1128504.jpg",
+      "features": [
+        "river bends",
+        "waterfall",
+        "riverbank",
+        "bridge",
+        "stones",
+        "reeds",
+        "lily pads"
+      ],
+      "runtime_status": "reference_only"
+    },
+    {
+      "id": "cliffs",
+      "name": "Cliffs / Mining",
+      "source": "1128505.jpg",
+      "features": [
+        "grass-topped cliff faces",
+        "stone walls",
+        "stairs",
+        "mine entrance",
+        "rails",
+        "minecart",
+        "trees"
+      ],
+      "runtime_status": "reference_only"
+    },
+    {
+      "id": "jungle",
+      "name": "Dense Jungle / Rainforest",
+      "source": "1128506.jpg",
+      "features": [
+        "dense canopy",
+        "large trees",
+        "vines",
+        "stumps",
+        "ferns",
+        "mushrooms",
+        "mud path"
+      ],
+      "runtime_status": "reference_only"
+    },
+    {
+      "id": "desert",
+      "name": "Desert",
+      "source": "1128507.jpg",
+      "features": [
+        "sand ground",
+        "sandstone rim",
+        "dry grass",
+        "cactus",
+        "dead tree",
+        "ruins",
+        "bones"
+      ],
+      "runtime_status": "reference_only"
+    },
+    {
+      "id": "grassland",
+      "name": "Grassland",
+      "source": "1128508.jpg",
+      "features": [
+        "grass tiles",
+        "dirt paths",
+        "fences",
+        "trees",
+        "hay bale",
+        "flowers",
+        "sign"
+      ],
+      "runtime_status": "reference_only"
+    },
+    {
+      "id": "lake",
+      "name": "Lake",
+      "source": "1128509.jpg",
+      "features": [
+        "lake water",
+        "shore transitions",
+        "dock",
+        "boat",
+        "reeds",
+        "lily pads",
+        "fish decals"
+      ],
+      "runtime_status": "reference_only"
+    },
+    {
+      "id": "coast",
+      "name": "Coastal / Ocean",
+      "source": "1128518.jpg",
+      "features": [
+        "deep ocean",
+        "shore foam",
+        "beach",
+        "cliffs",
+        "lighthouse",
+        "palm",
+        "boat",
+        "anchor",
+        "crab"
+      ],
+      "runtime_status": "reference_only"
+    },
+    {
+      "id": "swamp",
+      "name": "Swamp",
+      "source": "1128519.jpg",
+      "features": [
+        "dark water",
+        "mud banks",
+        "cypress roots",
+        "hanging vines",
+        "stumps",
+        "reeds",
+        "lily pads",
+        "frog"
+      ],
+      "runtime_status": "reference_only"
+    }
+  ],
+  "integration_order": [
+    "grassland",
+    "river",
+    "lake",
+    "coast",
+    "cliffs",
+    "jungle",
+    "desert",
+    "swamp"
+  ],
+  "note": "The 8 supplied files are visual reference boards at 1536x652, not individual tile atlases. The current v0.9 runtime generator remains on its existing 3 biome presets until clean tiles are extracted and validated."
+}
