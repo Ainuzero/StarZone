@@ -1,22 +1,15 @@
 # Star Zone — Project Context
-- Version: v0.1 | Engine: Godot 4.x | Branch: main
-- Target: Android landscape; 640x360 logical viewport; stretch=canvas_items, aspect=expand.
-- Renderer: gl_compatibility; pixel art uses Nearest filtering and integer-friendly scaling.
-- Palette: deep space #071321, panel #101F30, steel #26394D, white #F1F5F9, red #DC2626, gold #F59E0B, cyan #38BDF8.
-- Character: Ryu dan SELURUH karakter (termasuk NPC/crew) dihasilkan lewat PixelForge
-  (Universal LPC). Frame target 48x48, transparent PNG, nearest filter, integer-friendly
-  scale, dark 1-2 px outline. Sprite LPC asli 64x64; perlu pemotongan/koreksi bodi saat masuk engine.
-- Outfit: karakter LPC bebas (ras/set/pakaian/warna). Suit astronot, aksesori, dan warna
-  dipilih saat karakter dibuat. Ryu = kombinasi ras+set+warna yang dipilih, bukan aset kaku.
-- Weapons are modular: empty-hand poses only; attach weapon scenes at WeaponSocket (Marker2D).
-- Universal LPC / PixelForge dipakai untuk SEMUA karakter (MC & NPC).
-- Lingkungan: tile & objek 32x32 dari paket aset milik pemilik ide (assets/tilesets/apollo, assets/objects).
-- Vertical Slice: first ship interior (cockpit + crew quarters), mobile controls, interaction loop.
-- Folders: scenes/{ship,player,ui}, scripts/{autoload,player,ui}, assets/{sprites/characters,ui/icons,tilesets/ship,tilesets/apollo,objects,preview}.
-- Character animation sheets planned: ryu_core_sheet.png, ryu_life_sheet.png, ryu_combat_sheet.png
-  (LPC sheets; 64x64 source). Generated animation sheets pending AutoSprite credits.
-- Status: scaffold + playable placeholder ship slice in progress; karakter dihasilkan via PixelForge.
-  Sheet animasi karakter LPC dipakai saat atlas diimpor; placeholder prosedural sementara.
-
-## v0.3.0
-Zoom kapal/planet, ruang kebun, lemari Ryu, rakit pod. Rincian dan status uji: `PROMPT-lanjutan.md`.
+- Current baseline: v0.9.0; next asset pipeline: v1.0.0. Engine Godot 4.8, GDScript.
+- Repo: Ainuzero/StarZone, branch main. Do not use Ainuzero/Star-Zone.
+- Android landscape; logical viewport 640x360; stretch canvas_items; renderer gl_compatibility.
+- Pixel art: Nearest filtering; integer-friendly scaling.
+- Planet runtime: 32px tiles, 16x16 streamed chunks, TileMapLayer, Y-sort props, procedural spherical map, three runtime presets (hutan/gurun/es).
+- Planet art camera: orthographic 2D top-down with restrained oblique depth (Stardew Valley-like); NOT full isometric. Keep square tile grid.
+- Ground/water top-down; cliff/bank/front faces as separate depth layers; tall props anchored at feet and Y-sorted; collision on footprint only.
+- Planet reference bank: river, cliffs/mining, jungle, desert, grassland, lake, coast, swamp. See assets/planet/planet_asset_bank.json and docs/planet-camera-art-direction.md.
+- Uploaded boards are presentation references, not clean runtime sprite atlases. Keep originals immutable in assets/planet/source; crop panels with tools/import_planet_asset_boards.py; extract clean individual tiles before runtime integration.
+- Do not apply stale StarZone-v0.8.0 patch over current v0.9.0.
+- Character: Universal LPC with attribution/license; 64x64 source cells, 4 directions back/left/front/right, 9-frame walk, frame 0 idle. Ryu/NPC share generator.
+- Weapons attach through WeaponSocket; no weapon baked into base character sprite.
+- Android input/UI must support touch and safe areas; test multitouch on device.
+- Every task: inspect current main, DIFF-only, headless import/tests, Android ARM64 CI, handoff, preview, APK link, complete project ZIP. State anything not tested.
