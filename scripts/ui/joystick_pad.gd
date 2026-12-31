@@ -11,13 +11,13 @@ func _init() -> void:
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch or event is InputEventMouseButton:
 		_held = event.pressed
-		_set(event.position if _held else size * 0.5)
+		_aim(event.position if _held else size * 0.5)
 		accept_event()
 	elif _held and (event is InputEventScreenDrag or event is InputEventMouseMotion):
-		_set(event.position)
+		_aim(event.position)
 		accept_event()
 
-func _set(at: Vector2) -> void:
+func _aim(at: Vector2) -> void:
 	value = ((at - size * 0.5) / 40.0).limit_length(1.0)
 	queue_redraw()
 
