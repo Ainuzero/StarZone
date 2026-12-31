@@ -7,6 +7,7 @@ const CLOSEST := 2.25
 
 var map_size := Vector2(2576, 1104)
 var out_factor := 0.65  # batas zoom out = fit_zoom() * out_factor
+var free := false  ## dunia tanpa tepi (planet): kamera selalu mengikuti induk
 var target_zoom := NORMAL
 var speed := 10.0
 var _zoom := NORMAL
@@ -61,6 +62,8 @@ func snap() -> void:
 func _goal() -> Vector2:
 	var parent := get_parent() as Node2D
 	var p := parent.global_position
+	if free:
+		return p
 	var view := get_viewport_rect().size / _zoom
 	var mid := map_size * 0.5
 	for axis in 2:

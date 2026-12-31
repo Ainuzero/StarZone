@@ -1,48 +1,39 @@
-# Handoff Star Zone v0.3.1 — Apollo 01 Interior Redesign (gambar denah)
+# Handoff Star Zone v0.9.0
+Repo `Ainuzero/StarZone`, branch `main`. Godot 4.8, GDScript, gl_compatibility, landscape 640x360.
+Preview: `docs/preview_v0.9.0.png`.
+APK: https://github.com/Ainuzero/StarZone/releases/download/latest/StarZone-test.apk
 
-Repo: github.com/Ainuzero/StarZone — branch `main` (canonical `Ainuzero/StarZone`)
-Engine: Godot 4.8, GDScript, gl_compatibility, landscape 640x360
+## Selesai di v0.9.0
+- Editor pesawat: `scripts/ui/dpad.gd` menggantikan joystick. Ketuk = geser 2 px; tahan = terus, makin cepat.
+  Magnet ON menarik saat ketukan mendekati garis bantu (<= 6 px).
+- Pintu lingkaran deploy jadi bagian lantai (Ryu menginjaknya).
+- Planet bola: `scripts/planet/planet_data.gd` (benih (useed, planet), noise 3D, 7 sub-bioma, keliling 4096 ubin),
+  `chunk_streamer.gd` (petak 16x16, maks 7x5 aktif, cache LRU 120, 2 petak per frame, TileMapLayer),
+  `atmosphere.gd` + `assets/shaders/globe.gdshader` (peta jauh, awan, bola orbit siang-malam, rim Fresnel).
+- Sinyal di `surface.gd`: `zoom_tier_changed(tier)`, `planet_loaded(planet_id)`, `pod_landing_finished()`.
+- 8 reruntuhan per planet, kompas ke pod, O2 terisi lagi dekat pod.
+- Uji: test_npc, test_game, test_v03, test_v08, test_v09.
 
-## Selesai di v0.3.1
-- **Denah `assets/ship/apollo01_cutout.png` digambar ulang** — sebelumnya hanya koordinat yang
-  diubah, gambarnya masih layout lama. Sekarang isi ruangan sudah ditukar & digambar sesuai
-  layout baru:
-  - Atas (kanan -> kiri): Ruang Rapat, Pantry, Kamar Ryu, Kamar Kru
-  - Bawah (kanan -> kiri): Ruang Deploy (drop-gate pad + hatch), Produksi (planter + bioreaktor),
-    Gudang & Workshop, Medis (body-scan pod)
-- Perabot khas digambar: pad bundar deploy, hatch di dinding bawah, 6 planter + tabung BIO,
-  body-scan chamber + panel monitor, cross medis.
-- Tidak ada label teks di dalam ruangan.
-- WALK / BLOCK / SPOTS / DOORS / LIGHTS di `scripts/ship/ship.gd` sinkron dengan denah baru.
-- Mapping interaksi `scripts/main.gd` (Ryu Bed, Crew Bed, Meeting Table, Deploy Pad,
-  Body-Scan Pod, Pantry, Hydro Rack, Workshop, Wardrobe, EVA Locker, Reactor, Cockpit Console).
-- HUD: `scenes/ui/MobileHUD.tscn` + `scripts/ui/mobile_hud.gd` (joystick teal/cyan, tombol
-  AKSI/TAS/LARI chunky, panel HP/O2/Energy, safe-area, multitouch).
-- CI `.github/workflows/build-android.yml`: APK `StarZone-test.apk`, Godot 4.8, release
-  "Latest Test APK". (Catatan: file workflow pernah tertimpa saat ekstrak zip — sudah dikembalikan.)
+## Catatan integrasi
+- `ZoomCamera.free = true` untuk dunia tanpa tepi. Tingkat: surface >= 0.45, atmosphere >= 0.14, orbit di bawahnya.
+- HUD cukup `set_status()`. Benda yang diambil disimpan sebagai id "cx:cy:i" di `data.mined`.
 
-## APK untuk tes manual
-https://github.com/Ainuzero/StarZone/releases/download/latest/StarZone-test.apk
+## Batasan / belum ada
+- Belum diuji di HP (kelancaran, multitouch D-pad, lama muat bola).
+- Peta jalan berbentuk silinder: tersambung timur-barat; kutub dibatasi tudung es (bukan cube-sphere).
+- Gua/dungeon, cuaca, makhluk, persen eksplorasi flora/mineral, base/beacon.
+- Tile sungai/jalan/danau (autotile).
 
-CI hijau terakhir: run 52798025337.
+## Berikutnya
+1. Perbaiki temuan uji HP. 2. Gua prosedural `hash(planet_seed, cave_id)`. 3. Cuaca dan makhluk siang/malam.
+4. Persentase eksplorasi di peta bintang. 5. Audio.
 
-## Belum diuji
-- Uji di HP (posisi perabot/partisi, tabrakan, ukuran karakter, kenyamanan tombol).
-- Kualitas visual lantai 3 ruang baru (Medis/Produksi/Deploy) — warna grid dibuat mirip tetapi
-  masih polos dibanding ruang lama; bisa dihaluskan nanti dengan tile dari tileset.
-- Efek "wet-tile" & partisi kaca halus untuk kamar mandi belum digambar khusus.
+## Ketentuan kerja
+1. Riset, pelajari, kerjakan; cek repo terbaru, jangan ulang dari nol. Bahasa Indonesia, ramah ponsel.
+2. Ikuti PROMPT-lanjutan.md (aset LPC dan kredit, 4 arah, uji, sebutkan yang belum diuji, jangan tulis token).
+3. Akhir kerja: preview, handoff, push, link APK, zip proyek lengkap, prompt artifact, ketentuan ini.
 
-## Langkah berikutnya
-1. Uji HP → perbaiki posisi perabot & tabrakan.
-2. Tambah partisi kaca + lantai wet-tile untuk kamar mandi (Kamar Ryu & Kru).
-3. Sprite perabot terpisah (y-sort) agar Ryu bisa lewat di belakangnya.
-4. Audio, misi, NPC pathfinding.
-
-## Wajib di akhir setiap pekerjaan
-1. Preview isi game (lihat denah v0.3.1 + preview artifact).
-2. Prompt handoff (file ini) dan push ke GitHub.
-3. Push seluruh pekerjaan ke main.
-4. Link APK tes manual: https://github.com/Ainuzero/StarZone/releases/download/latest/StarZone-test.apk
-5. Sertakan zip proyek lengkap.
-
-Tanggal: 30 Des 2026
+## Prompt artifact
+Buat preview interaktif Star Zone v0.9.0 (Indonesia, ramah ponsel, satu file HTML): bola planet pixel-art dari satu benih
+dengan noise 3D (hutan, gurun, es), zoom dari orbit lewat awan ke permukaan, dan editor kecil dengan tombol arah gaya
+stik (ketuk = geser sedikit, tahan = terus) serta magnet.

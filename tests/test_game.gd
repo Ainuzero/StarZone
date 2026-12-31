@@ -6,6 +6,9 @@ func check(ok: bool, what: String) -> void:
 		fails += 1
 		printerr("GAGAL: ", what)
 
+func _crystals(p: Node) -> Array:
+	return p.world.get_children().filter(func(n): return n is ShipInteractable and n.display_name == "crystal" and not n.is_queued_for_deletion())
+
 func _init() -> void:
 	_run.call_deferred()
 
@@ -60,8 +63,13 @@ func _run() -> void:
 	var p: Node = load("res://scenes/Planet.tscn").instantiate()
 	root.add_child(p)
 	await process_frame
-	var spots: Array = p.world.get_children().filter(func(n): return n is ShipInteractable and n.display_name == "crystal")
-	check(spots.size() == 14, "jumlah kristal")
+	# cari petak di sekitar pod sampai ada tiga kristal
+	for i in range(0, 12):
+		p.streamer.update(p.LANDER + Vector2(i * 400, 0), Vector2(1600, 900), true)
+		if _crystals(p).size() >= 3:
+			break
+	var spots: Array = _crystals(p)
+	check(spots.size() >= 3, "kristal tersedia")
 	for i in 3:
 		spots[i].used.emit()
 	check(gs.data.crystal == 3 and gs.data.energy == 85.0, "tambang")

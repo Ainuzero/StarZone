@@ -1,6 +1,6 @@
 extends CanvasLayer
-## Edit Pesawat: ketuk untuk memilih, geser dengan joystick, magnet merapikan posisi.
-const Pad := preload("res://scripts/ui/joystick_pad.gd")
+## Edit Pesawat: ketuk untuk memilih, geser dengan tombol arah, magnet merapikan posisi.
+const Pad := preload("res://scripts/ui/dpad.gd")
 const GRID := 16.0
 const PULL := 15.0  # jarak tarik magnet
 const CATS := ["Kamar", "Mandi", "Dapur", "Santai", "Gudang", "Mesin", "Kokpit", "Akses", "Tembok", "Pintu", "Lantai", "Lain"]
@@ -13,6 +13,7 @@ var magnet_on := true
 var pad := Pad.new()
 var _free := Vector2.ZERO  # posisi mentah sebelum ditarik magnet
 var _guides: Array = []
+var _hit := [false, false]  # sumbu yang menempel ke benda lain
 var _open := Button.new()
 var _bar := VBoxContainer.new()
 var _dock := PanelContainer.new()
@@ -60,6 +61,7 @@ func _ready() -> void:
 	_build_dock()
 	pad.visible = false
 	add_child(pad)
+	pad.nudge.connect(nudge)
 	_mark.z_index = 90
 	_mark.draw.connect(_draw_mark)
 	ship.add_child.call_deferred(_mark)
@@ -158,6 +160,7 @@ func rotate_selected() -> void:
 ## Tarik ke tepi/tengah benda lain; bila tidak ada, ke grid. Pintu menempel ke tengah dinding.
 func magnet(i: int, at: Vector2) -> Vector2:
 	_guides.clear()
+	_hit = [false, false]
 	if not magnet_on:
 		return at.snapped(Vector2.ONE * 2.0)
 	var size: Vector2 = ship.piece_rect(i).size
@@ -183,10 +186,11 @@ func magnet(i: int, at: Vector2) -> Vector2:
 				var d := absf(line[0] - line[1] - at[axis])
 				if d < best[axis]:
 					best[axis] = d
+					_hit[axis] = true
 					out[axis] = line[0] - line[1]
 	var rect := Rect2(out, size)
 	for axis in 2:
-		if best[axis] < PULL:
+		if _hit[axis]:
 			var a := rect.position - Vector2(24, 24)
 			var b := rect.end + Vector2(24, 24)
 			a[axis] = rect.position[axis]
@@ -204,18 +208,38 @@ func move_to(at: Vector2) -> void:
 		ship.rebuild()
 	_mark.queue_redraw()
 
+## Geser 2 px. Magnet hanya menarik bila garis bantu sudah dekat dan searah.
+func nudge(dir: Vector2) -> void:
+	if not active or selected < 0:
+		return
+	var now: Vector2 = ship.piece_rect(selected).position
+	var to := now + dir * 2.0
+	_guides.clear()
+	if magnet_on:
+		var pulled := magnet(selected, to)
+		var axis := 0 if dir.x != 0.0 else 1
+		if _hit[axis] and absf(pulled[axis] - to[axis]) <= 6.0 and signf(pulled[axis] - now[axis]) == dir[axis]:
+			to[axis] = pulled[axis]
+		else:
+			_guides.clear()
+	var size: Vector2 = ship.piece_rect(selected).size
+	to = to.clamp(Vector2(200, 160), Vector2(2340, 950) - size)
+	_free = to
+	ship.layout[selected][1] = to.x
+	ship.layout[selected][2] = to.y
+	ship.rebuild()
+	_mark.queue_redraw()
+
 func _process(delta: float) -> void:
 	if not active:
 		return
 	var view := get_viewport().get_visible_rect().size
 	pad.visible = selected >= 0
-	pad.position = Vector2(14, view.y - (244.0 if _dock.visible else 124.0))
+	pad.position = Vector2(8, view.y - (282.0 if _dock.visible else 156.0))
 	if selected < 0:
 		return
-	var push := pad.value.length()
-	if push > 0.2:
-		var speed := lerpf(24.0, 360.0, pow((push - 0.2) / 0.8, 2.0))
-		move_to(_free + pad.value.normalized() * speed * delta)
+	if pad.value != Vector2.ZERO:
+		move_to(_free + pad.value * delta)
 		# Kamera mengikuti benda supaya selalu di tengah layar.
 		player.position = player.position.lerp(ship.piece_rect(selected).get_center(), minf(delta * 4.0, 1.0))
 
@@ -254,7 +278,7 @@ func leave() -> void:
 	_bar.visible = false
 	_dock.visible = false
 	pad.visible = false
-	pad.value = Vector2.ZERO
+	pad.release()
 	player.camera.set_zoom_target(player.camera.NORMAL)
 	_select(-1)
 
@@ -269,7 +293,7 @@ func _select(i: int) -> void:
 			missing.append(need[1])
 	if i >= 0:
 		_free = ship.piece_rect(i).position
-		_info.text = "Dipilih: " + ship.parts[ship.layout[i][0]].label + " - geser dengan joystick."
+		_info.text = "Dipilih: " + ship.parts[ship.layout[i][0]].label + " - tombol arah: ketuk = sedikit, tahan = terus."
 	else:
 		_info.text = "Ketuk benda untuk memilih. Seret area kosong untuk geser layar."
 	if not missing.is_empty():

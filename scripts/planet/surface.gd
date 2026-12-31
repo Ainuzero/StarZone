@@ -1,12 +1,24 @@
 extends Node2D
-## Permukaan planet: tambang kristal, panen tanaman, kembali lewat lander.
+## Permukaan planet bola: petak dimuat bertahap, tambang, reruntuhan, kembali lewat pod.
 const PlanetGen := preload("res://scripts/planet/planet_gen.gd")
 const Dialog := preload("res://scripts/ui/dialog.gd")
 const Pod := preload("res://scripts/pod/pod.gd")
 const PodBuilder := preload("res://scripts/ui/pod_builder.gd")
-const SkyLayer := preload("res://scripts/planet/sky.gd")
-const SIZE := Vector2(1280, 960)
-const LANDER := Vector2(640, 440)
+const Atmosphere := preload("res://scripts/planet/atmosphere.gd")
+const Data := preload("res://scripts/planet/planet_data.gd")
+const Streamer := preload("res://scripts/planet/chunk_streamer.gd")
+const Universe := preload("res://scripts/space/universe.gd")
+
+signal zoom_tier_changed(tier: String)
+signal planet_loaded(planet_id: int)
+signal pod_landing_finished
+
+var LANDER := Vector2.ZERO
+var data: Data
+var streamer: Streamer
+var atmosphere: Atmosphere
+var ruins: Array[Vector2i] = []
+var _landed := false
 
 var planet: Dictionary
 var blocks: Array[Rect2] = []
@@ -22,33 +34,35 @@ func _ready() -> void:
 	planet = PlanetGen.make(int(GameState.data.planet))
 	if str(GameState.data.get("planet_name", "")) != "":
 		planet.name = GameState.data.planet_name
-	var ground := Sprite2D.new()
-	ground.texture = load("res://assets/env/ground_%s.png" % planet.biome)
-	ground.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-	ground.region_enabled = true
-	# Tanah dilebihkan jauh di luar area jalan untuk zoom out.
-	ground.region_rect = Rect2(Vector2(-3840, -3840), SIZE + Vector2(7680, 7680))
-	ground.position = Vector2(-3840, -3840)
-	ground.centered = false
-	add_child(ground)
+	data = Data.new(Universe.world_seed(), int(GameState.data.planet), planet.biome)
+	LANDER = Vector2(data.origin * Data.TILE)
 	world.y_sort_enabled = true
 	add_child(world)
+	streamer = Streamer.new()
+	streamer.data = data
+	streamer.world = world
+	streamer.prop_used.connect(func(prop, node, spot): collect(prop.id, prop.kind, node, spot))
+	add_child(streamer)
 	_pod_spot = _spot("KAPAL", "Lander", LANDER)
 	_pod_spot.used.connect(func():
 		dialog.open("Pod", "Kembali ke Apollo 01?", [["Kembali", go_home], ["Rakit pod", open_pod_builder]]))
 	_place_pod()
-	_scatter()
-	_decorate()
+	_place_ruins()
 	player = preload("res://scenes/player/Player.tscn").instantiate()
 	player.position = Vector2(LANDER.x, _pod_block.end.y + 56.0)
 	world.add_child(player)
 	player.walkable = is_walkable
+	# Muat petak awal sekaligus sebelum terlihat.
+	streamer.update(player.position, Vector2(640, 360), true)
 	player.set_eva(true)
-	player.camera.setup(SIZE, 0.45)
+	player.camera.free = true
+	player.camera.setup(Vector2(1600, 900), 0.15)
 	player.camera.descend()
-	var sky := SkyLayer.new()
-	sky.camera = player.camera
-	add_child(sky)
+	atmosphere = Atmosphere.new()
+	atmosphere.data = data
+	atmosphere.camera = player.camera
+	atmosphere.zoom_tier_changed.connect(func(t): zoom_tier_changed.emit(t))
+	add_child(atmosphere)
 	hud = preload("res://scenes/ui/MobileHUD.tscn").instantiate()
 	add_child(hud)
 	hud.bind(player)
@@ -56,6 +70,7 @@ func _ready() -> void:
 	dialog.player = player
 	add_child(dialog)
 	hud.attack_pressed.connect(dialog.bag)
+	planet_loaded.emit.call_deferred(int(GameState.data.planet))
 
 ## Pod digambar di atas tanah, di bawah karakter.
 func _place_pod() -> void:
@@ -87,41 +102,35 @@ func open_pod_builder() -> void:
 	b.start(player)
 
 func is_walkable(p: Vector2) -> bool:
-	if not Rect2(16, 32, SIZE.x - 32, SIZE.y - 48).has_point(p):
+	if blocks.any(func(b): return b.has_point(p)):
 		return false
-	return not blocks.any(func(b): return b.has_point(p))
+	return streamer.is_walkable(p)
 
-func _scatter() -> void:
-	var r := RandomNumberGenerator.new()
-	r.seed = int(planet.seed)
-	var used: Array[Vector2] = [LANDER]
-	var i := 0
-	while i < 60:
-		var at := Vector2(r.randf_range(60, SIZE.x - 60), r.randf_range(70, SIZE.y - 40)).round()
-		if used.any(func(u): return u.distance_to(at) < (170.0 if u == LANDER else 62.0)):
-			continue
-		used.append(at)
-		var kind: String = "crystal" if i < 14 else ("plant" if i < 30 else "rock")
-		var id := i
-		i += 1
-		if id in GameState.data.mined.map(func(v): return int(v)):
-			continue
-		var node := _prop("res://assets/env/%s_%s.png" % [kind, planet.biome], at)
-		if kind == "rock":
-			blocks.append(Rect2(at + Vector2(-24, -20), Vector2(48, 24)))
-		else:
-			var spot := _spot("", kind, at)
-			spot.used.connect(collect.bind(id, kind, node, spot))
+func _place_ruins() -> void:
+	ruins = data.ruins()
+	for i in ruins.size():
+		# Salinan terdekat dari pod (dunia berulang ke timur-barat).
+		var dx := posmod(ruins[i].x - data.origin.x + Data.W / 2, Data.W) - Data.W / 2
+		var at := Vector2((data.origin.x + dx) * Data.TILE, ruins[i].y * Data.TILE)
+		streamer.sprite("res://assets/env/ruin.png", at)
+		blocks.append(Rect2(at + Vector2(-34, -22), Vector2(68, 22)))
+		_spot("RERUNTUHAN", "ruin", at + Vector2(0, 20)).used.connect(study.bind(i))
 
-## Posisi = kaki benda, supaya y-sort benar.
-func _prop(path: String, at: Vector2) -> Sprite2D:
-	var s := Sprite2D.new()
-	s.texture = load(path)
-	s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	s.offset = Vector2(0, -s.texture.get_height() * 0.5)
-	s.position = at
-	world.add_child(s)
-	return s
+func _found() -> Array:
+	return GameState.data.get("ruins", {}).get(str(data.seed), [])
+
+func study(i: int) -> void:
+	var all: Dictionary = GameState.data.get("ruins", {})
+	var mine: Array = _found()
+	if mine.any(func(v): return int(v) == i):
+		dialog.open("Reruntuhan", "Ukiran ini sudah kamu catat.")
+		return
+	mine.append(i)
+	all[str(data.seed)] = mine
+	GameState.data["ruins"] = all
+	GameState.data.crystal = int(GameState.data.crystal) + 2
+	GameState.save_game()
+	dialog.open("Reruntuhan %d/%d" % [mine.size(), ruins.size()], "Ukiran kuno tentang penjaga waktu tercatat. Kristal +2.")
 
 func _spot(text: String, id: String, at: Vector2) -> ShipInteractable:
 	var a := ShipInteractable.new()
@@ -142,9 +151,9 @@ func _spot(text: String, id: String, at: Vector2) -> ShipInteractable:
 	world.add_child(a)
 	return a
 
-func collect(id: int, kind: String, node: Node, spot: Node) -> void:
+func collect(id: String, kind: String, node: Node, spot: Node) -> void:
 	var d: Dictionary = GameState.data
-	if id in d.mined.map(func(v): return int(v)):
+	if id in d.mined:
 		return
 	if float(d.energy) < 5.0:
 		dialog.open("Lelah", "Energi habis. Makan lewat TAS atau tidur di kapal.")
@@ -164,23 +173,19 @@ func go_home() -> void:
 
 func _process(delta: float) -> void:
 	var d: Dictionary = GameState.data
+	var cam: ZoomCamera = player.camera
+	streamer.update(player.position, get_viewport_rect().size / cam.zoom.x)
+	if not _landed and cam.zoom.x > ZoomCamera.NORMAL * 0.95:
+		_landed = true
+		pod_landing_finished.emit()
+	var home := LANDER - player.position
 	if not dialog.is_open():
-		d.o2 = maxf(0.0, float(d.o2) - delta * 0.6)
+		# Dekat pod tabung O2 terisi kembali; di luar itu berkurang.
+		d.o2 = clampf(float(d.o2) + delta * (20.0 if home.length() < 260.0 else -0.25), 0.0, 100.0)
 		if d.o2 <= 0.0:
 			set_process(false)
 			go_home()
-	hud.set_status(d.energy, d.o2, "%s · kristal %d" % [planet.name, int(d.crystal)])
-
-## Hiasan bioma, selalu sama untuk planet yang sama.
-func _decorate() -> void:
-	var r := RandomNumberGenerator.new()
-	r.seed = int(planet.seed) + 999
-	for i in 40:
-		var at := Vector2(r.randf_range(50, SIZE.x - 50), r.randf_range(120, SIZE.y - 30)).round()
-		var path := "res://assets/env/deco_%s_%d.png" % [planet.biome, r.randi() % 4]
-		if at.distance_to(LANDER) < 220.0 or not ResourceLoader.exists(path):
-			continue
-		if world.get_children().any(func(n): return n is Node2D and n.position.distance_to(at) < 66.0):
-			continue
-		_prop(path, at)
-		blocks.append(Rect2(at + Vector2(-14, -14), Vector2(28, 16)))
+	var arrow: String = ["→", "↘", "↓", "↙", "←", "↖", "↑", "↗"][posmod(roundi(home.angle() / (PI / 4.0)), 8)]
+	var here := Vector2i((player.position / Data.TILE).floor())
+	hud.set_status(d.energy, d.o2, "%s · %s\nPod %d m %s · Reruntuhan %d/%d · Kristal %d" % [planet.name, data.area_name(here.x, here.y),
+		int(home.length() / Data.TILE), arrow, _found().size(), ruins.size(), int(d.crystal)])

@@ -148,7 +148,8 @@ func rebuild() -> void:
 			s.flip_h = flip & 1 != 0
 			s.flip_v = flip & 2 != 0
 			n = s
-		n.z_index = LAYER[p.kind]
+		# Pintu deploy adalah bagian lantai: karakter menginjaknya.
+		n.z_index = -1 if layout[i][0] == "deploy" else LAYER[p.kind]
 		add_child(n)
 		nodes.append(n)
 		for f in [p.foot, p.get("foot2", [0, 0, 0, 0])]:
