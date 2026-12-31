@@ -6,7 +6,7 @@ signal spot_used(action: String)
 const SHELL := preload("res://assets/ship/apollo01_shell.png")
 const EXTERIOR := preload("res://assets/ship/apollo01_exterior.png")
 const DATA := "res://assets/ship/parts/parts.json"
-const SAVE := "user://layout.json"
+const SAVE := "user://layout_v2.json"
 const LAYER := {"floor": -3, "wall": -2, "door": -1, "furn": 0}
 var parts := {}
 var layout: Array = []  # [[nama, x, y], ...]
@@ -131,7 +131,9 @@ func rebuild() -> void:
 		if p.kind == "door":
 			n = preload("res://scripts/ship/door.gd").new()
 			n.position = r.get_center()
-			n.width = p.w
+			n.theme = p.theme
+			n.kind = p.door
+			n.vertical = p.vertical
 		else:
 			var s := Sprite2D.new()
 			s.texture = load("res://assets/ship/parts/%s.png" % layout[i][0])
@@ -142,9 +144,9 @@ func rebuild() -> void:
 		n.z_index = LAYER[p.kind]
 		add_child(n)
 		nodes.append(n)
-		var f: Array = p.foot
-		if f[2] > 0 and f[3] > 0:
-			_solid.append(Rect2(r.position + Vector2(f[0], f[1]), Vector2(f[2], f[3])))
+		for f in [p.foot, p.get("foot2", [0, 0, 0, 0])]:
+			if f[2] > 0 and f[3] > 0:
+				_solid.append(Rect2(r.position + Vector2(f[0], f[1]), Vector2(f[2], f[3])))
 		if p.action != "":
 			_add_spot(p.action, Vector2(r.get_center().x, r.get_center().y - 14.0 if p.action == "Deploy Pad" else r.end.y - 22.0))
 

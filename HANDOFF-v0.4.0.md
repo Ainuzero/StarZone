@@ -15,3 +15,7 @@ Buat preview interaktif Star Zone v0.4.0 (Indonesia, ramah ponsel): pesawat Apol
 ## v0.4.1 — set dinding dan pintu
 - `tools/make_walls.py` -> `assets/ship/walls/{lobi,tidur,mandi,mesin}`: dinding datar/tegak, tiang, kusen, pintu geser/besar/kecil (4 bingkai buka). Preview `docs/preview-dinding.png`.
 - Belum dipasang ke game (menunggu persetujuan tampilan).
+
+## v0.4.2 — dinding dan pintu baru terpasang
+- Denah awal memakai tembok, kusen, dan pintu animasi dari assets/ship/walls. Denah simpanan pindah ke user://layout_v2.json.
+- 3 tes lulus di Godot 4.8. Belum diuji di HP.

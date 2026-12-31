@@ -169,48 +169,248 @@
    "w": 78,
    "h": 165
   },
-  "wall_back": {
+  "h_mesin_408": {
    "kind": "wall",
-   "label": "Dinding belakang",
+   "label": "Tembok ruang mesin",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    408,
+    82
+   ],
+   "w": 408,
+   "h": 82
+  },
+  "h_lobi_446": {
+   "kind": "wall",
+   "label": "Tembok lobi",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    446,
+    82
+   ],
+   "w": 446,
+   "h": 82
+  },
+  "h_tidur_294": {
+   "kind": "wall",
+   "label": "Tembok kamar tidur",
    "action": "",
    "foot": [
     0,
     0,
     294,
-    83
-   ],
-   "w": 294,
-   "h": 83
-  },
-  "wall_top": {
-   "kind": "wall",
-   "label": "Dinding lorong atas",
-   "action": "",
-   "foot": [
-    0,
-    0,
-    119,
     82
    ],
-   "w": 119,
+   "w": 294,
    "h": 82
   },
-  "wall_bot": {
+  "h_lobi_294": {
    "kind": "wall",
-   "label": "Dinding lorong bawah",
+   "label": "Tembok lobi",
    "action": "",
    "foot": [
     0,
     0,
-    119,
-    79
+    294,
+    82
    ],
-   "w": 119,
-   "h": 79
+   "w": 294,
+   "h": 82
   },
-  "door": {
+  "h_lobi_103": {
+   "kind": "wall",
+   "label": "Tembok lobi",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    103,
+    82
+   ],
+   "w": 103,
+   "h": 82
+  },
+  "kusen_lobi_geser": {
    "kind": "door",
-   "label": "Pintu",
+   "label": "Pintu geser lobi",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    82
+   ],
+   "w": 88,
+   "h": 82,
+   "theme": "lobi",
+   "door": "geser",
+   "vertical": false,
+   "foot2": [
+    72,
+    0,
+    16,
+    82
+   ]
+  },
+  "h_lobi_71": {
+   "kind": "wall",
+   "label": "Tembok lobi",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    71,
+    82
+   ],
+   "w": 71,
+   "h": 82
+  },
+  "kusen_lobi_besar": {
+   "kind": "door",
+   "label": "Pintu besar lobi",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    82
+   ],
+   "w": 152,
+   "h": 82,
+   "theme": "lobi",
+   "door": "besar",
+   "vertical": false,
+   "foot2": [
+    136,
+    0,
+    16,
+    82
+   ]
+  },
+  "v_tidur_248": {
+   "kind": "wall",
+   "label": "Sekat kamar tidur",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    248
+   ],
+   "w": 16,
+   "h": 248
+  },
+  "tiang_tidur": {
+   "kind": "wall",
+   "label": "Tiang kamar tidur",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    82
+   ],
+   "w": 16,
+   "h": 82
+  },
+  "v_lobi_236": {
+   "kind": "wall",
+   "label": "Sekat lobi",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    236
+   ],
+   "w": 16,
+   "h": 236
+  },
+  "v_lobi_248": {
+   "kind": "wall",
+   "label": "Sekat lobi",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    248
+   ],
+   "w": 16,
+   "h": 248
+  },
+  "tiang_lobi": {
+   "kind": "wall",
+   "label": "Tiang lobi",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    82
+   ],
+   "w": 16,
+   "h": 82
+  },
+  "v_mesin_45": {
+   "kind": "wall",
+   "label": "Sekat ruang mesin",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    45
+   ],
+   "w": 16,
+   "h": 45
+  },
+  "tiang_mesin": {
+   "kind": "wall",
+   "label": "Tiang ruang mesin",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    82
+   ],
+   "w": 16,
+   "h": 82
+  },
+  "v_mesin_48": {
+   "kind": "wall",
+   "label": "Sekat ruang mesin",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    48
+   ],
+   "w": 16,
+   "h": 48
+  },
+  "v_mandi_94": {
+   "kind": "wall",
+   "label": "Sekat kamar mandi",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    94
+   ],
+   "w": 16,
+   "h": 94
+  },
+  "pintu_kecil_tegak": {
+   "kind": "door",
+   "label": "Pintu kamar mandi",
    "action": "",
    "foot": [
     0,
@@ -218,60 +418,260 @@
     0,
     0
    ],
-   "w": 56,
-   "h": 18
+   "w": 12,
+   "h": 40,
+   "theme": "mandi",
+   "door": "kecil",
+   "vertical": true
   },
-  "div_top": {
+  "v_mandi_32": {
    "kind": "wall",
-   "label": "Sekat tegak atas",
+   "label": "Sekat kamar mandi",
    "action": "",
    "foot": [
     0,
     0,
-    8,
-    248
+    16,
+    32
    ],
-   "w": 8,
-   "h": 248
+   "w": 16,
+   "h": 32
   },
-  "div_bot": {
+  "h_lobi_64": {
    "kind": "wall",
-   "label": "Sekat tegak bawah",
+   "label": "Tembok lobi",
    "action": "",
    "foot": [
     0,
     0,
-    8,
-    237
+    64,
+    82
    ],
-   "w": 8,
-   "h": 237
+   "w": 64,
+   "h": 82
   },
-  "glass": {
+  "v_lobi_64": {
    "kind": "wall",
-   "label": "Sekat kaca",
+   "label": "Sekat lobi",
    "action": "",
    "foot": [
     0,
     0,
-    9,
-    95
+    16,
+    64
    ],
-   "w": 9,
-   "h": 95
+   "w": 16,
+   "h": 64
   },
-  "bulkhead": {
+  "h_tidur_64": {
    "kind": "wall",
-   "label": "Sekat besar",
+   "label": "Tembok kamar tidur",
    "action": "",
    "foot": [
     0,
     0,
-    22,
-    83
+    64,
+    82
    ],
-   "w": 22,
-   "h": 83
+   "w": 64,
+   "h": 82
+  },
+  "v_tidur_64": {
+   "kind": "wall",
+   "label": "Sekat kamar tidur",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    64
+   ],
+   "w": 16,
+   "h": 64
+  },
+  "kusen_tidur_geser": {
+   "kind": "door",
+   "label": "Pintu geser kamar tidur",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    82
+   ],
+   "w": 88,
+   "h": 82,
+   "theme": "tidur",
+   "door": "geser",
+   "vertical": false,
+   "foot2": [
+    72,
+    0,
+    16,
+    82
+   ]
+  },
+  "kusen_tidur_besar": {
+   "kind": "door",
+   "label": "Pintu besar kamar tidur",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    82
+   ],
+   "w": 152,
+   "h": 82,
+   "theme": "tidur",
+   "door": "besar",
+   "vertical": false,
+   "foot2": [
+    136,
+    0,
+    16,
+    82
+   ]
+  },
+  "h_mandi_64": {
+   "kind": "wall",
+   "label": "Tembok kamar mandi",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    64,
+    82
+   ],
+   "w": 64,
+   "h": 82
+  },
+  "v_mandi_64": {
+   "kind": "wall",
+   "label": "Sekat kamar mandi",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    64
+   ],
+   "w": 16,
+   "h": 64
+  },
+  "kusen_mandi_geser": {
+   "kind": "door",
+   "label": "Pintu geser kamar mandi",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    82
+   ],
+   "w": 88,
+   "h": 82,
+   "theme": "mandi",
+   "door": "geser",
+   "vertical": false,
+   "foot2": [
+    72,
+    0,
+    16,
+    82
+   ]
+  },
+  "kusen_mandi_besar": {
+   "kind": "door",
+   "label": "Pintu besar kamar mandi",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    82
+   ],
+   "w": 152,
+   "h": 82,
+   "theme": "mandi",
+   "door": "besar",
+   "vertical": false,
+   "foot2": [
+    136,
+    0,
+    16,
+    82
+   ]
+  },
+  "h_mesin_64": {
+   "kind": "wall",
+   "label": "Tembok ruang mesin",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    64,
+    82
+   ],
+   "w": 64,
+   "h": 82
+  },
+  "v_mesin_64": {
+   "kind": "wall",
+   "label": "Sekat ruang mesin",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    64
+   ],
+   "w": 16,
+   "h": 64
+  },
+  "kusen_mesin_geser": {
+   "kind": "door",
+   "label": "Pintu geser ruang mesin",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    82
+   ],
+   "w": 88,
+   "h": 82,
+   "theme": "mesin",
+   "door": "geser",
+   "vertical": false,
+   "foot2": [
+    72,
+    0,
+    16,
+    82
+   ]
+  },
+  "kusen_mesin_besar": {
+   "kind": "door",
+   "label": "Pintu besar ruang mesin",
+   "action": "",
+   "foot": [
+    0,
+    0,
+    16,
+    82
+   ],
+   "w": 152,
+   "h": 82,
+   "theme": "mesin",
+   "door": "besar",
+   "vertical": false,
+   "foot2": [
+    136,
+    0,
+    16,
+    82
+   ]
   },
   "shower": {
    "kind": "furn",
@@ -372,10 +772,10 @@
     0,
     19,
     62,
-    28
+    29
    ],
    "w": 62,
-   "h": 47
+   "h": 48
   },
   "kitchen": {
    "kind": "furn",
@@ -383,12 +783,12 @@
    "action": "",
    "foot": [
     0,
-    40,
+    41,
     146,
-    48
+    51
    ],
    "w": 146,
-   "h": 88
+   "h": 92
   },
   "eva": {
    "kind": "furn",
@@ -409,12 +809,12 @@
    "action": "Pantry",
    "foot": [
     0,
-    28,
+    29,
     92,
-    43
+    44
    ],
    "w": 92,
-   "h": 71
+   "h": 73
   },
   "screen": {
    "kind": "furn",
@@ -422,12 +822,12 @@
    "action": "",
    "foot": [
     0,
-    46,
+    50,
     80,
     0
    ],
    "w": 80,
-   "h": 46
+   "h": 50
   },
   "briefing": {
    "kind": "furn",
@@ -437,10 +837,10 @@
     0,
     34,
     132,
-    78
+    79
    ],
    "w": 132,
-   "h": 112
+   "h": 113
   },
   "deploy": {
    "kind": "furn",
@@ -866,229 +1266,319 @@
    255
   ],
   [
-   "wall_back",
+   "h_mesin_408",
+   218,
+   372
+  ],
+  [
+   "h_lobi_446",
+   1816,
+   366
+  ],
+  [
+   "h_tidur_294",
    636,
    172
   ],
   [
-   "wall_top",
+   "h_tidur_294",
+   930,
+   172
+  ],
+  [
+   "h_lobi_294",
+   1224,
+   172
+  ],
+  [
+   "h_lobi_294",
+   1518,
+   172
+  ],
+  [
+   "h_lobi_103",
    636,
    420
   ],
   [
-   "wall_top",
-   811,
+   "h_lobi_103",
+   827,
    420
   ],
   [
-   "wall_bot",
+   "kusen_lobi_geser",
+   739,
+   420
+  ],
+  [
+   "h_lobi_103",
+   930,
+   420
+  ],
+  [
+   "h_lobi_103",
+   1121,
+   420
+  ],
+  [
+   "kusen_lobi_geser",
+   1033,
+   420
+  ],
+  [
+   "h_lobi_103",
+   1224,
+   420
+  ],
+  [
+   "h_lobi_103",
+   1415,
+   420
+  ],
+  [
+   "kusen_lobi_geser",
+   1327,
+   420
+  ],
+  [
+   "h_lobi_71",
+   1518,
+   420
+  ],
+  [
+   "h_lobi_71",
+   1741,
+   420
+  ],
+  [
+   "kusen_lobi_besar",
+   1589,
+   420
+  ],
+  [
+   "h_lobi_103",
    636,
    616
   ],
   [
-   "wall_bot",
-   811,
+   "h_lobi_103",
+   827,
    616
   ],
   [
-   "door",
-   755,
-   456
+   "kusen_lobi_geser",
+   739,
+   616
   ],
   [
-   "door",
-   755,
-   653
-  ],
-  [
-   "wall_back",
-   930,
-   172
-  ],
-  [
-   "wall_top",
-   930,
-   420
-  ],
-  [
-   "wall_top",
-   1105,
-   420
-  ],
-  [
-   "wall_bot",
+   "h_lobi_103",
    930,
    616
   ],
   [
-   "wall_bot",
-   1105,
+   "h_lobi_103",
+   1121,
    616
   ],
   [
-   "door",
-   1049,
-   456
+   "kusen_lobi_geser",
+   1033,
+   616
   ],
   [
-   "door",
-   1049,
-   653
-  ],
-  [
-   "wall_back",
-   1224,
-   172
-  ],
-  [
-   "wall_top",
-   1224,
-   420
-  ],
-  [
-   "wall_top",
-   1399,
-   420
-  ],
-  [
-   "wall_bot",
+   "h_lobi_103",
    1224,
    616
   ],
   [
-   "wall_bot",
-   1399,
+   "h_lobi_103",
+   1415,
    616
   ],
   [
-   "door",
-   1343,
-   456
+   "kusen_lobi_geser",
+   1327,
+   616
   ],
   [
-   "door",
-   1343,
-   653
-  ],
-  [
-   "wall_back",
+   "h_lobi_71",
    1518,
+   616
+  ],
+  [
+   "h_lobi_71",
+   1741,
+   616
+  ],
+  [
+   "kusen_lobi_besar",
+   1589,
+   616
+  ],
+  [
+   "v_tidur_248",
+   628,
    172
   ],
   [
-   "wall_top",
-   1518,
+   "tiang_tidur",
+   628,
    420
   ],
   [
-   "wall_top",
-   1693,
+   "tiang_tidur",
+   628,
+   616
+  ],
+  [
+   "v_lobi_236",
+   628,
+   698
+  ],
+  [
+   "v_tidur_248",
+   922,
+   172
+  ],
+  [
+   "tiang_tidur",
+   922,
    420
   ],
   [
-   "wall_bot",
-   1518,
+   "tiang_tidur",
+   922,
    616
   ],
   [
-   "wall_bot",
-   1693,
+   "v_lobi_236",
+   922,
+   698
+  ],
+  [
+   "v_tidur_248",
+   1216,
+   172
+  ],
+  [
+   "tiang_tidur",
+   1216,
+   420
+  ],
+  [
+   "tiang_tidur",
+   1216,
    616
   ],
   [
-   "door",
-   1637,
-   456
+   "v_lobi_236",
+   1216,
+   698
   ],
   [
-   "door",
-   1637,
-   653
-  ],
-  [
-   "div_top",
-   632,
+   "v_lobi_248",
+   1510,
    172
   ],
   [
-   "div_bot",
-   632,
-   695
+   "tiang_lobi",
+   1510,
+   420
   ],
   [
-   "div_top",
-   926,
+   "tiang_lobi",
+   1510,
+   616
+  ],
+  [
+   "v_lobi_236",
+   1510,
+   698
+  ],
+  [
+   "v_lobi_248",
+   1806,
    172
   ],
   [
-   "div_bot",
-   926,
-   695
+   "tiang_lobi",
+   1806,
+   420
   ],
   [
-   "div_top",
-   1220,
-   172
+   "tiang_lobi",
+   1806,
+   616
   ],
   [
-   "div_bot",
-   1220,
-   695
+   "v_lobi_236",
+   1806,
+   698
   ],
   [
-   "div_top",
-   1514,
-   172
+   "v_mesin_45",
+   618,
+   375
   ],
   [
-   "div_bot",
-   1514,
-   695
+   "tiang_mesin",
+   618,
+   420
   ],
   [
-   "div_top",
-   1808,
-   172
+   "tiang_mesin",
+   618,
+   616
   ],
   [
-   "div_bot",
-   1808,
-   695
+   "v_mesin_48",
+   618,
+   698
   ],
   [
-   "glass",
-   821,
-   250
+   "v_mandi_94",
+   822,
+   254
   ],
   [
-   "glass",
-   1117,
-   250
+   "pintu_kecil_tegak",
+   824,
+   348
   ],
   [
-   "glass",
+   "v_mandi_32",
+   822,
+   388
+  ],
+  [
+   "v_mandi_94",
+   1116,
+   254
+  ],
+  [
+   "pintu_kecil_tegak",
+   1118,
+   348
+  ],
+  [
+   "v_mandi_32",
+   1116,
+   388
+  ],
+  [
+   "v_mandi_94",
+   1434,
+   254
+  ],
+  [
+   "pintu_kecil_tegak",
    1436,
-   250
+   348
   ],
   [
-   "bulkhead",
-   612,
-   422
-  ],
-  [
-   "bulkhead",
-   612,
-   618
-  ],
-  [
-   "bulkhead",
-   1812,
-   422
-  ],
-  [
-   "bulkhead",
-   1812,
-   618
+   "v_mandi_32",
+   1434,
+   388
   ],
   [
    "shower",
@@ -1223,12 +1713,12 @@
   [
    "bench",
    936,
-   672
+   702
   ],
   [
    "shelf",
-   1122,
-   680
+   1114,
+   702
   ],
   [
    "crates",

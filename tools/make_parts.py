@@ -59,10 +59,18 @@ beds = cell(bath, (80, 1280, 420, 1610))
 bed = beds.crop((0, 0, beds.width // 2, beds.height))
 locker = cell(bath, (120, 1660, 390, 2020))
 
-def room_crop(box):  # perabot dari peta lama, tepi dibulatkan
-    c = base.crop(box)
-    k = Image.new('L', c.size); ImageDraw.Draw(k).rounded_rectangle((0, 0, c.width - 1, c.height - 1), 10, fill=255)
-    c.putalpha(k); return c
+def cutout(box):
+    pad = 5; x0, y0, x1, y1 = box
+    c = np.array(base.crop((x0-pad, y0-pad, x1+pad, y1+pad)).convert('RGB'))
+    mask = np.zeros(c.shape[:2], np.uint8)
+    cv2.grabCut(c, mask, (pad-1, pad-1, x1-x0+2, y1-y0+2), np.zeros((1, 65)), np.zeros((1, 65)), 6, cv2.GC_INIT_WITH_RECT)
+    a = ndimage.binary_fill_holes((mask == 1) | (mask == 3))
+    if a[pad:-pad, pad:-pad].mean() < 0.4:
+        k = Image.new('L', (a.shape[1], a.shape[0])); ImageDraw.Draw(k).rounded_rectangle((pad, pad, a.shape[1]-pad, a.shape[0]-pad), 14, fill=255); a = np.array(k) > 0
+    im = Image.fromarray(c).convert('RGBA'); im.putalpha(Image.fromarray(a.astype('uint8')*255))
+    return im
+def room_crop(box):
+    return cutout(box)
 
 
 def draw(w, h, fn):
@@ -106,25 +114,58 @@ for x in (826, 1120):
     part('floor_wet', repeat(wet, 104, 165), x, 255, 'floor', 'Ubin basah')
 part('floor_wet_s', repeat(wet, 78, 165), 1440, 255, 'floor', 'Ubin basah kecil')
 
-# ---- dinding & sekat ----
-back = base.crop((1210, 172, 1260, 255)); wt = base.crop((980, 420, 1030, 502)); wb = base.crop((1335, 616, 1375, 695))
-for x in X:
-    part('wall_back', repeat(back, 294, 83), x, 172, 'wall', 'Dinding belakang')
-    part('wall_top', repeat(wt, 119, 82), x, 420, 'wall', 'Dinding lorong atas')
-    part('wall_top', repeat(wt, 119, 82), x+175, 420, 'wall', 'Dinding lorong atas')
-    part('wall_bot', repeat(wb, 119, 79), x, 616, 'wall', 'Dinding lorong bawah')
-    part('wall_bot', repeat(wb, 119, 79), x+175, 616, 'wall', 'Dinding lorong bawah')
-    part('door', draw(56, 18, lambda d: d.rectangle((0, 0, 55, 17), fill='#8d9ab0', outline='#2d3646', width=2)), x+119, 456, 'door', 'Pintu')
-    part('door', None, x+119, 653, 'door', 'Pintu')
 def bar(w, h, fill, edge):
     return draw(w, h, lambda d: d.rectangle((0, 0, w-1, h-1), fill=fill, outline=edge, width=2))
-for x in (632, 926, 1220, 1514, 1808):
-    part('div_top', bar(8, 248, '#3a4556', '#1c2433'), x, 172, 'wall', 'Sekat tegak atas')
-    part('div_bot', bar(8, 237, '#3a4556', '#1c2433'), x, 695, 'wall', 'Sekat tegak bawah')
-for x in (821, 1117, 1436):
-    part('glass', bar(9, 95, (150, 225, 235, 160), '#46556a'), x, 250, 'wall', 'Sekat kaca')
-for x, y in ((612, 422), (612, 618), (1812, 422), (1812, 618)):
-    part('bulkhead', bar(22, 83, '#66758a', '#222b3a'), x, y, 'wall', 'Sekat besar')
+# ---- dinding, kusen, pintu (assets/ship/walls) ----
+W = 'assets/ship/walls/%s/%s.png'
+def wall_img(th, name): return Image.open(W % (th, name)).convert('RGBA')
+NAMA = {'lobi': 'lobi', 'tidur': 'kamar tidur', 'mandi': 'kamar mandi', 'mesin': 'ruang mesin'}
+def H(th, x, y, w):
+    if w > 0:
+        part('h_%s_%d' % (th, w), repeat(wall_img(th, 'dinding_datar'), w, 82), x, y, 'wall', 'Tembok ' + NAMA[th])
+def V(th, x, y, h):
+    part('v_%s_%d' % (th, h), repeat(wall_img(th, 'dinding_tegak'), 16, h), x, y, 'wall', 'Sekat ' + NAMA[th])
+def T(th, x, y):
+    part('tiang_' + th, wall_img(th, 'tiang'), x, y, 'wall', 'Tiang ' + NAMA[th])
+def gate(th, kind, cx, y):
+    """Kusen datar + pintu geser; hanya kedua tiang yang padat."""
+    n = 'kusen_%s_%s' % (th, kind); fr = wall_img(th, 'kusen_datar_' + kind)
+    img = fr.copy(); img.alpha_composite(wall_img(th, 'pintu_%s_datar_0' % kind), (16, 22))
+    part(n, img, cx - fr.width // 2, y, 'door', {'geser': 'Pintu geser ', 'besar': 'Pintu besar '}[kind] + NAMA[th])
+    parts[n].update(theme=th, door=kind, vertical=False, foot=[0, 0, 16, 82], foot2=[fr.width - 16, 0, 16, 82])
+def small(x, y):
+    n = 'pintu_kecil_tegak'
+    part(n, wall_img('mandi', 'pintu_kecil_tegak_0'), x, y, 'door', 'Pintu kamar mandi')
+    parts[n].update(theme='mandi', door='kecil', vertical=True)
+
+X = [636, 930, 1224, 1518]
+# tembok belakang
+H('mesin', 218, 372, 408); H('lobi', 1816, 366, 446)
+for x, th in zip(X, ['tidur', 'tidur', 'lobi', 'lobi']):
+    H(th, x, 172, 294)
+# tembok lorong dengan pintu (atas dan bawah)
+for y, kinds in ((420, ['geser', 'geser', 'geser', 'besar']), (616, ['geser', 'geser', 'geser', 'besar'])):
+    for x, kind in zip(X, kinds):
+        fw = 152 if kind == 'besar' else 88
+        cx = x + 147
+        H('lobi', x, y, cx - fw // 2 - x); H('lobi', cx + fw // 2, y, x + 294 - (cx + fw // 2)); gate('lobi', kind, cx, y)
+# sekat kiri-kanan
+for i, x in enumerate((628, 922, 1216, 1510, 1806)):
+    th = 'tidur' if i < 3 else 'lobi'
+    V(th, x, 172, 248); T(th, x, 420); T(th, x, 616); V('lobi', x, 698, 236)
+# batas mesin dan kokpit
+V('mesin', 618, 375, 45); T('mesin', 618, 420); T('mesin', 618, 616); V('mesin', 618, 698, 48)
+# kamar mandi: sekat + pintu kecil
+for x in (822, 1116, 1434):
+    V('mandi', x, 254, 94); small(x + 2, 348); V('mandi', x, 388, 32)
+# potongan standar untuk menu Pasang
+for th in NAMA:
+    for n, img, lab, kind in (('h_%s_64' % th, wall_img(th, 'dinding_datar'), 'Tembok ', 'wall'), ('v_%s_64' % th, repeat(wall_img(th, 'dinding_tegak'), 16, 64), 'Sekat ', 'wall')):
+        if n not in parts:
+            part(n, img, 0, 0, kind, lab + NAMA[th]); layout.pop()
+    for kind in ('geser', 'besar'):
+        if 'kusen_%s_%s' % (th, kind) not in parts:
+            gate(th, kind, 0, 0); layout.pop()
 
 # ---- perabot atas ----
 F('shower', 'Pancuran', shower, 868, 205, h=105, solid=.45); F('sink', 'Wastafel', sink, 834, 228, h=68, solid=.3)
@@ -162,7 +203,7 @@ def bio(d):
     d.rounded_rectangle((10, 6, 72, 52), 20, fill='#7dd3fc', outline='#222b3a', width=3)
     d.ellipse((24, 18, 58, 42), fill='#e0787c', outline='#9f3f4b', width=2); d.rectangle((14, 58, 46, 70), fill='#0f2233')
 F('bio', 'Bioreaktor daging', draw(82, 78, bio), 1424, 848)
-F('bench', 'Meja kerja', bench, 936, 672, w=112, action='Workshop', solid=.6); F('shelf', 'Rak barang', shelf, 1122, 680, w=92, solid=.65)
+F('bench', 'Meja kerja', bench, 936, 702, w=112, action='Workshop', solid=.6); F('shelf', 'Rak barang', shelf, 1114, 702, w=92, solid=.65)
 F('crates', 'Peti tumpuk', crates, 938, 852, w=86); F('crates_g', 'Peti hijau', crates2, 1128, 852, w=86)
 F('scanpod', 'Pod pindai tubuh', pod_h, 642, 712, w=138, action='Body-Scan Pod', solid=.8); F('pod', 'Kapsul pemulihan', pod_v, 858, 790, h=122, action='Body-Scan Pod', solid=.75)
 # ---- mesin & kokpit (dari gambar asli) ----

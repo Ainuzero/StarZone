@@ -11,7 +11,7 @@ func _init() -> void:
 
 func _run() -> void:
 	var gs: Node = root.get_node("GameState")
-	for f in ["user://save.json", "user://crew.json", "user://layout.json"]:
+	for f in ["user://save.json", "user://crew.json", "user://layout_v2.json"]:
 		DirAccess.remove_absolute(f)
 	gs.load_game()
 	var gen: GDScript = load("res://scripts/planet/planet_gen.gd")
@@ -49,7 +49,7 @@ func _run() -> void:
 	ship.load_layout()
 	ship.rebuild()
 	check(ship.layout.size() == 1 and ship.spots().size() == 1, "simpan/muat denah")
-	DirAccess.remove_absolute("user://layout.json")
+	DirAccess.remove_absolute("user://layout_v2.json")
 	ship.load_layout()
 	ship.rebuild()
 	main.set_course(11)
@@ -70,7 +70,7 @@ func _run() -> void:
 	check(int(gs.data.cell) == 1 and gs.data.mined.size() == 3, "simpan/muat")
 	gs.new_day()
 	check(gs.data.energy == 100.0 and gs.data.mined.is_empty(), "hari baru")
-	for f in ["user://save.json", "user://crew.json", "user://layout.json"]:
+	for f in ["user://save.json", "user://crew.json", "user://layout_v2.json"]:
 		DirAccess.remove_absolute(f)
 	print("HASIL gagal=", fails)
 	quit(1 if fails else 0)
