@@ -1,0 +1,493 @@
+{
+  "reference_only": true,
+  "boards": {
+    "river": {
+      "source": "assets/planet/source/1128504.jpg",
+      "size": [
+        3016,
+        1280
+      ],
+      "panels": {
+        "preview": {
+          "path": "assets/planet/reference_panels/river/preview.jpg",
+          "bounds": [
+            40,
+            155,
+            435,
+            465
+          ],
+          "size": [
+            395,
+            310
+          ]
+        },
+        "autotile": {
+          "path": "assets/planet/reference_panels/river/autotile.jpg",
+          "bounds": [
+            470,
+            150,
+            805,
+            465
+          ],
+          "size": [
+            335,
+            315
+          ]
+        },
+        "transitions": {
+          "path": "assets/planet/reference_panels/river/transitions.jpg",
+          "bounds": [
+            830,
+            145,
+            1090,
+            620
+          ],
+          "size": [
+            260,
+            475
+          ]
+        },
+        "props": {
+          "path": "assets/planet/reference_panels/river/props.jpg",
+          "bounds": [
+            1095,
+            145,
+            1520,
+            455
+          ],
+          "size": [
+            425,
+            310
+          ]
+        }
+      }
+    },
+    "cliffs": {
+      "source": "assets/planet/source/1128505.jpg",
+      "size": [
+        3016,
+        1280
+      ],
+      "panels": {
+        "preview": {
+          "path": "assets/planet/reference_panels/cliffs/preview.jpg",
+          "bounds": [
+            35,
+            80,
+            545,
+            465
+          ],
+          "size": [
+            510,
+            385
+          ]
+        },
+        "autotile": {
+          "path": "assets/planet/reference_panels/cliffs/autotile.jpg",
+          "bounds": [
+            555,
+            85,
+            930,
+            425
+          ],
+          "size": [
+            375,
+            340
+          ]
+        },
+        "cliffs": {
+          "path": "assets/planet/reference_panels/cliffs/cliffs.jpg",
+          "bounds": [
+            940,
+            80,
+            1245,
+            625
+          ],
+          "size": [
+            305,
+            545
+          ]
+        },
+        "props": {
+          "path": "assets/planet/reference_panels/cliffs/props.jpg",
+          "bounds": [
+            1250,
+            80,
+            1525,
+            450
+          ],
+          "size": [
+            275,
+            370
+          ]
+        }
+      }
+    },
+    "jungle": {
+      "source": "assets/planet/source/1128506.jpg",
+      "size": [
+        3016,
+        1280
+      ],
+      "panels": {
+        "preview": {
+          "path": "assets/planet/reference_panels/jungle/preview.jpg",
+          "bounds": [
+            35,
+            135,
+            435,
+            410
+          ],
+          "size": [
+            400,
+            275
+          ]
+        },
+        "autotile": {
+          "path": "assets/planet/reference_panels/jungle/autotile.jpg",
+          "bounds": [
+            475,
+            135,
+            790,
+            420
+          ],
+          "size": [
+            315,
+            285
+          ]
+        },
+        "transitions": {
+          "path": "assets/planet/reference_panels/jungle/transitions.jpg",
+          "bounds": [
+            475,
+            435,
+            795,
+            625
+          ],
+          "size": [
+            320,
+            190
+          ]
+        },
+        "props": {
+          "path": "assets/planet/reference_panels/jungle/props.jpg",
+          "bounds": [
+            805,
+            135,
+            1525,
+            625
+          ],
+          "size": [
+            720,
+            490
+          ]
+        }
+      }
+    },
+    "desert": {
+      "source": "assets/planet/source/1128507.jpg",
+      "size": [
+        3016,
+        1280
+      ],
+      "panels": {
+        "preview": {
+          "path": "assets/planet/reference_panels/desert/preview.jpg",
+          "bounds": [
+            570,
+            10,
+            955,
+            205
+          ],
+          "size": [
+            385,
+            195
+          ]
+        },
+        "autotile": {
+          "path": "assets/planet/reference_panels/desert/autotile.jpg",
+          "bounds": [
+            25,
+            220,
+            500,
+            625
+          ],
+          "size": [
+            475,
+            405
+          ]
+        },
+        "transitions": {
+          "path": "assets/planet/reference_panels/desert/transitions.jpg",
+          "bounds": [
+            520,
+            220,
+            825,
+            625
+          ],
+          "size": [
+            305,
+            405
+          ]
+        },
+        "props": {
+          "path": "assets/planet/reference_panels/desert/props.jpg",
+          "bounds": [
+            835,
+            215,
+            1525,
+            625
+          ],
+          "size": [
+            690,
+            410
+          ]
+        }
+      }
+    },
+    "grassland": {
+      "source": "assets/planet/source/1128508.jpg",
+      "size": [
+        3016,
+        1280
+      ],
+      "panels": {
+        "preview": {
+          "path": "assets/planet/reference_panels/grassland/preview.jpg",
+          "bounds": [
+            25,
+            80,
+            515,
+            455
+          ],
+          "size": [
+            490,
+            375
+          ]
+        },
+        "autotile": {
+          "path": "assets/planet/reference_panels/grassland/autotile.jpg",
+          "bounds": [
+            520,
+            85,
+            870,
+            410
+          ],
+          "size": [
+            350,
+            325
+          ]
+        },
+        "transitions": {
+          "path": "assets/planet/reference_panels/grassland/transitions.jpg",
+          "bounds": [
+            875,
+            85,
+            1110,
+            415
+          ],
+          "size": [
+            235,
+            330
+          ]
+        },
+        "props": {
+          "path": "assets/planet/reference_panels/grassland/props.jpg",
+          "bounds": [
+            1115,
+            80,
+            1525,
+            455
+          ],
+          "size": [
+            410,
+            375
+          ]
+        }
+      }
+    },
+    "lake": {
+      "source": "assets/planet/source/1128509.jpg",
+      "size": [
+        3016,
+        1280
+      ],
+      "panels": {
+        "preview": {
+          "path": "assets/planet/reference_panels/lake/preview.jpg",
+          "bounds": [
+            30,
+            125,
+            435,
+            505
+          ],
+          "size": [
+            405,
+            380
+          ]
+        },
+        "autotile": {
+          "path": "assets/planet/reference_panels/lake/autotile.jpg",
+          "bounds": [
+            470,
+            135,
+            795,
+            420
+          ],
+          "size": [
+            325,
+            285
+          ]
+        },
+        "transitions": {
+          "path": "assets/planet/reference_panels/lake/transitions.jpg",
+          "bounds": [
+            470,
+            435,
+            820,
+            625
+          ],
+          "size": [
+            350,
+            190
+          ]
+        },
+        "props": {
+          "path": "assets/planet/reference_panels/lake/props.jpg",
+          "bounds": [
+            830,
+            120,
+            1525,
+            470
+          ],
+          "size": [
+            695,
+            350
+          ]
+        }
+      }
+    },
+    "coast": {
+      "source": "assets/planet/source/1128518.jpg",
+      "size": [
+        3016,
+        1280
+      ],
+      "panels": {
+        "preview": {
+          "path": "assets/planet/reference_panels/coast/preview.jpg",
+          "bounds": [
+            30,
+            115,
+            440,
+            465
+          ],
+          "size": [
+            410,
+            350
+          ]
+        },
+        "autotile": {
+          "path": "assets/planet/reference_panels/coast/autotile.jpg",
+          "bounds": [
+            470,
+            125,
+            815,
+            435
+          ],
+          "size": [
+            345,
+            310
+          ]
+        },
+        "transitions": {
+          "path": "assets/planet/reference_panels/coast/transitions.jpg",
+          "bounds": [
+            470,
+            440,
+            1210,
+            625
+          ],
+          "size": [
+            740,
+            185
+          ]
+        },
+        "props": {
+          "path": "assets/planet/reference_panels/coast/props.jpg",
+          "bounds": [
+            825,
+            115,
+            1525,
+            435
+          ],
+          "size": [
+            700,
+            320
+          ]
+        }
+      }
+    },
+    "swamp": {
+      "source": "assets/planet/source/1128519.jpg",
+      "size": [
+        3016,
+        1280
+      ],
+      "panels": {
+        "preview": {
+          "path": "assets/planet/reference_panels/swamp/preview.jpg",
+          "bounds": [
+            30,
+            130,
+            435,
+            425
+          ],
+          "size": [
+            405,
+            295
+          ]
+        },
+        "autotile": {
+          "path": "assets/planet/reference_panels/swamp/autotile.jpg",
+          "bounds": [
+            470,
+            135,
+            800,
+            425
+          ],
+          "size": [
+            330,
+            290
+          ]
+        },
+        "transitions": {
+          "path": "assets/planet/reference_panels/swamp/transitions.jpg",
+          "bounds": [
+            470,
+            435,
+            800,
+            625
+          ],
+          "size": [
+            330,
+            190
+          ]
+        },
+        "props": {
+          "path": "assets/planet/reference_panels/swamp/props.jpg",
+          "bounds": [
+            810,
+            130,
+            1525,
+            625
+          ],
+          "size": [
+            715,
+            495
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Star Zone — Apollo 01 Prototype (Fase 1)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="game"></canvas>
+
+    <!-- Top HUD -->
+    <div id="hud-top">
+      <div class="hud-pill">
+        <span class="mc-name" id="hud-name">Ryu</span>
+        <span class="outfit-badge" id="hud-outfit">KASUAL</span>
+      </div>
+      <div class="hud-pill">
+        <span class="room-title" id="hud-room">Kokpit</span>
+      </div>
+      <button class="hud-btn" id="btn-minimap" type="button">PETA KAPAL</button>
+    </div>
+
+    <!-- Dialogue Box -->
+    <div id="dialog-box" class="hidden">
+      <div id="dialog-speaker">Ryu</div>
+      <div id="dialog-text"></div>
+      <div id="dialog-hint">Tap untuk lanjut</div>
+    </div>
+
+    <!-- Touch Controls (Android Landscape) -->
+    <div id="joystick-zone">
+      <div id="joystick-knob"></div>
+    </div>
+
+    <div id="action-pad">
+      <div id="interact-label" class="hidden"></div>
+      <div class="action-row">
+        <button class="ctrl-btn small" id="btn-sprint" type="button">LARI</button>
+        <button class="ctrl-btn" id="btn-interact" type="button">AKSI</button>
+      </div>
+    </div>
+
+    <!-- Title / New Game Overlay -->
+    <div class="overlay" id="title-overlay">
+      <div class="card">
+        <h1 class="title-logo">STAR ZONE</h1>
+        <div class="title-sub">APOLLO 01 — PROTOTIPE FASE 1 (TOP-DOWN HD-2D)</div>
+        <label class="field-label" for="mc-name-input">Nama Karakter Utama (MC)</label>
+        <input id="mc-name-input" class="text-input" type="text" maxlength="16" value="Ryu" placeholder="Ryu" />
+        <button id="btn-start" class="primary-btn" type="button">MULAI DI KOKPIT</button>
+        <div class="hint-row">Android: Joystick kiri + tombol AKSI/LARI kanan • PC: WASD + Shift + E</div>
+      </div>
+    </div>
+
+    <!-- Ship Minimap Overlay -->
+    <div class="overlay hidden" id="minimap-overlay">
+      <div class="card wide">
+        <div class="modal-header">
+          <div class="modal-title">Denah Apollo 01 (Ekor Kiri ← → Kokpit Kanan)</div>
+          <button class="close-btn" id="btn-close-minimap" type="button">TUTUP</button>
+        </div>
+        <canvas id="minimap-canvas" width="672" height="240"></canvas>
+      </div>
+    </div>
+
+    <!-- Galaxy Map / Auto-Pilot Preview Overlay -->
+    <div class="overlay hidden" id="galaxy-overlay">
+      <div class="card wide">
+        <div class="modal-header">
+          <div class="modal-title">Peta Galaksi & Auto-Pilot (Preview Fase 2)</div>
+          <button class="close-btn" id="btn-close-galaxy" type="button">TUTUP</button>
+        </div>
+        <canvas id="galaxy-canvas" width="672" height="320"></canvas>
+        <div id="galaxy-info">
+          <span id="galaxy-status">Tap salah satu planet untuk memasang titik tujuan Auto-Pilot.</span>
+          <button class="hud-btn" id="btn-set-autopilot" type="button">PASANG RUTE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

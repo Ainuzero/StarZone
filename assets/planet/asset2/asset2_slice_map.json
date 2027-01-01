@@ -1,0 +1,470 @@
+{
+  "03_wooden_walls": {
+    "description": "Sheet 03 - Wooden Walls & Partitions 2.5D (2688x1512)",
+    "chroma_file": "chroma/03_wooden_walls_chroma.png",
+    "transparent_file": "transparent/03_wooden_walls_transparent.png",
+    "size": [
+      2688,
+      1512
+    ],
+    "chroma_key_rgb": [
+      255,
+      0,
+      255
+    ],
+    "sections": {
+      "timber_walls_row1": {
+        "box": [
+          83,
+          292,
+          1282,
+          472
+        ],
+        "type": "islands",
+        "min_area": 1000
+      },
+      "timber_walls_row2": {
+        "box": [
+          83,
+          545,
+          1282,
+          757
+        ],
+        "type": "islands",
+        "min_area": 1000
+      },
+      "reinforced_row1": {
+        "box": [
+          1402,
+          290,
+          2610,
+          472
+        ],
+        "type": "islands",
+        "min_area": 1000
+      },
+      "reinforced_row2": {
+        "box": [
+          1402,
+          559,
+          2610,
+          760
+        ],
+        "type": "islands",
+        "min_area": 1000
+      },
+      "interior_row1": {
+        "box": [
+          101,
+          920,
+          1296,
+          1131
+        ],
+        "type": "islands",
+        "min_area": 1000
+      },
+      "interior_row2": {
+        "box": [
+          101,
+          1212,
+          1263,
+          1395
+        ],
+        "type": "islands",
+        "min_area": 800
+      },
+      "variants_4dir": {
+        "box": [
+          1390,
+          915,
+          2605,
+          1410
+        ],
+        "type": "islands",
+        "min_area": 800
+      }
+    }
+  },
+  "04_roof_modules": {
+    "description": "Sheet 04 - Roof Tiles & Roof Modules (2688x1512)",
+    "chroma_file": "chroma/04_roof_modules_chroma.png",
+    "transparent_file": "transparent/04_roof_modules_transparent.png",
+    "size": [
+      2688,
+      1512
+    ],
+    "chroma_key_rgb": [
+      255,
+      0,
+      255
+    ],
+    "sections": {
+      "tile_terracotta": {
+        "box": [
+          70,
+          240,
+          600,
+          475
+        ],
+        "type": "islands",
+        "min_area": 2000
+      },
+      "tile_slate": {
+        "box": [
+          70,
+          535,
+          600,
+          765
+        ],
+        "type": "islands",
+        "min_area": 2000
+      },
+      "tile_shingles": {
+        "box": [
+          70,
+          815,
+          600,
+          1045
+        ],
+        "type": "islands",
+        "min_area": 2000
+      },
+      "modular_row1": {
+        "box": [
+          680,
+          225,
+          2615,
+          475
+        ],
+        "type": "islands",
+        "min_area": 1000
+      },
+      "modular_row2": {
+        "box": [
+          680,
+          540,
+          2615,
+          765
+        ],
+        "type": "islands",
+        "min_area": 1000
+      },
+      "modular_row3": {
+        "box": [
+          680,
+          810,
+          2615,
+          1045
+        ],
+        "type": "islands",
+        "min_area": 1000
+      },
+      "supports_details": {
+        "box": [
+          70,
+          1190,
+          2615,
+          1415
+        ],
+        "type": "islands",
+        "min_area": 600
+      }
+    }
+  },
+  "05_doors_gates_windows": {
+    "description": "Sheet 05 - Doors, Gates & Windows 2.5D (2688x1512)",
+    "chroma_file": "chroma/05_doors_gates_windows_chroma.png",
+    "transparent_file": "transparent/05_doors_gates_windows_transparent.png",
+    "size": [
+      2688,
+      1512
+    ],
+    "chroma_key_rgb": [
+      255,
+      0,
+      255
+    ],
+    "sections": {
+      "doors_row1": {
+        "box": [
+          82,
+          295,
+          2563,
+          465
+        ],
+        "type": "islands",
+        "min_area": 600
+      },
+      "gates_row2": {
+        "box": [
+          78,
+          573,
+          2607,
+          809
+        ],
+        "type": "islands",
+        "min_area": 1000
+      },
+      "windows_row3": {
+        "box": [
+          82,
+          946,
+          2607,
+          1118
+        ],
+        "type": "islands",
+        "min_area": 1000
+      },
+      "decor_row4": {
+        "box": [
+          82,
+          1238,
+          2607,
+          1407
+        ],
+        "type": "islands",
+        "min_area": 1000
+      }
+    }
+  },
+  "06_exterior_defensive": {
+    "description": "Sheet 06 - Exterior & Defensive Systems 2.5D (2688x1512)",
+    "chroma_file": "chroma/06_exterior_defensive_chroma.png",
+    "transparent_file": "transparent/06_exterior_defensive_transparent.png",
+    "size": [
+      2688,
+      1512
+    ],
+    "chroma_key_rgb": [
+      255,
+      0,
+      255
+    ],
+    "sections": {
+      "perimeter_walls": {
+        "box": [
+          82,
+          305,
+          2596,
+          505
+        ],
+        "type": "islands",
+        "min_area": 600
+      },
+      "towers_posts": {
+        "box": [
+          157,
+          698,
+          1312,
+          1085
+        ],
+        "type": "islands",
+        "min_area": 1200
+      },
+      "barricades_stairs": {
+        "box": [
+          95,
+          1140,
+          2183,
+          1429
+        ],
+        "type": "islands",
+        "min_area": 800
+      }
+    }
+  },
+  "07_interior_floors_walls": {
+    "description": "Sheet 07 - Interior Floors & Walls 2.5D (2688x1512)",
+    "chroma_file": "chroma/07_interior_floors_walls_chroma.png",
+    "transparent_file": "transparent/07_interior_floors_walls_transparent.png",
+    "size": [
+      2688,
+      1512
+    ],
+    "chroma_key_rgb": [
+      255,
+      0,
+      255
+    ],
+    "sections": {
+      "floor_modules": {
+        "box": [
+          80,
+          290,
+          2607,
+          641
+        ],
+        "type": "islands",
+        "min_area": 1200
+      },
+      "stone_partitions": {
+        "box": [
+          82,
+          885,
+          1842,
+          1130
+        ],
+        "type": "islands",
+        "min_area": 1000
+      },
+      "wood_partitions": {
+        "box": [
+          82,
+          1210,
+          2610,
+          1391
+        ],
+        "type": "islands",
+        "min_area": 1000
+      }
+    }
+  },
+  "08_interior_furniture": {
+    "description": "Sheet 08 - Interior Furniture 4-Dir 2.5D (2688x1512)",
+    "chroma_file": "chroma/08_interior_furniture_chroma.png",
+    "transparent_file": "transparent/08_interior_furniture_transparent.png",
+    "size": [
+      2688,
+      1512
+    ],
+    "chroma_key_rgb": [
+      255,
+      0,
+      255
+    ],
+    "sections": {
+      "sleeping_quarters": {
+        "box": [
+          88,
+          350,
+          2600,
+          591
+        ],
+        "type": "islands",
+        "min_area": 500
+      },
+      "study_command": {
+        "box": [
+          83,
+          859,
+          2604,
+          1065
+        ],
+        "type": "islands",
+        "min_area": 500
+      },
+      "dining_storage": {
+        "box": [
+          84,
+          1286,
+          2600,
+          1397
+        ],
+        "type": "islands",
+        "min_area": 400
+      }
+    }
+  },
+  "09_military_equipment": {
+    "description": "Sheet 09 - Military Equipment & Decorations 2.5D (2688x1512)",
+    "chroma_file": "chroma/09_military_equipment_chroma.png",
+    "transparent_file": "transparent/09_military_equipment_transparent.png",
+    "size": [
+      2688,
+      1512
+    ],
+    "chroma_key_rgb": [
+      255,
+      0,
+      255
+    ],
+    "sections": {
+      "armoury_weapons": {
+        "box": [
+          128,
+          275,
+          2573,
+          472
+        ],
+        "type": "islands",
+        "min_area": 800
+      },
+      "blacksmith_forge": {
+        "box": [
+          143,
+          634,
+          2586,
+          818
+        ],
+        "type": "islands",
+        "min_area": 600
+      },
+      "training_row1": {
+        "box": [
+          110,
+          965,
+          2527,
+          1170
+        ],
+        "type": "islands",
+        "min_area": 600
+      },
+      "training_row2": {
+        "box": [
+          113,
+          1225,
+          2512,
+          1396
+        ],
+        "type": "islands",
+        "min_area": 600
+      }
+    }
+  },
+  "10_ground_environment": {
+    "description": "Sheet 10 - Ground & Environmental Tiles 2.5D (2688x1512)",
+    "chroma_file": "chroma/10_ground_environment_chroma.png",
+    "transparent_file": "transparent/10_ground_environment_transparent.png",
+    "size": [
+      2688,
+      1512
+    ],
+    "chroma_key_rgb": [
+      255,
+      0,
+      255
+    ],
+    "sections": {
+      "ground_surfaces": {
+        "box": [
+          82,
+          308,
+          2149,
+          500
+        ],
+        "type": "islands",
+        "min_area": 1500
+      },
+      "transitions_row": {
+        "box": [
+          82,
+          709,
+          2607,
+          902
+        ],
+        "type": "islands",
+        "min_area": 1500
+      },
+      "env_decorations": {
+        "box": [
+          84,
+          1115,
+          2595,
+          1398
+        ],
+        "type": "islands",
+        "min_area": 600
+      }
+    }
+  }
+}

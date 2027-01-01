@@ -1,0 +1,15 @@
+# Star Zone — Project Context
+- Current baseline: v0.9.0; next asset pipeline: v1.0.0. Engine Godot 4.8, GDScript.
+- Repo: Ainuzero/StarZone, branch main. Do not use Ainuzero/Star-Zone.
+- Android landscape; logical viewport 640x360; stretch canvas_items; renderer gl_compatibility.
+- Pixel art: Nearest filtering; integer-friendly scaling.
+- Planet runtime: 32px tiles, 16x16 streamed chunks, TileMapLayer, Y-sort props, procedural spherical map, three runtime presets (hutan/gurun/es).
+- Planet art camera: orthographic 2D top-down with restrained oblique depth (Stardew Valley-like); NOT full isometric. Keep square tile grid.
+- Ground/water top-down; cliff/bank/front faces as separate depth layers; tall props anchored at feet and Y-sorted; collision on footprint only.
+- Planet reference bank: river, cliffs/mining, jungle, desert, grassland, lake, coast, swamp. See assets/planet/planet_asset_bank.json and docs/planet-camera-art-direction.md.
+- Uploaded boards are presentation references, not clean runtime sprite atlases. Keep originals immutable in assets/planet/source; crop panels with tools/import_planet_asset_boards.py; extract clean individual tiles before runtime integration.
+- Do not apply stale StarZone-v0.8.0 patch over current v0.9.0.
+- Character: Universal LPC with attribution/license; 64x64 source cells, 4 directions back/left/front/right, 9-frame walk, frame 0 idle. Ryu/NPC share generator.
+- Weapons attach through WeaponSocket; no weapon baked into base character sprite.
+- Android input/UI must support touch and safe areas; test multitouch on device.
+- Every task: inspect current main, DIFF-only, headless import/tests, Android ARM64 CI, handoff, preview, APK link, complete project ZIP. State anything not tested.

@@ -1,0 +1,569 @@
+{
+ "module": [
+  80,
+  70
+ ],
+ "room": [
+  240,
+  144,
+  70
+ ],
+ "houses": {
+  "cottage": {
+   "label": "Pondok",
+   "roof": "roof_terracotta",
+   "size": [
+    264,
+    236
+   ],
+   "floors": [
+    {
+     "bg": "cottage_0",
+     "items": [
+      [
+       "bed",
+       -92,
+       -92
+      ],
+      [
+       "bedside",
+       -62,
+       -118
+      ],
+      [
+       "wardrobe",
+       -30,
+       -128
+      ],
+      [
+       "fireplace",
+       30,
+       -128
+      ],
+      [
+       "cabinet",
+       100,
+       -126
+      ],
+      [
+       "barrel",
+       104,
+       -84
+      ],
+      [
+       "chest",
+       -100,
+       -16
+      ],
+      [
+       "table",
+       72,
+       -34
+      ],
+      [
+       "chair",
+       106,
+       -30
+      ],
+      [
+       "stool",
+       40,
+       -30
+      ]
+     ],
+     "up": null,
+     "down": null,
+     "partitions": [
+      [
+       -46,
+       -144,
+       10,
+       66
+      ]
+     ]
+    }
+   ]
+  },
+  "cottage_wood": {
+   "label": "Pondok",
+   "roof": "roof_wood",
+   "size": [
+    264,
+    236
+   ],
+   "floors": [
+    {
+     "bg": "cottage_0",
+     "items": [
+      [
+       "bed",
+       -92,
+       -92
+      ],
+      [
+       "bedside",
+       -62,
+       -118
+      ],
+      [
+       "wardrobe",
+       -30,
+       -128
+      ],
+      [
+       "fireplace",
+       30,
+       -128
+      ],
+      [
+       "cabinet",
+       100,
+       -126
+      ],
+      [
+       "barrel",
+       104,
+       -84
+      ],
+      [
+       "chest",
+       -100,
+       -16
+      ],
+      [
+       "table",
+       72,
+       -34
+      ],
+      [
+       "chair",
+       106,
+       -30
+      ],
+      [
+       "stool",
+       40,
+       -30
+      ]
+     ],
+     "up": null,
+     "down": null,
+     "partitions": [
+      [
+       -46,
+       -144,
+       10,
+       66
+      ]
+     ]
+    }
+   ]
+  },
+  "town": {
+   "label": "Rumah Kota",
+   "roof": "roof_slate",
+   "size": [
+    264,
+    306
+   ],
+   "floors": [
+    {
+     "bg": "town_0",
+     "items": [
+      [
+       "fireplace",
+       -96,
+       -128
+      ],
+      [
+       "cabinet",
+       -56,
+       -128
+      ],
+      [
+       "barrel",
+       -20,
+       -126
+      ],
+      [
+       "crate",
+       12,
+       -124
+      ],
+      [
+       "table",
+       -74,
+       -50
+      ],
+      [
+       "stool",
+       -104,
+       -46
+      ],
+      [
+       "stool",
+       -42,
+       -46
+      ],
+      [
+       "map_table",
+       72,
+       -30
+      ],
+      [
+       "barrel",
+       104,
+       -122
+      ]
+     ],
+     "up": [
+      94,
+      -70
+     ],
+     "down": null,
+     "partitions": []
+    },
+    {
+     "bg": "town_1",
+     "items": [
+      [
+       "bed",
+       -92,
+       -86
+      ],
+      [
+       "bedside",
+       -62,
+       -118
+      ],
+      [
+       "wardrobe",
+       -30,
+       -128
+      ],
+      [
+       "bed",
+       40,
+       -26
+      ],
+      [
+       "chest",
+       92,
+       -16
+      ],
+      [
+       "bookshelf",
+       26,
+       -128
+      ]
+     ],
+     "up": null,
+     "down": [
+      -94,
+      -70
+     ],
+     "partitions": [
+      [
+       -6,
+       -144,
+       10,
+       60
+      ]
+     ]
+    }
+   ]
+  },
+  "town_red": {
+   "label": "Rumah Kota",
+   "roof": "roof_terracotta",
+   "size": [
+    264,
+    306
+   ],
+   "floors": [
+    {
+     "bg": "town_0",
+     "items": [
+      [
+       "fireplace",
+       -96,
+       -128
+      ],
+      [
+       "cabinet",
+       -56,
+       -128
+      ],
+      [
+       "barrel",
+       -20,
+       -126
+      ],
+      [
+       "crate",
+       12,
+       -124
+      ],
+      [
+       "table",
+       -74,
+       -50
+      ],
+      [
+       "stool",
+       -104,
+       -46
+      ],
+      [
+       "stool",
+       -42,
+       -46
+      ],
+      [
+       "map_table",
+       72,
+       -30
+      ],
+      [
+       "barrel",
+       104,
+       -122
+      ]
+     ],
+     "up": [
+      94,
+      -70
+     ],
+     "down": null,
+     "partitions": []
+    },
+    {
+     "bg": "town_1",
+     "items": [
+      [
+       "bed",
+       -92,
+       -86
+      ],
+      [
+       "bedside",
+       -62,
+       -118
+      ],
+      [
+       "wardrobe",
+       -30,
+       -128
+      ],
+      [
+       "bed",
+       40,
+       -26
+      ],
+      [
+       "chest",
+       92,
+       -16
+      ],
+      [
+       "bookshelf",
+       26,
+       -128
+      ]
+     ],
+     "up": null,
+     "down": [
+      -94,
+      -70
+     ],
+     "partitions": [
+      [
+       -6,
+       -144,
+       10,
+       60
+      ]
+     ]
+    }
+   ]
+  },
+  "merchant": {
+   "label": "Rumah Saudagar",
+   "roof": "roof_terracotta",
+   "size": [
+    264,
+    376
+   ],
+   "floors": [
+    {
+     "bg": "merchant_0",
+     "items": [
+      [
+       "desk",
+       -70,
+       -46
+      ],
+      [
+       "chair",
+       -70,
+       -70
+      ],
+      [
+       "cabinet",
+       -100,
+       -128
+      ],
+      [
+       "bookshelf",
+       -60,
+       -128
+      ],
+      [
+       "crate",
+       56,
+       -126
+      ],
+      [
+       "crate",
+       24,
+       -126
+      ],
+      [
+       "barrel",
+       -8,
+       -124
+      ],
+      [
+       "barrel",
+       104,
+       -122
+      ],
+      [
+       "chest",
+       96,
+       -16
+      ]
+     ],
+     "up": [
+      94,
+      -70
+     ],
+     "down": null,
+     "partitions": []
+    },
+    {
+     "bg": "merchant_1",
+     "items": [
+      [
+       "fireplace",
+       -30,
+       -128
+      ],
+      [
+       "cabinet",
+       20,
+       -128
+      ],
+      [
+       "table",
+       -64,
+       -42
+      ],
+      [
+       "table",
+       58,
+       -34
+      ],
+      [
+       "bench",
+       -64,
+       -14
+      ],
+      [
+       "chair",
+       96,
+       -30
+      ],
+      [
+       "stool",
+       24,
+       -30
+      ],
+      [
+       "barrel",
+       104,
+       -122
+      ]
+     ],
+     "up": [
+      94,
+      -70
+     ],
+     "down": [
+      -94,
+      -70
+     ],
+     "partitions": []
+    },
+    {
+     "bg": "merchant_2",
+     "items": [
+      [
+       "bed",
+       -96,
+       -8
+      ],
+      [
+       "bed",
+       92,
+       -30
+      ],
+      [
+       "wardrobe",
+       -30,
+       -128
+      ],
+      [
+       "wardrobe",
+       24,
+       -128
+      ],
+      [
+       "bookshelf",
+       100,
+       -128
+      ],
+      [
+       "chest",
+       40,
+       -16
+      ],
+      [
+       "bedside",
+       -58,
+       -22
+      ],
+      [
+       "table_round",
+       30,
+       -66
+      ]
+     ],
+     "up": null,
+     "down": [
+      -94,
+      -70
+     ],
+     "partitions": [
+      [
+       -6,
+       -144,
+       10,
+       50
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

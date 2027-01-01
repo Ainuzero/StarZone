@@ -1,0 +1,556 @@
+{
+  "01_medieval_town": {
+    "description": "Medieval Town / City Biome (2636x1472)",
+    "chroma_file": "chroma/01_medieval_town_chroma.png",
+    "transparent_file": "transparent/01_medieval_town_transparent.png",
+    "size": [
+      2636,
+      1472
+    ],
+    "chroma_key_rgb": [
+      255,
+      0,
+      255
+    ],
+    "sections": {
+      "preview_mockup": {
+        "box": [
+          59,
+          322,
+          769,
+          1391
+        ],
+        "type": "mockup"
+      },
+      "auto_tile": {
+        "box": [
+          835,
+          321,
+          1401,
+          887
+        ],
+        "type": "grid",
+        "cols": 6,
+        "rows": 6
+      },
+      "bridge_parts": {
+        "box": [
+          835,
+          1015,
+          1402,
+          1391
+        ],
+        "type": "grid",
+        "cols": 2,
+        "rows": 2
+      },
+      "transitions": {
+        "box": [
+          1487,
+          325,
+          1790,
+          1390
+        ],
+        "type": "islands",
+        "min_area": 600
+      },
+      "props": {
+        "box": [
+          1911,
+          320,
+          2585,
+          1025
+        ],
+        "type": "islands",
+        "min_area": 400
+      },
+      "decals": {
+        "box": [
+          1890,
+          1202,
+          2548,
+          1405
+        ],
+        "type": "islands",
+        "min_area": 100
+      }
+    }
+  },
+  "02_wooden_house": {
+    "description": "Wooden House - Building Construction Kit (2636x1472)",
+    "chroma_file": "chroma/02_wooden_house_chroma.png",
+    "transparent_file": "transparent/02_wooden_house_transparent.png",
+    "size": [
+      2636,
+      1472
+    ],
+    "chroma_key_rgb": [
+      255,
+      0,
+      255
+    ],
+    "sections": {
+      "preview_mockup": {
+        "box": [
+          72,
+          333,
+          670,
+          1044
+        ],
+        "type": "mockup"
+      },
+      "walls": {
+        "box": [
+          756,
+          318,
+          1123,
+          1364
+        ],
+        "type": "islands",
+        "min_area": 500
+      },
+      "roof": {
+        "box": [
+          1272,
+          317,
+          1680,
+          1277
+        ],
+        "type": "islands",
+        "min_area": 500
+      },
+      "floors_wood": {
+        "box": [
+          1745,
+          318,
+          2132,
+          715
+        ],
+        "type": "grid",
+        "cols": 3,
+        "rows": 3
+      },
+      "floors_stone": {
+        "box": [
+          1745,
+          766,
+          2132,
+          1162
+        ],
+        "type": "grid",
+        "cols": 3,
+        "rows": 3
+      },
+      "chimney": {
+        "box": [
+          1881,
+          1212,
+          1997,
+          1392
+        ],
+        "type": "islands",
+        "min_area": 300
+      },
+      "parts": {
+        "box": [
+          2228,
+          329,
+          2560,
+          1374
+        ],
+        "type": "islands",
+        "min_area": 300
+      }
+    }
+  },
+  "03_stone_house": {
+    "description": "Stone House - Building Construction Kit (2636x1472)",
+    "chroma_file": "chroma/03_stone_house_chroma.png",
+    "transparent_file": "transparent/03_stone_house_transparent.png",
+    "size": [
+      2636,
+      1472
+    ],
+    "chroma_key_rgb": [
+      255,
+      0,
+      255
+    ],
+    "sections": {
+      "preview_mockup": {
+        "box": [
+          146,
+          268,
+          772,
+          835
+        ],
+        "type": "mockup"
+      },
+      "walls": {
+        "box": [
+          1001,
+          267,
+          2565,
+          825
+        ],
+        "type": "islands",
+        "min_area": 500
+      },
+      "roof": {
+        "box": [
+          59,
+          994,
+          890,
+          1396
+        ],
+        "type": "islands",
+        "min_area": 500
+      },
+      "floors": {
+        "box": [
+          1003,
+          1000,
+          1734,
+          1413
+        ],
+        "type": "grid",
+        "cols": 6,
+        "rows": 3
+      },
+      "parts": {
+        "box": [
+          1844,
+          1000,
+          2595,
+          1415
+        ],
+        "type": "islands",
+        "min_area": 400
+      }
+    }
+  },
+  "04_public_garden": {
+    "description": "Public Garden / Park (2636x1472)",
+    "chroma_file": "chroma/04_public_garden_chroma.png",
+    "transparent_file": "transparent/04_public_garden_transparent.png",
+    "size": [
+      2636,
+      1472
+    ],
+    "chroma_key_rgb": [
+      255,
+      0,
+      255
+    ],
+    "sections": {
+      "preview_mockup": {
+        "box": [
+          75,
+          334,
+          809,
+          1049
+        ],
+        "type": "mockup"
+      },
+      "path_strip": {
+        "box": [
+          75,
+          1145,
+          821,
+          1415
+        ],
+        "type": "grid",
+        "cols": 6,
+        "rows": 2
+      },
+      "plants": {
+        "box": [
+          926,
+          338,
+          1190,
+          1412
+        ],
+        "type": "grid",
+        "cols": 2,
+        "rows": 7
+      },
+      "trees": {
+        "box": [
+          1320,
+          355,
+          1902,
+          875
+        ],
+        "type": "islands",
+        "min_area": 500
+      },
+      "event_stage": {
+        "box": [
+          1315,
+          1015,
+          1883,
+          1415
+        ],
+        "type": "islands",
+        "min_area": 500
+      },
+      "props": {
+        "box": [
+          1985,
+          330,
+          2548,
+          1101
+        ],
+        "type": "islands",
+        "min_area": 300
+      },
+      "decals": {
+        "box": [
+          2008,
+          1235,
+          2545,
+          1405
+        ],
+        "type": "islands",
+        "min_area": 80
+      }
+    }
+  },
+  "05_medieval_school_part1": {
+    "description": "Medieval School - Architecture & Grounds Part 1/2 (2688x1512)",
+    "chroma_file": "chroma/05_medieval_school_part1_chroma.png",
+    "transparent_file": "transparent/05_medieval_school_part1_transparent.png",
+    "size": [
+      2688,
+      1512
+    ],
+    "chroma_key_rgb": [
+      255,
+      0,
+      255
+    ],
+    "sections": {
+      "preview_mockup": {
+        "box": [
+          69,
+          340,
+          834,
+          1441
+        ],
+        "type": "mockup"
+      },
+      "stone_walls": {
+        "box": [
+          945,
+          346,
+          1840,
+          846
+        ],
+        "type": "islands",
+        "min_area": 400
+      },
+      "doors_roofs": {
+        "box": [
+          941,
+          995,
+          1897,
+          1455
+        ],
+        "type": "islands",
+        "min_area": 350
+      },
+      "wood_floor": {
+        "box": [
+          1985,
+          395,
+          2604,
+          595
+        ],
+        "type": "grid",
+        "cols": 6,
+        "rows": 2
+      },
+      "hallway_stone": {
+        "box": [
+          1993,
+          678,
+          2604,
+          877
+        ],
+        "type": "grid",
+        "cols": 6,
+        "rows": 2
+      },
+      "cobble_road": {
+        "box": [
+          1993,
+          960,
+          2604,
+          1158
+        ],
+        "type": "grid",
+        "cols": 6,
+        "rows": 2
+      },
+      "grass_field": {
+        "box": [
+          1993,
+          1245,
+          2604,
+          1440
+        ],
+        "type": "grid",
+        "cols": 6,
+        "rows": 2
+      }
+    }
+  },
+  "06_medieval_school_part2": {
+    "description": "Medieval School - Classroom & Canteen Part 2/2 (2688x1512)",
+    "chroma_file": "chroma/06_medieval_school_part2_chroma.png",
+    "transparent_file": "transparent/06_medieval_school_part2_transparent.png",
+    "size": [
+      2688,
+      1512
+    ],
+    "chroma_key_rgb": [
+      255,
+      0,
+      255
+    ],
+    "sections": {
+      "classroom_furniture": {
+        "box": [
+          244,
+          489,
+          936,
+          1442
+        ],
+        "type": "islands",
+        "min_area": 350
+      },
+      "canteen_furniture": {
+        "box": [
+          1141,
+          510,
+          1903,
+          1253
+        ],
+        "type": "islands",
+        "min_area": 350
+      },
+      "small_props": {
+        "box": [
+          2040,
+          385,
+          2588,
+          1445
+        ],
+        "type": "islands",
+        "min_area": 300
+      }
+    }
+  },
+  "07_foundations_25d": {
+    "description": "Sheet 01 - Foundations High Wall Depth 2.5D (2688x1512)",
+    "chroma_file": "chroma/07_foundations_25d_chroma.png",
+    "transparent_file": "transparent/07_foundations_25d_transparent.png",
+    "size": [
+      2688,
+      1512
+    ],
+    "chroma_key_rgb": [
+      255,
+      0,
+      255
+    ],
+    "sections": {
+      "foundations_row1": {
+        "box": [
+          100,
+          235,
+          2590,
+          588
+        ],
+        "type": "islands",
+        "min_area": 1500
+      },
+      "foundations_row2": {
+        "box": [
+          112,
+          650,
+          2590,
+          1005
+        ],
+        "type": "islands",
+        "min_area": 1500
+      },
+      "foundations_row3": {
+        "box": [
+          100,
+          1085,
+          2590,
+          1375
+        ],
+        "type": "islands",
+        "min_area": 1500
+      }
+    }
+  },
+  "08_tall_stone_walls_25d": {
+    "description": "Sheet 02 - Tall Stone Walls High Wall Depth 2.5D (2688x1512)",
+    "chroma_file": "chroma/08_tall_stone_walls_25d_chroma.png",
+    "transparent_file": "transparent/08_tall_stone_walls_25d_transparent.png",
+    "size": [
+      2688,
+      1512
+    ],
+    "chroma_key_rgb": [
+      255,
+      0,
+      255
+    ],
+    "sections": {
+      "straight_walls": {
+        "box": [
+          70,
+          230,
+          2200,
+          480
+        ],
+        "type": "islands",
+        "min_area": 500
+      },
+      "connections": {
+        "box": [
+          80,
+          590,
+          2300,
+          825
+        ],
+        "type": "islands",
+        "min_area": 500
+      },
+      "special_walls": {
+        "box": [
+          70,
+          935,
+          2630,
+          1140
+        ],
+        "type": "islands",
+        "min_area": 500
+      },
+      "variants_4dir": {
+        "box": [
+          70,
+          1245,
+          1300,
+          1445
+        ],
+        "type": "islands",
+        "min_area": 500
+      }
+    }
+  }
+}

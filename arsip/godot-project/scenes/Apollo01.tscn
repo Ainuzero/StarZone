@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/apollo_01.gd" id="1_apollo"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/TouchHUD.tscn" id="3_hud"]
+
+[node name="Apollo01" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_apollo")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+
+[node name="TouchHUD" parent="." instance=ExtResource("3_hud")]

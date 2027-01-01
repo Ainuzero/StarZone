@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://scripts/ship/ship.gd" id="2_ship"]
+
+[node name="ShipInterior" type="Node2D"]
+script = ExtResource("2_ship")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(1287, 560)
