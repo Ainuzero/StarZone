@@ -1,0 +1,58 @@
+name: Star Zone HD-2D APK
+on:
+  push:
+    branches: [hd2d]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Godot dan Android SDK
+        env:
+          KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          set -euo pipefail
+          SDK=/usr/local/lib/android/sdk
+          SM="$(find $SDK/cmdline-tools -type f -name sdkmanager | sort -V | tail -n 1)"
+          printf 'y\n%.0s' {1..50} | "$SM" --licenses >/dev/null
+          "$SM" --install "platform-tools" "build-tools;34.0.0" "platforms;android-34" "cmdline-tools;latest"
+          BASE=https://github.com/godotengine/godot/releases/download/4.8-stable
+          curl -fL --retry 3 $BASE/Godot_v4.8-stable_linux.x86_64.zip -o /tmp/g.zip
+          unzip -q /tmp/g.zip -d /tmp/g
+          sudo install /tmp/g/Godot_v4.8-stable_linux.x86_64 /usr/local/bin/godot
+          T="$HOME/.local/share/godot/export_templates/4.8.stable"
+          mkdir -p "$T" /tmp/t "$HOME/.config/godot" "$HOME/.android"
+          curl -fL --retry 3 $BASE/Godot_v4.8-stable_export_templates.tpz -o /tmp/t.tpz
+          unzip -oq /tmp/t.tpz -d /tmp/t
+          cp -a /tmp/t/templates/. "$T/"
+          printf '[gd_resource type="EditorSettings" format=3]\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$JAVA_HOME" "$SDK" > "$HOME/.config/godot/editor_settings-4.8.tres"
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$HOME/.android/debug.keystore"
+          else
+            keytool -genkeypair -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
+      - name: Import (gagal bila ada error skrip)
+        run: |
+          set -euo pipefail
+          godot --headless --editor --path . --quit 2>&1 | tee import.log
+          ! grep -E "SCRIPT ERROR|Parse Error|ERROR:" import.log
+      - name: Export APK
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          godot --headless --path . --export-debug "Android" build/StarZone-hd2d.apk
+          test -s build/StarZone-hd2d.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StarZone-hd2d-apk
+          path: build/StarZone-hd2d.apk
