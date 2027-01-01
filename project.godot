@@ -10,6 +10,7 @@ config/description="Star Zone v0.2 — Kapal dan planet"
 
 [autoload]
 GameState="*res://scripts/autoload/game_state.gd"
+HD2D="*res://scripts/camera/hd2d.gd"
 
 [display]
 window/size/viewport_width=640
