@@ -1,7 +1,7 @@
 extends Node2D
 class_name StarZoneHD25D
 ## Lapisan HD-2.5D untuk permukaan planet: pencahayaan dinamis, kabut,
-## partikel, dan deteksi waktu (siang/malam) — semua tetap 2D.
+## partikel, sinar cahaya, dan deteksi waktu (siang/malam) — semua tetap 2D.
 
 const FOG_COLOR := Color(0.42, 0.56, 0.72, 0.10)
 const NIGHT_TINT := Color(0.36, 0.42, 0.62)
@@ -13,6 +13,7 @@ var day_time := 0.35      ## 0..1 (0.25 = pagi, 0.5 = siang, 0.85 = malam)
 var day_speed := 0.0012   ## kecepatan siklus
 var _modulate: CanvasModulate
 var _fog_rect: ColorRect
+var _rays_rect: ColorRect
 var _lamp_layer: CanvasLayer
 var _particles: CPUParticles2D
 var _glow_layer: CanvasLayer
@@ -35,6 +36,14 @@ func _ready() -> void:
 	mat.shader = load("res://assets/shaders/hd25d_fog.gdshader")
 	_fog_rect.material = mat
 	_glow_layer.add_child(_fog_rect)
+	# Sinar cahaya di atas kabut.
+	_rays_rect = ColorRect.new()
+	_rays_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_rays_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var rays_mat := ShaderMaterial.new()
+	rays_mat.shader = load("res://assets/shaders/hd25d_rays.gdshader")
+	_rays_rect.material = rays_mat
+	_glow_layer.add_child(_rays_rect)
 	_build_particles()
 
 func _build_particles() -> void:
@@ -74,6 +83,9 @@ func _process(delta: float) -> void:
 	# Kabut menebal saat malam
 	if _fog_rect and _fog_rect.material is ShaderMaterial:
 		(_fog_rect.material as ShaderMaterial).set_shader_parameter("night", 1.0 - clampf(sun * 1.2, 0.0, 1.0))
+	# Sinar cahaya: kuat di siang, redup di malam
+	if _rays_rect and _rays_rect.material is ShaderMaterial:
+		(_rays_rect.material as ShaderMaterial).set_shader_parameter("strength", 0.04 + 0.16 * clampf(sun, 0.0, 1.0))
 	# Partikel mengikuti kamera supaya selalu terlihat di sekitar pemain
 	if _particles and camera:
 		_particles.position = camera.global_position
