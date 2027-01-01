@@ -15,40 +15,30 @@ var loaded := {}             ## Vector2i(petak tanpa bungkus) -> {nodes, blocks}
 var _queue: Array[Vector2i] = []
 var _map := TileMapLayer.new()
 
+var _edges := TileMapLayer.new()
+var _blocks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/env/pack/props.json"))
+
 func _ready() -> void:
 	z_index = -10
-	_map.tile_set = _tileset()
-	_map.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	add_child(_map)
+	_map.tile_set = _tileset("res://assets/env/pack/tiles_%s.png" % data.biome)
+	_edges.tile_set = _tileset("res://assets/env/pack/edges_%s.png" % data.biome)
+	for layer in [_map, _edges]:
+		layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		add_child(layer)
 
-## Atlas 4 variasi x 7 jenis, diwarnai dari tekstur tanah planet.
-func _tileset() -> TileSet:
-	var base: Image = load("res://assets/env/ground_%s.png" % data.biome).get_image()
-	base.decompress()
-	var r := RandomNumberGenerator.new()
-	r.seed = 3
-	var atlas := Image.create_empty(32 * 4, 32 * 7, false, Image.FORMAT_RGBA8)
-	for t in 7:
-		var tint := data.color(t)
-		for v in 4:
-			for y in range(0, 32, 2):
-				for x in range(0, 32, 2):
-					var shade := base.get_pixel((v * 64 + x) % base.get_width(), (t * 32 + y) % base.get_height()).get_luminance()
-					var mean := base.get_pixel(x * 7 % base.get_width(), y * 5 % base.get_height()).get_luminance()
-					var c := tint.lightened(clampf((shade - mean) * 0.5, 0.0, 0.12)) if shade > mean else tint.darkened(clampf((mean - shade) * 0.5, 0.0, 0.12))
-					if r.randf() < 0.04:
-						c = c.lightened(0.18) if t != Data.TEBING else c.darkened(0.25)
-					atlas.fill_rect(Rect2i(v * 32 + x, t * 32 + y, 2, 2), c)
+## Atlas ubin 32 px dari tools/import_biomes.py.
+func _tileset(path: String) -> TileSet:
 	var source := TileSetAtlasSource.new()
-	source.texture = ImageTexture.create_from_image(atlas)
+	source.texture = load(path)
 	source.texture_region_size = Vector2i(32, 32)
-	for t in 7:
-		for v in 4:
-			source.create_tile(Vector2i(v, t))
-	var set_ := TileSet.new()
-	set_.tile_size = Vector2i(32, 32)
-	set_.add_source(source, 0)
-	return set_
+	var grid := Vector2i(source.texture.get_size()) / 32
+	for y in grid.y:
+		for x in grid.x:
+			source.create_tile(Vector2i(x, y))
+	var tiles := TileSet.new()
+	tiles.tile_size = Vector2i(32, 32)
+	tiles.add_source(source, 0)
+	return tiles
 
 static func chunk_of(p: Vector2) -> Vector2i:
 	return Vector2i((p / PIXELS).floor())
@@ -88,24 +78,35 @@ func _load(c: Vector2i) -> void:
 		for x in Data.CHUNK:
 			var variant := absi((posmod(from.x + x, Data.W) * 7 + (from.y + y) * 13) % 4)
 			_map.set_cell(from + Vector2i(x, y), 0, Vector2i(variant, d.tiles[y * Data.CHUNK + x]))
+			var e: int = d.edges[y * Data.CHUNK + x]
+			if e >= 0:
+				_edges.set_cell(from + Vector2i(x, y), 0, Vector2i(e % 16, e / 16))
 	var entry := {"nodes": [], "blocks": []}
 	for prop in d.props:
 		if prop.id in GameState.data.mined:
 			continue
 		var feet := Vector2((from + prop.at) * Data.TILE) + Vector2(16, 20)
-		var path := "res://assets/env/%s_%s.png" % [prop.kind, data.biome]
-		if prop.kind == "deco":
-			path = "res://assets/env/deco_%s_%d.png" % [data.biome, prop.variant]
+		var asset: String = prop.name
+		var path := "res://assets/env/pack/%s.png" % asset
+		var block: float = _blocks.get(asset, 0)
+		if asset.begins_with("@"):  # pohon hiasan bawaan planet
+			path = "res://assets/env/deco_%s_%s.png" % [data.biome, asset.substr(1)]
+			block = 26
+		elif asset == "":
+			path = "res://assets/env/%s_%s.png" % [prop.kind, data.biome]
+			block = 48 if prop.kind == "rock" else 0
 		var s := sprite(path, feet)
 		entry.nodes.append(s)
-		if prop.kind == "rock":
-			entry.blocks.append(Rect2(feet + Vector2(-24, -20), Vector2(48, 24)))
-		elif prop.kind == "deco":
-			entry.blocks.append(Rect2(feet + Vector2(-13, -12), Vector2(26, 14)))
-		else:
+		if prop.kind == "decal":
+			s.z_index = -5
+			continue
+		if prop.kind in ["crystal", "plant"]:
 			var a := spot(prop.kind, feet)
 			entry.nodes.append(a)
 			a.used.connect(func(): prop_used.emit(prop, s, a))
+		elif block > 0.0:
+			var tall := clampf(block * 0.4, 12.0, 44.0)
+			entry.blocks.append(Rect2(feet + Vector2(-block * 0.5, -tall), Vector2(block, tall)))
 	loaded[c] = entry
 
 func _unload(c: Vector2i) -> void:
@@ -113,6 +114,7 @@ func _unload(c: Vector2i) -> void:
 	for y in Data.CHUNK:
 		for x in Data.CHUNK:
 			_map.erase_cell(from + Vector2i(x, y))
+			_edges.erase_cell(from + Vector2i(x, y))
 	for n in loaded[c].nodes:
 		if is_instance_valid(n):
 			n.queue_free()

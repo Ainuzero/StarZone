@@ -112,7 +112,7 @@ func _place_ruins() -> void:
 		# Salinan terdekat dari pod (dunia berulang ke timur-barat).
 		var dx := posmod(ruins[i].x - data.origin.x + Data.W / 2, Data.W) - Data.W / 2
 		var at := Vector2((data.origin.x + dx) * Data.TILE, ruins[i].y * Data.TILE)
-		streamer.sprite("res://assets/env/ruin.png", at)
+		streamer.sprite("res://assets/env/pack/pilar.png" if data.biome == "gurun" else "res://assets/env/ruin.png", at)
 		blocks.append(Rect2(at + Vector2(-34, -22), Vector2(68, 22)))
 		_spot("RERUNTUHAN", "ruin", at + Vector2(0, 20)).used.connect(study.bind(i))
 

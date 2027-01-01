@@ -29,6 +29,24 @@ func _run() -> void:
 		check(kinds.size() >= 6, "sub-bioma %s: %d" % [biome, kinds.size()])
 		check(a.ruins().size() == 8, "reruntuhan " + biome)
 	check(D.seed_for(5, 42) != D.seed_for(5, 43), "benih per planet")
+	# aset bioma: semua ada, sungai punya jembatan, rimba muncul, tepi air terpasang
+	for biome in D.SCATTER:
+		for rules in D.SCATTER[biome].values():
+			for rule in rules:
+				for n in rule[2]:
+					var path: String = "res://assets/env/deco_%s_%s.png" % [biome, n.substr(1)] if n.begins_with("@") else "res://assets/env/pack/%s.png" % n
+					check(ResourceLoader.exists(path), "aset " + path)
+	var h: Object = D.new(5, 42, "hutan")
+	var found := {}
+	for y in range(-600, 600, 2):
+		for x in range(0, 1200, 2):
+			found[h.tile(x, y)] = true
+	check(found.has(D.RIMBA) and found.has(D.JEMBATAN), "rimba dan jembatan")
+	var shore := false
+	for cx in 12:
+		for e in h.chunk(cx, 0).edges:
+			shore = shore or (e >= 0 and e < 16)
+	check(shore, "tepi air")
 
 	# pintu deploy rata lantai dan tombol arah
 	var main: Node = load("res://scenes/Main.tscn").instantiate()
