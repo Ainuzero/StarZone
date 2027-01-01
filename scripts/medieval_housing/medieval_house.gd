@@ -22,6 +22,7 @@ var _door: Sprite2D
 var _floor_nodes: Array[Node] = []
 var _solids: Array[Rect2] = []
 var _hint := Label.new()
+var _darkening := 0.0
 
 static func data() -> Dictionary:
 	if _data.is_empty():
@@ -43,6 +44,7 @@ func _ready() -> void:
 	_hint.z_index = 60
 	_hint.visible = false
 	world.add_child(_hint)
+	_make_dark()
 	_refresh_spots()
 
 ## Sprite berdiri di `feet`, diurutkan setara pemain.
@@ -88,10 +90,47 @@ func _player() -> Node2D:
 
 func use(id: String) -> void:
 	match id:
-		"masuk": enter()
-		"keluar": leave()
-		"naik": change_floor(1)
-		"turun": change_floor(-1)
+		"masuk":
+			ask_enter()
+		"keluar":
+			ask_leave()
+		"naik":
+			change_floor(1)
+		"turun":
+			change_floor(-1)
+
+## Konfirmasi sebelum masuk (ala Pokemon): tanya dulu, baru pindah ke dalam.
+func ask_enter() -> void:
+	if state != State.EXTERIOR:
+		return
+	var dlg := _dialog()
+	if dlg == null:
+		enter()
+		return
+	dlg.open("Pintu Rumah", "Masuk ke dalam rumah?", [["Masuk", enter], ["Batal", Callable()]])
+
+## Konfirmasi sebelum keluar.
+func ask_leave() -> void:
+	if state != State.INTERIOR or floor_index != 0:
+		return
+	var dlg := _dialog()
+	if dlg == null:
+		leave()
+		return
+	dlg.open("Pintu Rumah", "Keluar rumah?", [["Keluar", leave], ["Batal", Callable()]])
+
+## Cari kotak dialog utama (CanvasLayer dengan method open) di scene.
+func _dialog() -> Node:
+	var n: Node = get_tree().root.find_child("Dialog", true, false)
+	if n != null:
+		return n
+	var cur := get_tree().current_scene
+	if cur == null:
+		return null
+	for c in cur.get_children():
+		if c.has_method("open") and c.has_method("is_open"):
+			return c
+	return null
 
 func enter(player: Node2D = null) -> void:
 	player = player if player else _player()
@@ -134,8 +173,31 @@ func change_floor(step: int, player: Node2D = null) -> void:
 	player.position = at + Vector2(stair[0], stair[1] + 22 - SORT)
 	_refresh_spots()
 
+## Layar gelap keliling ala Pokemon: satu overlay dibagi semua rumah.
+static var _press_rect: ColorRect
+
+func _make_dark() -> void:
+	if _press_rect == null:
+		var layer := CanvasLayer.new()
+		layer.layer = 3
+		layer.name = "HouseDarkVignette"
+		_press_rect = ColorRect.new()
+		_press_rect.name = "Dark"
+		_press_rect.color = Color(0, 0, 0, 0)
+		_press_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_press_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(_press_rect)
+		get_tree().root.add_child(layer)
+
+func _set_dark(inside: bool) -> void:
+	if _press_rect == null:
+		return
+	var tw := create_tween()
+	tw.tween_property(_press_rect, "color:a", 0.72 if inside else 0.0, 0.25)
+
 ## Saat di dalam: dinding depan dan atap disembunyikan, rumah yang menutupi dipudarkan.
 func _reveal(inside: bool) -> void:
+	_set_dark(inside)
 	exterior.create_tween().tween_property(exterior, "modulate:a", 0.0 if inside else 1.0, 0.2)
 	_door.visible = _door.visible and not inside
 	var room := Rect2(at - Vector2(size.x * 0.5, size.y + data().room[2]), size + Vector2(0, data().room[2]))

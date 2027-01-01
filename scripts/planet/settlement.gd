@@ -62,6 +62,7 @@ func _place(art: String, feet: Vector2, kind: String) -> void:
 		m.neighbours = houses
 		add_child(m)
 		houses.append(m)
+		_warm_light(feet)
 		return
 	if House.SPECS.has(art):
 		var h := House.new()
@@ -97,6 +98,27 @@ func _place(art: String, feet: Vector2, kind: String) -> void:
 		"benda":
 			var w := minf(size.x * 0.7, 100.0)
 			blocks.append(Rect2(feet + Vector2(-w * 0.5, -16.0), Vector2(w, 14.0)))
+
+## Lampu hangat di depan tiap rumah (menyala sore/malam).
+func _warm_light(feet: Vector2) -> void:
+	var l := PointLight2D.new()
+	l.position = feet + Vector2(0, -28)
+	var g := Gradient.new()
+	g.set_color(0, Color(1, 1, 1, 1))
+	g.set_color(1, Color(1, 1, 1, 0))
+	var tex := GradientTexture2D.new()
+	tex.gradient = g
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	tex.width = 96
+	tex.height = 96
+	l.texture = tex
+	l.texture_scale = 2.2
+	l.color = Color(1.0, 0.80, 0.48)
+	l.energy = 0.7
+	l.add_to_group("warm_light")
+	world.add_child(l)
 
 ## Warga dimunculkan satu per frame supaya pembuatan lembar karakter tidak membuat patah-patah.
 func _process(_delta: float) -> void:

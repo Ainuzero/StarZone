@@ -62,6 +62,10 @@ func snap() -> void:
 func _goal() -> Vector2:
 	var parent := get_parent() as Node2D
 	var p := parent.global_position
+	# Framing sinematik: kamera sedikit memimpin arah gerak (lead) agar terasa 3/4 top-down.
+	var body := parent as CharacterBody2D
+	if body and body.velocity.length() > 1.0:
+		p += body.velocity.normalized() * 26.0
 	if free:
 		return p
 	var view := get_viewport_rect().size / _zoom

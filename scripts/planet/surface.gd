@@ -64,6 +64,13 @@ func _ready() -> void:
 	player.camera.free = true
 	player.camera.setup(Vector2(1600, 900), 0.15)
 	player.camera.descend()
+	# Latar parallax (lapisan jauh, bergerak lebih pelan = kedalaman).
+	_build_parallax(player.camera)
+	# Lapisan HD-2.5D: pencahayaan dinamis, kabut, partikel.
+	var hd := preload("res://scripts/planet/hd25d.gd").new()
+	hd.world = world
+	hd.camera = player.camera
+	add_child(hd)
 	atmosphere = Atmosphere.new()
 	atmosphere.data = data
 	atmosphere.camera = player.camera
@@ -306,3 +313,25 @@ func _process(delta: float) -> void:
 	hud.set_status(d.energy, d.o2, "%s · %s\nPod %d m %s · Reruntuhan %d/%d · Kristal %d" % [planet.name, data.area_name(here.x, here.y),
 		int(home.length() / Data.TILE), arrow, _found().size(), ruins.size(), int(d.crystal)]
 		+ ("\nTujuan: %s %s" % [data.settlements[target].name, bearing(goal)] if target >= 0 else ""))
+
+
+## Lapisan parallax jauh: puncak gunung/bukit samar yang bergerak lebih lambat.
+var _parallax: Parallax2D
+
+func _build_parallax(cam: Camera2D) -> void:
+	_parallax = Parallax2D.new()
+	_parallax.scroll_scale = Vector2(0.35, 0.22)
+	_parallax.z_index = -40
+	add_child(_parallax)
+	var hue: Color = Color(0.30, 0.38, 0.52, 0.55)
+	for i in 26:
+		var hill := Polygon2D.new()
+		var w := 380.0
+		var h := 90.0 + (i % 4) * 34.0
+		var x := i * 340.0 - 200.0
+		hill.polygon = PackedVector2Array([
+			Vector2(x, 120), Vector2(x + w * 0.22, 120 - h * 0.55),
+			Vector2(x + w * 0.5, 120 - h), Vector2(x + w * 0.8, 120 - h * 0.6),
+			Vector2(x + w, 120)])
+		hill.color = hue.darkened((i % 3) * 0.12)
+		_parallax.add_child(hill)
