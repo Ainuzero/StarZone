@@ -4,7 +4,7 @@ class_name ZoomCamera
 
 const NORMAL := 1.25
 const CLOSEST := 2.25
-const TILT_Y := 26.0  ## mode planet: kamera sedikit ke bawah pemain, framing ala 3/4 (proyeksi tetap 2D)
+const TILT_Y := 56.0  ## mode planet: kamera lebih jauh ke bawah pemain, kesan kedalaman 3/4 (proyeksi tetap 2D)
 
 var map_size := Vector2(2576, 1104)
 var out_factor := 0.65  # batas zoom out = fit_zoom() * out_factor
