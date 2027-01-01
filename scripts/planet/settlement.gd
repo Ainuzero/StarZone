@@ -60,6 +60,7 @@ func _place(art: String, feet: Vector2, kind: String) -> void:
 		m.at = feet
 		m.world = world
 		m.neighbours = houses
+		m.dialog = dialog
 		add_child(m)
 		houses.append(m)
 		_warm_light(feet)
