@@ -4,6 +4,7 @@ class_name ZoomCamera
 
 const NORMAL := 1.25
 const CLOSEST := 2.25
+const TILT_Y := 26.0  ## mode planet: kamera sedikit ke bawah pemain, framing ala 3/4 (proyeksi tetap 2D)
 
 var map_size := Vector2(2576, 1104)
 var out_factor := 0.65  # batas zoom out = fit_zoom() * out_factor
@@ -67,6 +68,7 @@ func _goal() -> Vector2:
 	if body and body.velocity.length() > 1.0:
 		p += body.velocity.normalized() * 26.0
 	if free:
+		p.y += TILT_Y
 		return p
 	var view := get_viewport_rect().size / _zoom
 	var mid := map_size * 0.5
