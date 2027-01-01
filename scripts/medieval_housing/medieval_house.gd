@@ -12,6 +12,7 @@ var key := "cottage"
 var at := Vector2.ZERO
 var world: Node2D
 var neighbours: Array = []  ## rumah lain di pemukiman ini
+var dialog: Node = null     ## kotak dialog utama (diberikan oleh pemukiman)
 var state := State.EXTERIOR
 var floor_index := 0
 var info := {}
@@ -119,8 +120,10 @@ func ask_leave() -> void:
 		return
 	dlg.open("Pintu Rumah", "Keluar rumah?", [["Keluar", leave], ["Batal", Callable()]])
 
-## Cari kotak dialog utama (CanvasLayer dengan method open) di scene.
+## Kotak dialog: pakai yang diberikan pemukiman; bila tidak ada, cari di scene.
 func _dialog() -> Node:
+	if dialog != null and is_instance_valid(dialog):
+		return dialog
 	var n: Node = get_tree().root.find_child("Dialog", true, false)
 	if n != null:
 		return n
