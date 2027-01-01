@@ -13,32 +13,33 @@ var world: Node2D            ## induk y-sort untuk benda
 var cache := {}              ## Vector2i(petak terbungkus) -> data; urutan = LRU
 var loaded := {}             ## Vector2i(petak tanpa bungkus) -> {nodes, blocks}
 var _queue: Array[Vector2i] = []
-var _map := TileMapLayer.new()
-
-var _edges := TileMapLayer.new()
+var _layers: Array[TileMapLayer] = []  ## satu per peringkat medan, bergeser setengah ubin
+var _planks := TileMapLayer.new()
 var _blocks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/env/pack/props.json"))
+var _sway := ShaderMaterial.new()
+const SWAYING := ["pohon", "cemara", "semak", "palem", "bakau", "gelagah", "ilalang", "bunga", "rumput", "pakis"]
 
 func _ready() -> void:
 	z_index = -10
-	_map.tile_set = _tileset("res://assets/env/pack/tiles_%s.png" % data.biome)
-	_edges.tile_set = _tileset("res://assets/env/pack/edges_%s.png" % data.biome)
-	for layer in [_map, _edges]:
-		layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		add_child(layer)
-
-## Atlas ubin 32 px dari tools/import_biomes.py.
-func _tileset(path: String) -> TileSet:
+	_sway.shader = preload("res://assets/shaders/sway.gdshader")
 	var source := TileSetAtlasSource.new()
-	source.texture = load(path)
+	source.texture = load("res://assets/env/pack/terrain_%s.png" % data.biome)
 	source.texture_region_size = Vector2i(32, 32)
-	var grid := Vector2i(source.texture.get_size()) / 32
-	for y in grid.y:
-		for x in grid.x:
-			source.create_tile(Vector2i(x, y))
+	for y in 117:
+		for x in 16:
+			if x > 0 or y == 0:
+				source.create_tile(Vector2i(x, y))
 	var tiles := TileSet.new()
 	tiles.tile_size = Vector2i(32, 32)
 	tiles.add_source(source, 0)
-	return tiles
+	for rank in 10:
+		var layer := TileMapLayer.new() if rank < 9 else _planks
+		layer.tile_set = tiles
+		layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		add_child(layer)
+		if rank < 9:
+			layer.position = Vector2(-16, -16)
+			_layers.append(layer)
 
 static func chunk_of(p: Vector2) -> Vector2i:
 	return Vector2i((p / PIXELS).floor())
@@ -74,18 +75,19 @@ func update(center: Vector2, view: Vector2, now := false) -> void:
 func _load(c: Vector2i) -> void:
 	var d := chunk_data(c)
 	var from := c * Data.CHUNK
-	for y in Data.CHUNK:
-		for x in Data.CHUNK:
-			var variant := absi((posmod(from.x + x, Data.W) * 7 + (from.y + y) * 13) % 4)
-			_map.set_cell(from + Vector2i(x, y), 0, Vector2i(variant, d.tiles[y * Data.CHUNK + x]))
-			var e: int = d.edges[y * Data.CHUNK + x]
-			if e >= 0:
-				_edges.set_cell(from + Vector2i(x, y), 0, Vector2i(e % 16, e / 16))
+	for i in range(0, d.cells.size(), 3):
+		var at: Vector2i = from + Vector2i(d.cells[i] % Data.CHUNK, d.cells[i] / Data.CHUNK)
+		var code: int = d.cells[i + 1]
+		var row: int = code * 9 + posmod(at.y, 3) * 3 + posmod(at.x, 3)
+		_layers[code if code < 9 else code - 6].set_cell(at, 0, Vector2i(d.cells[i + 2], row))
+	for i in d.tiles.size():
+		if d.tiles[i] == Data.JEMBATAN:
+			_planks.set_cell(from + Vector2i(i % Data.CHUNK, i / Data.CHUNK), 0, Vector2i.ZERO)
 	var entry := {"nodes": [], "blocks": []}
 	for prop in d.props:
 		if prop.id in GameState.data.mined:
 			continue
-		var feet := Vector2((from + prop.at) * Data.TILE) + Vector2(16, 20)
+		var feet: Vector2 = Vector2((from + prop.at) * Data.TILE) + Vector2(16, 20) + prop.jitter
 		var asset: String = prop.name
 		var path := "res://assets/env/pack/%s.png" % asset
 		var block: float = _blocks.get(asset, 0)
@@ -97,6 +99,9 @@ func _load(c: Vector2i) -> void:
 			block = 48 if prop.kind == "rock" else 0
 		var s := sprite(path, feet)
 		entry.nodes.append(s)
+		s.flip_h = prop.flip and asset != "plang"
+		if SWAYING.any(func(k): return asset.begins_with(k) or asset.begins_with("@")):
+			s.material = _sway
 		if prop.kind == "decal":
 			s.z_index = -5
 			continue
@@ -113,8 +118,9 @@ func _unload(c: Vector2i) -> void:
 	var from := c * Data.CHUNK
 	for y in Data.CHUNK:
 		for x in Data.CHUNK:
-			_map.erase_cell(from + Vector2i(x, y))
-			_edges.erase_cell(from + Vector2i(x, y))
+			for layer in _layers:
+				layer.erase_cell(from + Vector2i(x, y))
+			_planks.erase_cell(from + Vector2i(x, y))
 	for n in loaded[c].nodes:
 		if is_instance_valid(n):
 			n.queue_free()

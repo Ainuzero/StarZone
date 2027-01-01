@@ -44,9 +44,13 @@ func _run() -> void:
 	check(found.has(D.RIMBA) and found.has(D.JEMBATAN), "rimba dan jembatan")
 	var shore := false
 	for cx in 12:
-		for e in h.chunk(cx, 0).edges:
-			shore = shore or (e >= 0 and e < 16)
-	check(shore, "tepi air")
+		var cells: PackedInt32Array = h.chunk(cx, 0).cells
+		for i in range(0, cells.size(), 3):
+			shore = shore or (cells[i + 1] == 2 and cells[i + 2] < 15)
+	check(shore, "tepi melengkung")
+	check(found.has(D.RAWA), "rawa")
+	var props: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/env/pack/props.json"))
+	check(props.size() > 75, "jumlah benda")
 
 	# pintu deploy rata lantai dan tombol arah
 	var main: Node = load("res://scenes/Main.tscn").instantiate()
