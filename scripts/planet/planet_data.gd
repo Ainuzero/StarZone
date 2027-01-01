@@ -100,26 +100,26 @@ func area_name(tx: int, ty: int) -> String:
 ## Benda per jenis ubin: [peluang, jenis, [nama aset]]. Jenis "decal" tidak menghalangi dan di bawah kaki.
 const SCATTER := {
 	"hutan": {
-		AIR: [[0.05, "decal", ["teratai", "teratai_2", "gelagah_2"]]],
-		PANTAI: [[0.04, "deco", ["palem_pantai", "kayu_apung", "jangkar"]], [0.05, "rock", ["batu_pantai", "batu_pantai_2"]], [0.22, "decal", ["bintang_laut", "kerang", "kerang_2", "kepiting", "kepiting_2", "rumput_laut", "camar"]], [0.06, "crystal", []]],
+		AIR: [[0.05, "decal", ["teratai", "teratai_2", "gelagah_2"]], [0.016, "decal", ["perahu"]]],
+		PANTAI: [[0.04, "deco", ["palem_pantai", "kayu_apung", "jangkar"]], [0.02, "deco", ["dermaga"]], [0.05, "rock", ["batu_pantai", "batu_pantai_2"]], [0.22, "decal", ["bintang_laut", "kerang", "kerang_2", "kepiting", "kepiting_2", "rumput_laut", "camar"]], [0.06, "crystal", []]],
 		TANAH: [[0.06, "deco", ["pohon_bulat", "pohon_bulat_2"]], [0.05, "deco", ["semak_bulat", "semak_lebar", "kayu"]], [0.016, "deco", ["jerami", "pagar", "plang", "papan"]], [0.05, "rock", ["batu_1", "batu_kecil"]], [0.09, "plant", []], [0.04, "crystal", []], [0.3, "decal", ["bunga", "bunga_2", "bunga_3", "bunga_biru", "bunga_kecil", "rumput_1", "rumput_2"]]],
 		SUBUR: [[0.3, "deco", ["cemara", "cemara_2", "pohon_bulat", "pohon_bulat_2", "@1"]], [0.14, "deco", ["semak_1", "semak_2", "semak_3", "semak_lebar"]], [0.12, "plant", []], [0.2, "decal", ["rumput_1", "rumput_2", "bunga_kecil"]]],
-		RIMBA: [[0.2, "deco", ["pohon_raksasa", "palem", "pohon_raksasa"]], [0.24, "deco", ["semak_rimba", "tunggul", "tunggul_2"]], [0.4, "decal", ["pakis", "pakis_2", "jamur", "serasah", "genangan"]]],
+		RIMBA: [[0.2, "deco", ["pohon_raksasa", "palem", "pohon_raksasa"]], [0.24, "deco", ["semak_rimba", "tunggul", "tunggul_2"]], [0.4, "decal", ["pakis", "pakis_2", "jamur", "serasah", "genangan", "sulur"]]],
 		RAWA: [[0.18, "deco", ["bakau", "bakau_mati"]], [0.1, "deco", ["tunggul_rawa", "tunggul_rawa_2", "kayu_rawa", "tongkat"]], [0.44, "decal", ["gelagah_rawa", "ilalang", "lumpur", "lumpur_2", "teratai_rawa", "katak", "jamur_coklat"]]],
-		TINGGI: [[0.24, "rock", ["batu_1", "batu_2", "batu_3", "batu_4", "batu_tumpuk", "batu_lumut"]], [0.14, "crystal", []], [0.1, "deco", ["cemara", "cemara_2"]]],
+		TINGGI: [[0.24, "rock", ["batu_1", "batu_2", "batu_3", "batu_4", "batu_tumpuk", "batu_lumut"]], [0.14, "crystal", []], [0.1, "deco", ["cemara", "cemara_2"]], [0.02, "deco", ["rel"]]],
 	},
 	"gurun": {
 		SUBUR: [[0.2, "deco", ["pohon_mati", "kaktus", "kaktus_2", "kaktus_3"]], [0.14, "plant", []], [0.2, "decal", ["tulang", "tengkorak", "retak"]]],
 		RIMBA: [[0.2, "deco", ["@0", "@1", "kaktus"]], [0.22, "plant", []], [0.02, "deco", ["oasis"]]],
-		TANAH: [[0.09, "deco", ["kaktus", "kaktus_2", "kaktus_3", "kaktus_bulat"]], [0.06, "rock", ["batu_gurun"]], [0.05, "crystal", []], [0.16, "decal", ["kerikil", "retak", "tulang"]], [0.012, "deco", ["pilar", "pilar_roboh"]]],
-		TINGGI: [[0.28, "rock", ["batu_gurun", "batu_gurun_2"]], [0.15, "crystal", []]],
+		TANAH: [[0.09, "deco", ["kaktus", "kaktus_2", "kaktus_3", "kaktus_bulat"]], [0.06, "rock", ["batu_gurun"]], [0.05, "crystal", []], [0.16, "decal", ["kerikil", "retak", "tulang"]], [0.012, "deco", ["pilar", "pilar_roboh", "rel", "tangga"]]],
+		TINGGI: [[0.28, "rock", ["batu_gurun", "batu_gurun_2"]], [0.15, "crystal", []], [0.02, "deco", ["rel", "tangga"]]],
 		PANTAI: [[0.14, "crystal", []], [0.1, "decal", ["retak", "tengkorak"]]],
 	},
 	"es": {
 		SUBUR: [[0.34, "deco", ["cemara_salju", "@0", "@1"]], [0.12, "plant", []]],
 		RIMBA: [[0.44, "deco", ["cemara_salju", "cemara_salju", "@2"]], [0.08, "deco", ["kayu"]]],
 		TANAH: [[0.1, "plant", []], [0.07, "rock", []], [0.05, "crystal", []], [0.05, "deco", ["cemara_salju"]], [0.08, "decal", ["kerikil"]]],
-		TINGGI: [[0.26, "rock", []], [0.18, "crystal", []]],
+		TINGGI: [[0.26, "rock", []], [0.18, "crystal", []], [0.02, "deco", ["tangga"]]],
 		PANTAI: [[0.24, "crystal", []]],
 	},
 }
@@ -182,6 +182,23 @@ func chunk(cx: int, cy: int) -> Dictionary:
 					"flip": flip, "name": names[variant % names.size()] if names else ""})
 				break
 	return {"tiles": tiles, "cells": cells, "props": props}
+
+## Dua gua di kaki tebing dekat lokasi pendaratan: ubin tebing yang sisi bawahnya daratan.
+func caves() -> Array[Vector2i]:
+	var r := RandomNumberGenerator.new()
+	r.seed = seed + 9
+	var out: Array[Vector2i] = []
+	for attempt in 800:
+		if out.size() >= 2:
+			break
+		var p := origin + Vector2i(Vector2.from_angle(r.randf() * TAU) * r.randf_range(22.0, 85.0))
+		if absi(p.y + 1) > LIMIT - 4 or tile(p.x, p.y) != TEBING or not passable(tile(p.x, p.y + 1)):
+			continue
+		p.x = posmod(p.x, W)
+		if out.any(func(q): return absi(q.x - p.x) < 8 and absi(q.y - p.y) < 8):
+			continue
+		out.append(p)
+	return out
 
 ## Delapan reruntuhan di daratan sekitar lokasi pendaratan (ubin).
 func ruins() -> Array[Vector2i]:

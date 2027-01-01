@@ -17,11 +17,13 @@ var _layers: Array[TileMapLayer] = []  ## satu per peringkat medan, bergeser set
 var _planks := TileMapLayer.new()
 var _blocks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/env/pack/props.json"))
 var _sway := ShaderMaterial.new()
+var _water := ShaderMaterial.new()
 const SWAYING := ["pohon", "cemara", "semak", "palem", "bakau", "gelagah", "ilalang", "bunga", "rumput", "pakis"]
 
 func _ready() -> void:
 	z_index = -10
 	_sway.shader = preload("res://assets/shaders/sway.gdshader")
+	_water.shader = preload("res://assets/shaders/water.gdshader")
 	var source := TileSetAtlasSource.new()
 	source.texture = load("res://assets/env/pack/terrain_%s.png" % data.biome)
 	source.texture_region_size = Vector2i(32, 32)
@@ -36,6 +38,8 @@ func _ready() -> void:
 		var layer := TileMapLayer.new() if rank < 9 else _planks
 		layer.tile_set = tiles
 		layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		if rank < 2:  # laut dalam dan air bergoyang pelan
+			layer.material = _water
 		add_child(layer)
 		if rank < 9:
 			layer.position = Vector2(-16, -16)

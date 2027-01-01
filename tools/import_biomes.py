@@ -34,7 +34,9 @@ batu_pantai_2 pantai 4 52 42|kerang pantai 12 20 0|kerang_2 pantai 14 14 0|jangk
 kepiting pantai 19 22 0|kepiting_2 pantai 20 22 0|rumput_laut pantai 26 32 0
 bakau rawa 0 130 40|bakau_mati rawa 1 100 22|gelagah_rawa rawa 2 54 0|tongkat rawa 3 64 10|kayu_rawa rawa 4 70 54
 tunggul_rawa rawa 6 58 36|lumpur rawa 7 56 0|teratai_rawa rawa 11 28 0|tunggul_rawa_2 rawa 14 56 36|lumpur_2 rawa 17 72 0
-katak rawa 19 20 0|jamur_coklat rawa 25 20 0"""
+katak rawa 19 20 0|jamur_coklat rawa 25 20 0
+sulur rimba 8 70 0|dermaga danau 4 100 24|rel tebing 7 150 0"""
+_cache = {}  # hasil segmentasi tiap lembar, dipakai ulang oleh props() dan medan
 
 def load(board):
     return np.array(Image.open(SRC + BOARDS[board][0] + ".jpg").convert("RGB")).astype(int)
@@ -75,7 +77,7 @@ def fit(im, size, soft_shadow):
     return Image.fromarray(a, "RGBA")
 
 def props():
-    cache, manifest = {}, {}
+    cache, manifest = _cache, {}
     soft = ("pohon", "semak", "palem", "jerami", "plang", "bunga", "kaktus", "cemara", "bakau", "pakis", "gelagah", "tunggul")
     for row in P.replace("\n", "|").split("|"):
         name, board, index, size, block = row.split()
@@ -86,6 +88,37 @@ def props():
     for i, name in enumerate(["cemara", "cemara_2", "cemara_salju"]):
         part = trio.crop((i * trio.width // 3, 0, (i + 1) * trio.width // 3, trio.height))
         fit(part, 112, True).save(OUT + name + ".png"); manifest[name] = 20
+    json.dump(manifest, open(OUT + "props.json", "w"), indent=1)
+
+def cut(board, box, grid=False):
+    """Potong satu benda dari kotak tertentu (latar krem dibuang)."""
+    x0, y0, x1, y1 = box
+    s = load(board)[y0:y1, x0:x1]
+    edge = np.concatenate([s[0], s[-1], s[:, 0], s[:, -1]])
+    cream = np.median(edge[edge.min(1) > 180], axis=0)
+    bg = np.abs(s - cream).max(2) < 26
+    lab, n = ndimage.label(bg)
+    border = set(lab[0]) | set(lab[-1]) | set(lab[:, 0]) | set(lab[:, -1])
+    sizes = ndimage.sum(np.ones_like(lab), lab, range(n + 1))
+    back = np.isin(lab, [i for i in range(1, n + 1) if i in border or sizes[i] > (250 if grid else 1500)])
+    fg = ndimage.binary_opening(~back, np.ones((5, 5)))
+    groups, _ = ndimage.label(ndimage.binary_dilation(fg, iterations=3))
+    best, best_id, best_area = None, 0, 0
+    for i, sl in enumerate(ndimage.find_objects(groups)):
+        area = int((groups[sl] == i + 1).sum())
+        if area > best_area and area > 500:
+            best, best_id, best_area = sl, i + 1, area
+    rgba = np.dstack([s[best], (fg[best] & (groups[best] == best_id)) * 255]).astype("uint8")
+    return Image.fromarray(rgba, "RGBA")
+
+def extras():
+    """Benda yang diambil dari kotak gambar langsung, bukan daftar potongan papan."""
+    manifest = json.load(open(OUT + "props.json"))
+    fit(cut("danau", (2370, 350, 2530, 455), True), 76, False).save(OUT + "perahu.png"); manifest["perahu"] = 0
+    fit(cut("tebing", (1880, 625, 1985, 890)), 96, False).save(OUT + "tangga.png"); manifest["tangga"] = 0
+    # Mulut gua dari contoh peta tebing: bingkai kayu dan lubang gelap sudah satu kotak bersih.
+    gua = Image.open(SRC + "1128505.jpg").convert("RGBA").crop((640, 988, 784, 1102))
+    fit(gua, 112, False).save(OUT + "gua.png"); manifest["gua"] = 0
     json.dump(manifest, open(OUT + "props.json", "w"), indent=1)
 
 # ---------- Medan ----------
@@ -201,9 +234,12 @@ def terrain(biome, spec):
                 row = code * 9 + pos
                 atlas[row*32:row*32+32, mask*32:mask*32+32] = out
         # papan jembatan pada kolom 0 baris pertama tiap peringkat (kolom 0 tidak dipakai mask)
-    plank = np.zeros((32, 32, 4), "uint8"); plank[:] = (132, 88, 52, 255)
-    for y in range(0, 32, 8): plank[y:y+2] = (78, 48, 28, 255); plank[y+2] = (170, 120, 74, 255)
-    plank[:, :2] = plank[:, -2:] = (78, 48, 28, 255)
+    # Papan jembatan dari jembatan kayu asli (lembar sungai, potongan 11).
+    if "sungai" not in _cache:
+        _cache["sungai"] = segment("sungai")
+    bridge = _cache["sungai"][11]
+    plank = np.array(bridge.crop((40, 40, 170, 100)).convert("RGBa").resize((32, 32), Image.BOX).convert("RGBA"))
+    plank[..., 3] = 255
     atlas[:32, :32] = plank
     Image.fromarray(atlas, "RGBA").save(OUT + f"terrain_{biome}.png", optimize=True)
     means = ["#%02x%02x%02x" % tuple(int(v) for v in tex[k].mean((0, 1))) for k in range(9)]
@@ -213,5 +249,6 @@ if __name__ == "__main__":
     for f in os.listdir(OUT):
         os.remove(OUT + f)
     props()
+    extras()
     json.dump({b: terrain(b, s) for b, s in BIOME.items()}, open(OUT + "colors.json", "w"), indent=1)
     print("selesai", len(os.listdir(OUT)))

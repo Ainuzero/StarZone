@@ -18,6 +18,7 @@ var data: Data
 var streamer: Streamer
 var atmosphere: Atmosphere
 var ruins: Array[Vector2i] = []
+var caves: Array[Vector2i] = []
 var _landed := false
 
 var planet: Dictionary
@@ -48,6 +49,7 @@ func _ready() -> void:
 		dialog.open("Pod", "Kembali ke Apollo 01?", [["Kembali", go_home], ["Rakit pod", open_pod_builder]]))
 	_place_pod()
 	_place_ruins()
+	_place_caves()
 	player = preload("res://scenes/player/Player.tscn").instantiate()
 	player.position = Vector2(LANDER.x, _pod_block.end.y + 56.0)
 	world.add_child(player)
@@ -115,6 +117,31 @@ func _place_ruins() -> void:
 		streamer.sprite("res://assets/env/pack/pilar.png" if data.biome == "gurun" else "res://assets/env/ruin.png", at)
 		blocks.append(Rect2(at + Vector2(-34, -22), Vector2(68, 22)))
 		_spot("RERUNTUHAN", "ruin", at + Vector2(0, 20)).used.connect(study.bind(i))
+
+## Gua di kaki tebing dekat pod: bisa dijelajahi sekali untuk kristal dan makanan.
+func _place_caves() -> void:
+	caves = data.caves()
+	for i in caves.size():
+		var at := Vector2(caves[i].x * Data.TILE + Data.TILE * 0.5, (caves[i].y + 1) * Data.TILE)
+		streamer.sprite("res://assets/env/pack/gua.png", at)
+		_spot("GUA", "cave", at).used.connect(explore_cave.bind(i))
+
+func _caves_found() -> Array:
+	return GameState.data.get("caves", {}).get(str(data.seed), [])
+
+func explore_cave(i: int) -> void:
+	var all: Dictionary = GameState.data.get("caves", {})
+	var mine: Array = _caves_found()
+	if mine.any(func(v): return int(v) == i):
+		dialog.open("Gua", "Gua ini sudah kamu jelajahi.")
+		return
+	mine.append(i)
+	all[str(data.seed)] = mine
+	GameState.data["caves"] = all
+	GameState.data.crystal = int(GameState.data.crystal) + 3
+	GameState.data.food = int(GameState.data.food) + 1
+	GameState.save_game()
+	dialog.open("Gua %d/%d" % [mine.size(), caves.size()], "Di dalam gua ada kristal kecil dan jamur. Kristal +3, makanan +1.")
 
 func _found() -> Array:
 	return GameState.data.get("ruins", {}).get(str(data.seed), [])

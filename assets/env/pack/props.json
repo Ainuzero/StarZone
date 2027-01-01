@@ -79,7 +79,13 @@
  "lumpur_2": 0,
  "katak": 0,
  "jamur_coklat": 0,
+ "sulur": 0,
+ "dermaga": 24,
+ "rel": 0,
  "cemara": 20,
  "cemara_2": 20,
- "cemara_salju": 20
+ "cemara_salju": 20,
+ "perahu": 0,
+ "tangga": 0,
+ "gua": 0
 }
