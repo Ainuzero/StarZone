@@ -55,6 +55,7 @@ func _ready() -> void:
 ## kind: "bangunan" dan "benda" menghalangi, "hias" bisa dilewati, "dekal" di bawah kaki.
 func _place(art: String, feet: Vector2, kind: String) -> void:
 	if Medieval.MAP.has(art):
+		_shadow(feet, 150.0)
 		var m := Medieval.new()
 		m.key = Medieval.MAP[art]
 		m.at = feet
@@ -99,6 +100,26 @@ func _place(art: String, feet: Vector2, kind: String) -> void:
 		"benda":
 			var w := minf(size.x * 0.7, 100.0)
 			blocks.append(Rect2(feet + Vector2(-w * 0.5, -16.0), Vector2(w, 14.0)))
+
+## Bayangan bulat lembut di bawah bangunan: memberi kesan bangunan berdiri di atas tanah.
+func _shadow(feet: Vector2, w: float) -> void:
+	var g := Gradient.new()
+	g.set_color(0, Color(0, 0, 0, 0.5))
+	g.set_color(1, Color(0, 0, 0, 0))
+	var tex := GradientTexture2D.new()
+	tex.gradient = g
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	tex.width = 128
+	tex.height = 128
+	var s := Sprite2D.new()
+	s.texture = tex
+	s.position = feet + Vector2(0, -2)
+	s.scale = Vector2(w / 128.0, w * 0.45 / 128.0)
+	s.z_index = -5
+	world.add_child(s)
+	nodes.append(s)
 
 ## Lampu hangat di depan tiap rumah (menyala sore/malam).
 func _warm_light(feet: Vector2) -> void:
