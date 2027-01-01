@@ -156,21 +156,21 @@ func _build_backdrop() -> void:
 		names = ["cemara_salju", "cemara_salju", "batu_lumut"]
 	var trees := Node3D.new()
 	_far.add_child(trees)
-	for i in range(-24, 25):
-		var k := posmod(i, 6)
+	for i: int in range(-24, 25):
+		var k: int = posmod(i, 6)
 		var s := _sprite(load("res://assets/env/pack/%s.png" % names[k % 3]))
 		s.position = Vector3(i * 1.4, s.texture.get_height() / U * 0.4, -0.4 - (k % 2) * 1.2)
 		s.scale = Vector3.ONE * (0.8 + (k % 3) * 0.12)
 		s.modulate = Color(0.62, 0.58, 0.80)
 		trees.add_child(s)
-	for layer in 2:
+	for layer: int in 2:
 		var hills := Node3D.new()
 		_far.add_child(hills)
-		var color := Color(0.25, 0.20, 0.42) if layer == 0 else Color(0.38, 0.27, 0.52)
-		var z := -7.0 - layer * 9.0
-		for i in range(-9, 10):
-			var x := i * 8.0 + layer * 4.0
-			var top := -0.5 + layer * 1.4 + posmod(i, 2) * 1.4
+		var color: Color = Color(0.25, 0.20, 0.42) if layer == 0 else Color(0.38, 0.27, 0.52)
+		var z: float = -7.0 - layer * 9.0
+		for i: int in range(-9, 10):
+			var x: float = i * 8.0 + layer * 4.0
+			var top: float = -0.5 + layer * 1.4 + posmod(i, 2) * 1.4
 			_face(hills, null, [Vector3(x - 8, -12, z), Vector3(x - 3, top - 1.5, z), Vector3(x, top, z), Vector3(x + 3, top - 1.5, z), Vector3(x + 8, -12, z)], color)
 
 func _material(tex: Texture2D, color := Color.WHITE) -> StandardMaterial3D:
@@ -222,8 +222,8 @@ func _face(parent: Node3D, tex: Texture2D, pts: Array, color: Color) -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var normal: Vector3 = (pts[1] - pts[0]).cross(pts[2] - pts[0]).normalized().abs()
-	for i in range(1, pts.size() - 1):
-		for j in [0, i, i + 1]:
+	for i: int in range(1, pts.size() - 1):
+		for j: int in [0, i, i + 1]:
 			var v: Vector3 = pts[j]
 			var uv := Vector2(v.x, -v.y)
 			if normal.x > 0.9:
@@ -244,7 +244,7 @@ func _house(at: Vector2, w: float, d: float, wall: float, style: Array, towers: 
 	var roof: Texture2D = load(ART % style[2])
 	var window: Texture2D = load(ART % "jendela")
 	var wood := Color(0.27, 0.16, 0.11)
-	var x := w * 0.5
+	var x: float = w * 0.5
 	var house := Node3D.new()
 	house.position = Vector3(at.x / U, 0, at.y / U)
 	_root.add_child(house)
@@ -254,13 +254,13 @@ func _house(at: Vector2, w: float, d: float, wall: float, style: Array, towers: 
 	house.add_child(front)
 	_box(back, Vector3(w + 0.9, 0.01, d + 0.9), Vector3(0, 0.005, -d * 0.5), Color(0, 0, 0, 0.35))
 	_face(back, upper, [Vector3(-x, 0, -d), Vector3(x, 0, -d), Vector3(x, wall, -d), Vector3(-x, wall, -d)], _shade(0.6))
-	for sx in [-x, x]:
-		var light := 0.82 if sx < 0 else 0.6
+	for sx: float in [-x, x]:
+		var light: float = 0.82 if sx < 0 else 0.6
 		_face(back, lower, [Vector3(sx, 0, 0), Vector3(sx, 0, -d), Vector3(sx, 1.2, -d), Vector3(sx, 1.2, 0)], _shade(light))
 		_face(back, upper, [Vector3(sx, 1.2, 0), Vector3(sx, 1.2, -d), Vector3(sx, wall, -d), Vector3(sx, wall, 0)], _shade(light))
-		for y in [1.2, wall]:
+		for y: float in [1.2, wall]:
 			_box(back, Vector3(0.14, 0.14, d), Vector3(sx, y, -d * 0.5), wood)
-		for wz in [-d * 0.28, -d * 0.72]:
+		for wz: float in [-d * 0.28, -d * 0.72]:
 			var side := _sprite(window)
 			side.position = Vector3(sx + signf(sx) * 0.03, wall - 0.65, wz)
 			side.rotation_degrees.y = 90
@@ -268,26 +268,26 @@ func _house(at: Vector2, w: float, d: float, wall: float, style: Array, towers: 
 			back.add_child(side)
 	_face(front, lower, [Vector3(-x, 0, 0), Vector3(x, 0, 0), Vector3(x, 1.2, 0), Vector3(-x, 1.2, 0)], _shade(1.0))
 	_face(front, upper, [Vector3(-x, 1.2, 0), Vector3(x, 1.2, 0), Vector3(x, wall, 0), Vector3(-x, wall, 0)], _shade(1.0))
-	var ridge := wall + w * 0.27
+	var ridge: float = wall + w * 0.27
 	_face(front, upper, [Vector3(-x, wall, 0), Vector3(x, wall, 0), Vector3(0, ridge, 0)], _shade(0.96))
-	for px in [-x, -x * 0.34, x * 0.34, x]:
+	for px: float in [-x, -x * 0.34, x * 0.34, x]:
 		_box(front, Vector3(0.14, wall, 0.1), Vector3(px, wall * 0.5, 0.04), wood)
-	for y in [1.2, wall]:
+	for y: float in [1.2, wall]:
 		_box(front, Vector3(w + 0.1, 0.16, 0.12), Vector3(0, y, 0.05), wood)
 	_box(front, Vector3(0.14, ridge - wall, 0.1), Vector3(0, (wall + ridge) * 0.5, 0.04), wood)
-	for sx in [-1.0, 1.0]:
-		var ex := sx * (x + 0.4)
-		var ey := wall - 0.25
+	for sx: float in [-1.0, 1.0]:
+		var ex: float = sx * (x + 0.4)
+		var ey: float = wall - 0.25
 		_face(front, roof, [Vector3(ex, ey, 0.45), Vector3(0, ridge + 0.05, 0.45), Vector3(0, ridge + 0.05, -d - 0.3), Vector3(ex, ey, -d - 0.3)], _shade(1.0 if sx < 0 else 0.7))
 		var slope := Vector2(-ex, ridge + 0.05 - ey)
 		var barge := _box(front, Vector3(slope.length(), 0.18, 0.14), Vector3(ex * 0.5, (ey + ridge) * 0.5, 0.46), wood)
 		barge.rotation.z = slope.angle()
 	_box(front, Vector3(0.18, 0.18, d + 0.8), Vector3(0, ridge + 0.08, -d * 0.5 + 0.07), wood)
 	_box(front, Vector3(0.55, 1.3, 0.55), Vector3(x * 0.5, ridge - 0.4, -d * 0.7), Color(0.40, 0.34, 0.34))
-	var storeys := maxi(1, int((wall - 0.8) / 1.2))
-	for row in storeys:
-		for wx in [-x * 0.67, x * 0.67]:
-			var y := 1.75 + row * 1.25 if storeys > 1 else 1.0 + wall * 0.25
+	var storeys: int = maxi(1, int((wall - 0.8) / 1.2))
+	for row: int in storeys:
+		for wx: float in [-x * 0.67, x * 0.67]:
+			var y: float = 1.75 + row * 1.25 if storeys > 1 else 1.0 + wall * 0.25
 			var s := _sprite(window)
 			s.position = Vector3(wx, y, 0.12)
 			s.modulate = Color(1.0, 0.9, 0.65)
@@ -298,9 +298,9 @@ func _house(at: Vector2, w: float, d: float, wall: float, style: Array, towers: 
 	front.add_child(door)
 	_glow(front, Vector3(0, 0.04, 0.9), 3.6, Color(1.0, 0.6, 0.25, 0.35), true)
 	if towers:
-		for sx in [-1.0, 1.0]:
-			var tall := wall + 1.8
-			for part in [[0.9, 0.9, tall, lower, tall * 0.5], [0.0, 1.15, 1.8, roof, tall + 0.9]]:
+		for sx: float in [-1.0, 1.0]:
+			var tall: float = wall + 1.8
+			for part: Array in [[0.9, 0.9, tall, lower, tall * 0.5], [0.0, 1.15, 1.8, roof, tall + 0.9]]:
 				var c := CylinderMesh.new()
 				c.top_radius = part[0]
 				c.bottom_radius = part[1]
@@ -331,20 +331,20 @@ func _build_button() -> void:
 func _apply(value: bool) -> void:
 	on = value
 	_screen.visible = on
-	var bit := 2 if on else 1
+	var bit: int = 2 if on else 1
 	surface.world.visibility_layer = bit
 	if surface._pod != null:
 		surface._pod.visibility_layer = bit
-	var mode := SubViewport.UPDATE_ALWAYS if on else SubViewport.UPDATE_DISABLED
+	var mode: int = SubViewport.UPDATE_ALWAYS if on else SubViewport.UPDATE_DISABLED
 	_ground.render_target_update_mode = mode
 	_view.render_target_update_mode = mode
 	_dim_overlay(not on)
 
 ## Lapisan gelap lama menutupi seluruh layar, termasuk isi rumah; diganti efek di shader.
-func _dim_overlay(show: bool) -> void:
+func _dim_overlay(visible_now: bool) -> void:
 	var old := get_tree().root.get_node_or_null("HouseDarkVignette")
 	if old != null:
-		old.visible = show
+		old.visible = visible_now
 
 func _process(delta: float) -> void:
 	if not on or surface.player == null:
@@ -356,15 +356,15 @@ func _process(delta: float) -> void:
 	if _view.size != size:
 		_view.size = size
 	var zoom: float = surface.player.camera.zoom.x
-	var pull := clampf(ZoomCamera.NORMAL / zoom, 0.6, 4.0)
+	var pull: float = clampf(ZoomCamera.NORMAL / zoom, 0.6, 4.0)
 	var c: Vector2 = surface.player.global_position
-	var p := c / U
-	var span := 1440.0 * maxf(1.0, pull)
-	var k := GROUND_PX / span
+	var p: Vector2 = c / U
+	var span: float = 1440.0 * maxf(1.0, pull)
+	var k: float = GROUND_PX / span
 	_ground.canvas_transform = Transform2D(0.0, Vector2(k, k), 0.0, Vector2(GROUND_PX, GROUND_PX) * 0.5 - c * k)
 	_plane.position = Vector3(p.x, 0, p.y)
 	(_plane.mesh as PlaneMesh).size = Vector2(span, span) / U
-	var edge := p.y - EDGE * pull
+	var edge: float = p.y - EDGE * pull
 	_ground_mat.set_shader_parameter("edge", edge)
 	_far.position = Vector3(p.x, 0, edge)
 	_far.get_child(0).position.x = -fposmod(p.x, 8.4)
@@ -376,7 +376,7 @@ func _process(delta: float) -> void:
 	if _inside != null:
 		target = target.lerp(Vector3(_inside.at.x / U, 1.0, _inside.at.y / U - 2.4), _blend)
 		pull *= lerpf(1.0, 0.72, _blend)
-	var a := deg_to_rad(PITCH)
+	var a: float = deg_to_rad(PITCH)
 	_cam.position = target + Vector3(0, sin(a), cos(a)) * DIST * pull
 	_focus_room()
 	var tint := Color.WHITE
@@ -404,13 +404,13 @@ func _focus_room() -> void:
 	_post.set_shader_parameter("inside", _blend)
 	if _inside == null:
 		return
-	var r := _room_size(_inside)
+	var r: Vector3 = _room_size(_inside)
 	var o := Vector3(_inside.at.x / U, 0, _inside.at.y / U)
 	var lo := Vector2(1, 1)
 	var hi := Vector2(0, 0)
-	for sx in [-0.5, 0.5]:
-		for point in [Vector3(sx * r.x, 0, 0.2), Vector3(sx * r.x, 0, -r.z), Vector3(sx * r.x, r.y * 1.2, -r.z)]:
-			var q := _cam.unproject_position(o + point) / Vector2(_view.size)
+	for sx: float in [-0.5, 0.5]:
+		for point: Vector3 in [Vector3(sx * r.x, 0, 0.2), Vector3(sx * r.x, 0, -r.z), Vector3(sx * r.x, r.y * 1.2, -r.z)]:
+			var q: Vector2 = _cam.unproject_position(o + point) / Vector2(_view.size)
 			lo = lo.min(q)
 			hi = hi.max(q)
 	_post.set_shader_parameter("room", Vector4(lo.x, lo.y, hi.x, hi.y))
@@ -473,12 +473,12 @@ func _sync_interior() -> void:
 		child.queue_free()
 	if _inside == null:
 		return
-	var r := _room_size(_inside)
+	var r: Vector3 = _room_size(_inside)
 	var o := Vector3(_inside.at.x / U, 0, _inside.at.y / U)
 	if bg != null:
-		var ts := bg.texture.get_size()
-		var cx := (bg.position.x + ts.x * 0.5) / U
-		var north := o.z - r.z
+		var ts: Vector2 = bg.texture.get_size()
+		var cx: float = (bg.position.x + ts.x * 0.5) / U
+		var north: float = o.z - r.z
 		var wall := _sprite(bg.texture)
 		wall.region_enabled = true
 		wall.region_rect = Rect2(0, 0, ts.x, 70)
@@ -491,8 +491,8 @@ func _sync_interior() -> void:
 		floor_part.rotation_degrees.x = -90
 		floor_part.position = Vector3(cx, 0.015, north + (ts.y - 70) / U * 0.5)
 		_interior.add_child(floor_part)
-	for sx in [-0.3, 0.3]:
-		var lamp := o + Vector3(sx * r.x, 1.9, -r.z + 0.3)
+	for sx: float in [-0.3, 0.3]:
+		var lamp: Vector3 = o + Vector3(sx * r.x, 1.9, -r.z + 0.3)
 		_box(_interior, Vector3(0.2, 0.28, 0.1), lamp, Color(1.0, 0.93, 0.65))
 		_glow(_interior, lamp + Vector3(0, 0, 0.2), 2.6, Color(1.0, 0.66, 0.3, 0.55))
 		_glow(_interior, o + Vector3(sx * r.x, 0.05, -r.z * 0.55), 4.6, Color(1.0, 0.7, 0.38, 0.30), true)
@@ -512,7 +512,8 @@ func _mirror_group(top: Node, tint: Color, seen: Dictionary, edge: float) -> voi
 	var feet := -INF
 	for n in items:
 		if n is Sprite2D or n is AnimatedSprite2D:
-			feet = maxf(feet, (n.global_transform * _rect(n)).end.y)
+			var box: Rect2 = n.global_transform * _rect(n)
+			feet = maxf(feet, box.end.y)
 	var order := 0
 	for n in items:
 		var id: int = n.get_instance_id()
@@ -531,7 +532,7 @@ func _mirror_group(top: Node, tint: Color, seen: Dictionary, edge: float) -> voi
 func _rect(n: Node) -> Rect2:
 	if n is Sprite2D:
 		return n.get_rect() if n.texture != null else Rect2()
-	var t := _frame(n)
+	var t: Texture2D = _frame(n)
 	if t == null:
 		return Rect2()
 	var s: Vector2 = t.get_size()
@@ -561,7 +562,7 @@ func _make(n: Node) -> Node3D:
 	if n is Sprite2D and n.texture != null and n.z_index >= 0:
 		var ts: Vector2 = n.texture.get_size()
 		if "/kota/" in n.texture.resource_path and ts.x >= 64.0 and ts.y >= 64.0:
-			for i in range(1, 13):
+			for i: int in range(1, 13):
 				var copy := _sprite(n.texture)
 				copy.modulate = Color(0.55, 0.48, 0.55)
 				copy.position.z = -i * minf(ts.x * 0.4, 80.0) / U / 12.0
@@ -580,7 +581,7 @@ func _update(n: Node, m: Node3D, feet: float, order: int, tint: Color) -> void:
 		m.position = Vector3(p.x / U, 0.3, p.y / U)
 		return
 	var s := m as Sprite3D
-	var r := _rect(n)
+	var r: Rect2 = _rect(n)
 	if r.size == Vector2.ZERO:
 		s.visible = false
 		return
