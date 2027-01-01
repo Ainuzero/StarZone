@@ -1,6 +1,6 @@
 extends Node
 ## Autoload: memasang tampilan HD-2D di atas permukaan planet. Gameplay tetap 2D.
-const View := preload("res://scripts/camera/hd2d_view.gd")
+const View := preload("res://scripts/camera/hd2d_cine.gd")
 
 func _ready() -> void:
 	if DisplayServer.get_name() != "headless":
