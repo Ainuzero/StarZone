@@ -68,8 +68,8 @@ func _make_face_node(node_name: String, tex: Texture2D, em_tex: Texture2D, targe
 	sp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if hd2d_enabled else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 	if tex:
-		var sx := target_w / max(float(tex.get_width()), 1.0)
-		var sy := target_h / max(float(tex.get_height()), 1.0)
+		var sx: float = target_w / max(float(tex.get_width()), 1.0)
+		var sy: float = target_h / max(float(tex.get_height()), 1.0)
 		sp.pixel_size = (sx + sy) * 0.5
 		sp.scale = Vector3(sx / sp.pixel_size, sy / sp.pixel_size, 1.0)
 
