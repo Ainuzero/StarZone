@@ -17,3 +17,6 @@ Lanjutkan repo Ainuzero/StarZone branch hd2d. Baca HANDOFF-HD2D.md, HANDOFF.md, 
 
 ## v5 (belum diuji)
 HD kapal tidak muncul saat game dibuka karena autoload memantau di _ready; dipindah ke _enter_tree. Kamera kapal disamakan dengan planet.
+
+## v6 (belum diuji)
+Badan kapal, kanopi moncong, dan nozzle 3D di hd2d_body.gd. Cek bentuk, posisi, dan apakah kanopi menutupi kokpit.

@@ -12,6 +12,7 @@ void fragment() {
 }
 """
 const PLAN := Vector2(2576, 1104)
+const HullBody := preload("res://scripts/camera/hd2d_body.gd")
 
 var _walls := {}
 var _active := false
@@ -24,6 +25,7 @@ func _shader(code: String, mat: ShaderMaterial) -> void:
 
 func _build_env() -> void:
 	super()
+	HullBody.build(self, _root)
 	for child: Node in _root.get_children():
 		if child is WorldEnvironment:
 			var env: Environment = (child as WorldEnvironment).environment
