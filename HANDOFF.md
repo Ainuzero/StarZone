@@ -5,7 +5,7 @@ APK uji: https://github.com/Ainuzero/StarZone/releases/download/latest/StarZone-
 
 ## Kondisi
 - Kamera permainan HD-2D (`scripts/camera/`, autoload `HD2D`). Gameplay tetap dihitung di bidang 2D.
-- Editor kapal masih tampak atas 2D karena pemilihan perabot memakai koordinat 2D.
+- Editor kapal juga HD-2D: ketuk/geser diproyeksikan lewat `screen_to_plan` di `hd2d_ship.gd`.
 - Detail rilis lama ada di `trash/` (HANDOFF-v*.md, HANDOFF-HD2D.md).
 
 ## Aturan kerja

@@ -55,15 +55,28 @@ func _switch(value: bool) -> void:
 		elif child is CanvasItem and not value:
 			(child as CanvasItem).visibility_layer = 1
 
+func _enter_tree() -> void:
+	add_to_group("hd_ship")
+
+## Titik layar -> titik denah di lantai (untuk editor kapal).
+func screen_to_plan(at: Vector2) -> Vector2:
+	var p: Vector2 = at / get_viewport().get_visible_rect().size * Vector2(_view.size)
+	var from: Vector3 = _cam.project_ray_origin(p)
+	var dir: Vector3 = _cam.project_ray_normal(p)
+	var hit: Vector3 = from - dir * (from.y / dir.y)
+	return Vector2(hit.x, hit.z) * U
+
+## Titik denah pada ketinggian tertentu -> titik layar.
+func plan_to_screen(at: Vector2, height := 0.0) -> Vector2:
+	var p: Vector2 = _cam.unproject_position(Vector3(at.x / U, height, at.y / U))
+	return p / Vector2(_view.size) * get_viewport().get_visible_rect().size
+
 func _process(_delta: float) -> void:
 	var ship: Node2D = surface.world
 	var player: Node2D = ship.get_node_or_null("Player")
 	if player == null:
 		return
-	# Editor kapal dan tampilan lambung luar tetap memakai 2D.
-	var hud: Variant = ship.get_parent().get("hud")
-	var editing: bool = hud != null and not hud.visible
-	var want: bool = on and not editing
+	var want: bool = on
 	if want != _active:
 		_switch(want)
 	if not want:

@@ -25,6 +25,7 @@ var _rotate: Button
 var _magnet: Button
 var _info := Label.new()
 var _mark := Node2D.new()
+var _overlay := Control.new()  # kotak pilihan di atas tampilan HD-2D
 var _pan := false
 var _moved := 0.0
 var _home := Vector2.ZERO
@@ -62,12 +63,29 @@ func _ready() -> void:
 	pad.visible = false
 	add_child(pad)
 	pad.nudge.connect(nudge)
+	_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_overlay.draw.connect(_draw_overlay)
+	add_child(_overlay)
+	move_child(_overlay, 0)
 	_mark.z_index = 90
 	_mark.draw.connect(_draw_mark)
 	ship.add_child.call_deferred(_mark)
 
+func _draw_overlay() -> void:
+	var v := _view3d()
+	if v == null or not active or selected < 0:
+		return
+	var r: Rect2 = ship.piece_rect(selected)
+	var quad := PackedVector2Array()
+	for corner in [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y), r.position]:
+		quad.append(v.plan_to_screen(corner, 0.05))
+	_overlay.draw_polyline(quad, Color("#F59E0B"), 2.0, true)
+	for g in _guides:
+		_overlay.draw_line(v.plan_to_screen(g[0], 0.05), v.plan_to_screen(g[1], 0.05), Color("#5EEAD4"), 1.5, true)
+
 func _draw_mark() -> void:
-	if not active or selected < 0:
+	if _view3d() != null or not active or selected < 0:
 		return
 	_mark.draw_rect(ship.piece_rect(selected), Color("#F59E0B"), false, 3.0)
 	for g in _guides:
@@ -231,6 +249,7 @@ func nudge(dir: Vector2) -> void:
 	_mark.queue_redraw()
 
 func _process(delta: float) -> void:
+	_overlay.queue_redraw()
 	if not active:
 		return
 	var view := get_viewport().get_visible_rect().size
@@ -263,7 +282,8 @@ func enter() -> void:
 		ui.visible = false
 	_open.visible = false
 	_bar.visible = true
-	player.camera.set_zoom_target(player.camera.fit_zoom() * 1.4)
+	# HD-2D: mulai cukup dekat untuk mengetuk benda; cubit atau tombol - untuk menjauh.
+	player.camera.set_zoom_target(player.camera.NORMAL * 0.75 if _view3d() != null else player.camera.fit_zoom() * 1.4)
 	_select(-1)
 
 func leave() -> void:
@@ -303,7 +323,7 @@ func _select(i: int) -> void:
 
 func add_piece(name: String) -> void:
 	var p: Dictionary = ship.parts[name]
-	var at: Vector2 = player.camera.global_position - Vector2(p.w, p.h) * 0.5
+	var at: Vector2 = _plan_at(get_viewport().get_visible_rect().size * 0.5) - Vector2(p.w, p.h) * 0.5
 	ship.layout.append([name, at.x, at.y])
 	ship.rebuild()
 	_dock.visible = false
@@ -347,6 +367,42 @@ func pick(at: Vector2) -> int:
 				score = s
 	return best
 
+func _view3d() -> Node:
+	return get_tree().get_first_node_in_group("hd_ship")
+
+func _plan_at(screen: Vector2) -> Vector2:
+	var v := _view3d()
+	return v.screen_to_plan(screen) if v != null else ship.get_canvas_transform().affine_inverse() * screen
+
+## Pilih benda dari ketukan layar HD-2D: bidang layar tiap benda mencakup tinggi berdirinya.
+func pick_screen(screen: Vector2) -> int:
+	var v := _view3d()
+	if v == null:
+		return pick(_plan_at(screen))
+	var best := -1
+	var score := -INF
+	for i in ship.layout.size():
+		var r: Rect2 = ship.piece_rect(i)
+		var kind: String = ship.parts[ship.layout[i][0]].kind
+		var tall := 0.0
+		if kind == "furn":
+			tall = clampf(r.size.y / 32.0, 0.5, 2.5)
+		elif kind != "floor":
+			tall = 1.5
+		var box := Rect2(v.plan_to_screen(r.position), Vector2.ZERO)
+		for corner in [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]:
+			box = box.expand(v.plan_to_screen(corner))
+		for x in [r.position.x, r.end.x]:
+			box = box.expand(v.plan_to_screen(Vector2(x, r.end.y), tall))
+		if box.grow(3).has_point(screen):
+			# Perabot > dinding > lantai; di antara yang setara, yang pusatnya paling dekat ketukan menang.
+			var off := (screen - box.get_center()) / box.size
+			var s: float = ship.LAYER[kind] * 1e7 - off.length() * 1000.0
+			if s > score:
+				best = i
+				score = s
+	return best
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		if event.pressed:
@@ -364,9 +420,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			_moved = 0.0
 		else:
 			if _pan and _moved < 8.0 and _fingers.size() < 2:
-				_select(pick(ship.get_global_mouse_position()))
+				_select(pick_screen(event.position))
 			_pan = false
 	elif event is InputEventMouseMotion and _pan and _fingers.size() < 2:
 		_moved += event.relative.length()
 		if _moved >= 8.0:
-			player.position -= event.relative / player.camera.zoom.x
+			player.position -= _plan_at(event.position) - _plan_at(event.position - event.relative)
