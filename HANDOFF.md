@@ -79,3 +79,25 @@ APK uji: https://github.com/Ainuzero/StarZone/releases/download/latest/StarZone-
 - Aset tidak terpakai dihapus dari `parts/`: body_right, head_front, head_right, tail_right, thruster_side, weapon_side.
   `wing_*` dan `engine_glow` tetap (dipakai lewat nama dinamis).
 - Preview: `docs/preview_sinkron_v1.png`. Belum diuji di HP; glitch saat transisi zoom dan masuk-keluar belum dicek ulang.
+
+## Paper-craft skin kit (v1.15)
+Sumber: `Starship_PaperCraft_SkinKit_Claude.zip`. Ikuti `spaceship_skin/docs/CLAUDE_HANDOFF.md`.
+- Outline dek diekstrak dari tiga rect `inside` di `assets/ship/parts/parts.json` (union, 12 titik, ordering tidak bersilang).
+  Disimpan di `spaceship_skin/config/ship_footprint.json` dalam satuan dunia (px / 32), sama dengan transform root ship.
+  Validasi: `python3 spaceship_skin/tools/validate_footprint.py` -> OK 12 titik.
+- `spaceship_skin/godot/PaperCraftHull.gd` dipakai oleh `hd2d_starclan.gd` (`ExteriorSkinBuilder` di dalam `StarClanShell`).
+  Menghasilkan roof, sisi (panel), dan keel dari outline yang sama. Tekstur: body_top / body_left / body_bottom dari paket proyek.
+  Material tanpa bayangan. Perbaikan kecil: inferensi Variant di `rebuild_hull` diberi tipe eksplisit.
+- Fuselage lama (Body/Head/Tail/Collars/Backing) dimatikan oleh `LEGACY_FUSELAGE = false`. Sayap (`Wings`) dan nosel tetap.
+- Kit TIDAK memakai `art/crops` (hasil crop kasar) dan `art/source`; tekstur diambil dari aset proyek.
+- Preview: `docs/preview_skin_kit.png` (zoom jauh, menengah, dan dekat).
+
+### Batasan
+- Bentuk nosel/moncong lama hilang karena fuselage kini mengikuti denah interior (persegi bertangga). Sesuai aturan kit.
+- Belum diuji di HP dan belum dicek pada sudut miring di semua level zoom.
+- Sisi panel belum memakai bevel/lipatan kertas (kit: "Recommended production construction" poin 3).
+
+### Langkah berikutnya
+1. Tambah lipatan dan chamfer (strip bevel) di sudut dan tepi atap sesuai poin 3 kit.
+2. Pisahkan tekstur per panel dari aset bersih (bukan crop).
+3. Uji di HP pada zoom-out yang sama dengan video sumber.

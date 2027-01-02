@@ -1,0 +1,66 @@
+{
+ "schema_version": 1,
+ "units": "godot_units",
+ "coordinate_system": "top-down XZ; X = plan px x / 32, Z = plan px y / 32 (same world transform as hd2d ship root); Y vertical",
+ "source": "union of 3 'inside' rects in assets/ship/parts/parts.json (ekstrak langsung dari layout interior)",
+ "deck_outline": [
+  [
+   6.8125,
+   11.7188
+  ],
+  [
+   19.875,
+   11.7188
+  ],
+  [
+   19.875,
+   5.3125
+  ],
+  [
+   56.7188,
+   5.3125
+  ],
+  [
+   56.7188,
+   11.5
+  ],
+  [
+   70.6875,
+   11.5
+  ],
+  [
+   70.6875,
+   23.3125
+  ],
+  [
+   56.7188,
+   23.3125
+  ],
+  [
+   56.7188,
+   29.1875
+  ],
+  [
+   19.875,
+   29.1875
+  ],
+  [
+   19.875,
+   23.3125
+  ],
+  [
+   6.8125,
+   23.3125
+  ]
+ ],
+ "roof_height": 1.5,
+ "keel_drop": 1.05,
+ "panel_length": 2.2,
+ "seam_gap": 0.035,
+ "edge_bevel": 0.12,
+ "texture_paths": {
+  "top": "res://assets/art/ships/apollo_starclan_exterior/parts/body_top.png",
+  "side": "res://assets/art/ships/apollo_starclan_exterior/parts/body_left.png",
+  "bottom": "res://assets/art/ships/apollo_starclan_exterior/parts/body_bottom.png"
+ }
+}

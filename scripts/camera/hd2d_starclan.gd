@@ -17,6 +17,7 @@ const SX := 155.0  ## 2044 px / 13.2 satuan panjang
 const SZ := 139.0  ## 764 px / 5.5 satuan lebar badan
 const YK := 3.05
 const Y_LIFT := 0.05
+const LEGACY_FUSELAGE := false  ## true = pakai badan/kepala/buntut lama (poly)
 const DIR := "res://assets/art/ships/apollo_starclan_exterior/parts"
 
 const COL_METAL_DARK := Color(0.32, 0.37, 0.44)
@@ -258,82 +259,91 @@ static func build(root: Node3D) -> Node3D:
 	var mat_cockpit := _mat_tex("cockpit_oct_front", 0.45)
 	var mat_back := _mat_tex("thruster_back", 0.3)
 
-	# 1. BADAN — prisma segi-8, sisi atas/bawah/kiri/kanan dari potongan asli
-	var body := _group(shell, "Body")
-	var xb0 := -4.2; var xb1 := 3.2; var yb0 := 0.0; var yb1 := 2.38; var zb := 2.75
-	var bb_y := 0.28; var bb_z := 0.30
-	var body_mats := {
-		"top": _mat_tex("body_top", 0.22), "bot": _mat_tex("body_bottom", 0.22),
-		"stbd": _mat_tex("body_left", 0.22), "port": _mat_tex("body_right_aligned", 0.22),
-		"bev": mat_bev, "cap0": mat_bulk, "cap1": mat_bulk,
-	}
-	var faces: Array = []
-	_prism_faces(faces,
-		_ring(xb0 + 0.02, yb0 + 0.02, yb1 - 0.02, zb - 0.02, bb_y, bb_z),
-		_ring(xb1 - 0.02, yb0 + 0.02, yb1 - 0.02, zb - 0.02, bb_y, bb_z),
-		body_mats)
-	_poly_mesh(body, "body_oct", faces, Vector3((xb0 + xb1) * 0.5, (yb0 + yb1) * 0.5, 0.0))
+	# KULIT FUSELAGE: dibangkitkan dari outline interior (spaceship_skin, PaperCraftHull.gd).
+	# Sisi, atap, dan bawah memakai perimeter yang sama dengan denah interior.
+	if not LEGACY_FUSELAGE:
+		var skin = load("res://spaceship_skin/godot/PaperCraftHull.gd").new()
+		skin.name = "ExteriorSkinBuilder"
+		skin.layout_file = "res://spaceship_skin/config/ship_footprint.json"
+		shell.add_child(skin)
+		skin.rebuild_hull()
+	else:
+		# 1. BADAN — prisma segi-8, sisi atas/bawah/kiri/kanan dari potongan asli
+		var body := _group(shell, "Body")
+		var xb0 := -4.2; var xb1 := 3.2; var yb0 := 0.0; var yb1 := 2.38; var zb := 2.75
+		var bb_y := 0.28; var bb_z := 0.30
+		var body_mats := {
+			"top": _mat_tex("body_top", 0.22), "bot": _mat_tex("body_bottom", 0.22),
+			"stbd": _mat_tex("body_left", 0.22), "port": _mat_tex("body_right_aligned", 0.22),
+			"bev": mat_bev, "cap0": mat_bulk, "cap1": mat_bulk,
+		}
+		var faces: Array = []
+		_prism_faces(faces,
+			_ring(xb0 + 0.02, yb0 + 0.02, yb1 - 0.02, zb - 0.02, bb_y, bb_z),
+			_ring(xb1 - 0.02, yb0 + 0.02, yb1 - 0.02, zb - 0.02, bb_y, bb_z),
+			body_mats)
+		_poly_mesh(body, "body_oct", faces, Vector3((xb0 + xb1) * 0.5, (yb0 + yb1) * 0.5, 0.0))
 
-	# 2. KEPALA — prisma meruncing + hidung kokpit
-	var head := _group(shell, "Head")
-	var xh0 := 3.2; var xh1 := 6.95; var yh0 := 0.22; var yh1 := 2.02; var zh := 2.05
-	var hb_y := 0.36; var hb_z := 0.40; var tap := 0.78; var slope := 0.55
-	var hyc: float = (yh0 + yh1) * 0.5
-	var hx_top: float = xh1 - slope
-	var hy_top: float = hyc + (yh1 - hyc) * tap
-	var hy_bot: float = hyc + (yh0 - hyc) * tap
-	var head_mats := {
-		"top": _mat_tex("head_top", 0.22), "bot": _mat_tex("head_bottom", 0.22),
-		"stbd": _mat_tex("head_left", 0.22), "port": _mat_tex("head_right_aligned", 0.22),
-		"bev": mat_bev, "cap0": mat_core, "cap1": mat_core,
-	}
-	faces = []
-	var r_head0: Array = _ring(xh0 - 0.06, yh0 + 0.02, yh1 - 0.02, zh - 0.02, hb_y, hb_z)
-	var r_head1: Array = _ring(hx_top, hy_bot, hy_top, zh * tap, hb_y * tap, hb_z * tap)
-	_prism_faces(faces, r_head0, r_head1, head_mats)
-	_poly_mesh(head, "head_oct", faces, Vector3((xh0 + hx_top) * 0.5, hyc, 0.0))
-	# Moncong: prisma segi-8 dari cincin kepala ke bidang depan, sisi memakai pelat lembar,
-	# penutup depan memakai cockpit_oct_front (bingkai oktagonal asli).
-	var nose_faces: Array = []
-	var nose_mats := {
-		"top": _mat_tex("hull_side_strip", 0.1), "bot": _mat_tex("hull_side_strip", 0.1),
-		"stbd": _mat_tex("hull_side_strip", 0.1), "port": _mat_tex("hull_side_strip", 0.1),
-		"bev": mat_bev, "cap0": mat_core, "cap1": mat_cockpit,
-	}
-	var nyc: float = hyc
-	var r_nose: Array = _ring(xh1, nyc - (nyc - hy_bot) * 0.92, nyc + (hy_top - nyc) * 0.92, zh * tap * 0.92, hb_y * 0.92, hb_z * 0.92)
-	_prism_faces(nose_faces, r_head1, r_nose, nose_mats)
-	_poly_mesh(head, "cockpit_nose", nose_faces, Vector3((hx_top + xh1) * 0.5, hyc, 0.0))
+		# 2. KEPALA — prisma meruncing + hidung kokpit
+		var head := _group(shell, "Head")
+		var xh0 := 3.2; var xh1 := 6.95; var yh0 := 0.22; var yh1 := 2.02; var zh := 2.05
+		var hb_y := 0.36; var hb_z := 0.40; var tap := 0.78; var slope := 0.55
+		var hyc: float = (yh0 + yh1) * 0.5
+		var hx_top: float = xh1 - slope
+		var hy_top: float = hyc + (yh1 - hyc) * tap
+		var hy_bot: float = hyc + (yh0 - hyc) * tap
+		var head_mats := {
+			"top": _mat_tex("head_top", 0.22), "bot": _mat_tex("head_bottom", 0.22),
+			"stbd": _mat_tex("head_left", 0.22), "port": _mat_tex("head_right_aligned", 0.22),
+			"bev": mat_bev, "cap0": mat_core, "cap1": mat_core,
+		}
+		faces = []
+		var r_head0: Array = _ring(xh0 - 0.06, yh0 + 0.02, yh1 - 0.02, zh - 0.02, hb_y, hb_z)
+		var r_head1: Array = _ring(hx_top, hy_bot, hy_top, zh * tap, hb_y * tap, hb_z * tap)
+		_prism_faces(faces, r_head0, r_head1, head_mats)
+		_poly_mesh(head, "head_oct", faces, Vector3((xh0 + hx_top) * 0.5, hyc, 0.0))
+		# Moncong: prisma segi-8 dari cincin kepala ke bidang depan, sisi memakai pelat lembar,
+		# penutup depan memakai cockpit_oct_front (bingkai oktagonal asli).
+		var nose_faces: Array = []
+		var nose_mats := {
+			"top": _mat_tex("hull_side_strip", 0.1), "bot": _mat_tex("hull_side_strip", 0.1),
+			"stbd": _mat_tex("hull_side_strip", 0.1), "port": _mat_tex("hull_side_strip", 0.1),
+			"bev": mat_bev, "cap0": mat_core, "cap1": mat_cockpit,
+		}
+		var nyc: float = hyc
+		var r_nose: Array = _ring(xh1, nyc - (nyc - hy_bot) * 0.92, nyc + (hy_top - nyc) * 0.92, zh * tap * 0.92, hb_y * 0.92, hb_z * 0.92)
+		_prism_faces(nose_faces, r_head1, r_nose, nose_mats)
+		_poly_mesh(head, "cockpit_nose", nose_faces, Vector3((hx_top + xh1) * 0.5, hyc, 0.0))
 
-	# 3. BUNTUT — prisma segi-8 dengan penutup belakang tail_back
-	var tail := _group(shell, "Tail")
-	var xt0 := -6.25; var xt1 := -4.2; var yt0 := 0.22; var yt1 := 2.08; var zt := 1.92
-	var tb_y := 0.24; var tb_z := 0.28
-	var tail_mats := {
-		"top": _mat_tex("tail_top", 0.22), "bot": _mat_tex("tail_bottom", 0.22),
-		"stbd": _mat_tex("tail_left", 0.22), "port": _mat_tex("tail_right_aligned", 0.22),
-		"bev": mat_bev, "cap0": _mat_tex("tail_back", 0.22), "cap1": mat_core,
-	}
-	faces = []
-	_prism_faces(faces,
-		_ring(xt0 + 0.02, yt0 + 0.02, yt1 - 0.02, zt - 0.02, tb_y, tb_z),
-		_ring(xt1 + 0.06, yt0 + 0.02, yt1 - 0.02, zt - 0.02, tb_y, tb_z),
-		tail_mats)
-	_poly_mesh(tail, "tail_oct", faces, Vector3((xt0 + xt1) * 0.5, (yt0 + yt1) * 0.5, 0.0))
+		# 3. BUNTUT — prisma segi-8 dengan penutup belakang tail_back
+		var tail := _group(shell, "Tail")
+		var xt0 := -6.25; var xt1 := -4.2; var yt0 := 0.22; var yt1 := 2.08; var zt := 1.92
+		var tb_y := 0.24; var tb_z := 0.28
+		var tail_mats := {
+			"top": _mat_tex("tail_top", 0.22), "bot": _mat_tex("tail_bottom", 0.22),
+			"stbd": _mat_tex("tail_left", 0.22), "port": _mat_tex("tail_right_aligned", 0.22),
+			"bev": mat_bev, "cap0": _mat_tex("tail_back", 0.22), "cap1": mat_core,
+		}
+		faces = []
+		_prism_faces(faces,
+			_ring(xt0 + 0.02, yt0 + 0.02, yt1 - 0.02, zt - 0.02, tb_y, tb_z),
+			_ring(xt1 + 0.06, yt0 + 0.02, yt1 - 0.02, zt - 0.02, tb_y, tb_z),
+			tail_mats)
+		_poly_mesh(tail, "tail_oct", faces, Vector3((xt0 + xt1) * 0.5, (yt0 + yt1) * 0.5, 0.0))
 
-	# 4. KERAH TRANSISI — menutup celah di sambungan badan-kepala dan badan-buntut
-	var collars := _group(shell, "Collars")
-	var cf: Array = []
-	var mat_patch := _mat_tex("hull_patch_panel", 0.1)
-	_frustum_faces(cf,
-		_ring(3.18, 0.04, 2.34, zb - 0.05, 0.28, 0.30),
-		_ring(3.26, 0.20, 2.04, zh - 0.05, 0.30, 0.30), mat_bulk)
-	_poly_mesh(collars, "collar_head", cf, Vector3(3.22, 1.2, 0.0))
-	cf = []
-	_frustum_faces(cf,
-		_ring(-4.24, 0.04, 2.34, zb - 0.05, 0.28, 0.30),
-		_ring(-4.12, 0.20, 2.06, zt - 0.01, 0.24, 0.28), mat_patch)
-	_poly_mesh(collars, "collar_tail", cf, Vector3(-4.18, 1.2, 0.0))
+		# 4. KERAH TRANSISI — menutup celah di sambungan badan-kepala dan badan-buntut
+		var collars := _group(shell, "Collars")
+		var cf: Array = []
+		var mat_patch := _mat_tex("hull_patch_panel", 0.1)
+		_frustum_faces(cf,
+			_ring(3.18, 0.04, 2.34, zb - 0.05, 0.28, 0.30),
+			_ring(3.26, 0.20, 2.04, zh - 0.05, 0.30, 0.30), mat_bulk)
+		_poly_mesh(collars, "collar_head", cf, Vector3(3.22, 1.2, 0.0))
+		cf = []
+		_frustum_faces(cf,
+			_ring(-4.24, 0.04, 2.34, zb - 0.05, 0.28, 0.30),
+			_ring(-4.12, 0.20, 2.06, zt - 0.01, 0.24, 0.28), mat_patch)
+		_poly_mesh(collars, "collar_tail", cf, Vector3(-4.18, 1.2, 0.0))
 
 	# 5. SAYAP — slab tipis: permukaan atas, bawah, dan keliling (wing_edge)
 	var wings := _group(shell, "Wings")
@@ -357,10 +367,11 @@ static func build(root: Node3D) -> Node3D:
 			sf.append(_quad_face(top_pts[i], top_pts[ni], bot_pts[ni], bot_pts[i], mat_we, mir))
 		_poly_mesh(wings, "wing_%s" % tag, sf, Vector3((w_x0 + w_x1) * 0.5, (w_yt + w_yb) * 0.5, (z_in + z_out) * 0.5))
 
-	# 6. PELAT BELAKANG — di belakang 3 nosel, menempel pada tail_back
-	var backing := _group(shell, "Backing")
-	var bf: Array = [_cap_face(_ring(-6.24, 0.38, 2.0, 1.55, 0.20, 0.20), mat_back)]
-	_poly_mesh(backing, "thruster_plate", bf, Vector3(-4.0, 1.2, 0.0))
+	if LEGACY_FUSELAGE:
+		# 6. PELAT BELAKANG — di belakang 3 nosel, menempel pada tail_back
+		var backing := _group(shell, "Backing")
+		var bf: Array = [_cap_face(_ring(-6.24, 0.38, 2.0, 1.55, 0.20, 0.20), mat_back)]
+		_poly_mesh(backing, "thruster_plate", bf, Vector3(-4.0, 1.2, 0.0))
 
 	# 7. TIGA NOSEL ROKET (tidak berubah)
 	var nozzles := _group(shell, "Nozzles")
