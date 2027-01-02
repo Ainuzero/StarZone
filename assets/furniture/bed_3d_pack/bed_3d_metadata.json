@@ -1,0 +1,887 @@
+{
+  "pack_name": "Bed 3D Modular Pack (Rotatable 360°)",
+  "total_beds": 10,
+  "faces_per_bed": 6,
+  "total_face_pngs": 60,
+  "face_list": [
+    "top",
+    "front",
+    "side",
+    "head_front",
+    "head_back",
+    "blanket"
+  ],
+  "recommended_godot_settings": {
+    "texture_filter": "Nearest",
+    "alpha_cut": "ALPHA_CUT_OPAQUE_PREPASS",
+    "bed_dimensions_meters": {
+      "width": 1.08,
+      "length": 1.5,
+      "base_height": 0.54,
+      "headboard_height": 0.96
+    },
+    "rotation_note": "Saat diputar 0°/90°/180°/270° di Edit Pesawat, sisi belakang headboard memakai head_back.png agar tidak pernah terlihat kosong/aneh."
+  },
+  "beds": [
+    {
+      "id": "bed_spaceship",
+      "name": "Spaceship",
+      "glow_type": "amber",
+      "recovery_multiplier": 1.15,
+      "faces": {
+        "top": {
+          "hd_file": "bed_spaceship/top.png",
+          "hd_size": [
+            240,
+            370
+          ],
+          "pixel_file": "bed_spaceship/top_px.png",
+          "pixel_size": [
+            62,
+            96
+          ],
+          "emissive_file": "bed_spaceship/top_emissive.png"
+        },
+        "front": {
+          "hd_file": "bed_spaceship/front.png",
+          "hd_size": [
+            268,
+            138
+          ],
+          "pixel_file": "bed_spaceship/front_px.png",
+          "pixel_size": [
+            80,
+            41
+          ],
+          "emissive_file": "bed_spaceship/front_emissive.png"
+        },
+        "side": {
+          "hd_file": "bed_spaceship/side.png",
+          "hd_size": [
+            363,
+            137
+          ],
+          "pixel_file": "bed_spaceship/side_px.png",
+          "pixel_size": [
+            96,
+            36
+          ],
+          "emissive_file": "bed_spaceship/side_emissive.png"
+        },
+        "head_front": {
+          "hd_file": "bed_spaceship/head_front.png",
+          "hd_size": [
+            268,
+            236
+          ],
+          "pixel_file": "bed_spaceship/head_front_px.png",
+          "pixel_size": [
+            80,
+            70
+          ],
+          "emissive_file": "bed_spaceship/head_front_emissive.png"
+        },
+        "head_back": {
+          "hd_file": "bed_spaceship/head_back.png",
+          "hd_size": [
+            268,
+            236
+          ],
+          "pixel_file": "bed_spaceship/head_back_px.png",
+          "pixel_size": [
+            80,
+            70
+          ],
+          "emissive_file": "bed_spaceship/head_back_emissive.png"
+        },
+        "blanket": {
+          "hd_file": "bed_spaceship/blanket.png",
+          "hd_size": [
+            213,
+            239
+          ],
+          "pixel_file": "bed_spaceship/blanket_px.png",
+          "pixel_size": [
+            71,
+            80
+          ],
+          "emissive_file": null
+        }
+      }
+    },
+    {
+      "id": "bed_medieval",
+      "name": "Medieval Europe",
+      "glow_type": null,
+      "recovery_multiplier": 0.9,
+      "faces": {
+        "top": {
+          "hd_file": "bed_medieval/top.png",
+          "hd_size": [
+            266,
+            350
+          ],
+          "pixel_file": "bed_medieval/top_px.png",
+          "pixel_size": [
+            73,
+            96
+          ],
+          "emissive_file": null
+        },
+        "front": {
+          "hd_file": "bed_medieval/front.png",
+          "hd_size": [
+            266,
+            116
+          ],
+          "pixel_file": "bed_medieval/front_px.png",
+          "pixel_size": [
+            80,
+            35
+          ],
+          "emissive_file": null
+        },
+        "side": {
+          "hd_file": "bed_medieval/side.png",
+          "hd_size": [
+            365,
+            116
+          ],
+          "pixel_file": "bed_medieval/side_px.png",
+          "pixel_size": [
+            96,
+            31
+          ],
+          "emissive_file": null
+        },
+        "head_front": {
+          "hd_file": "bed_medieval/head_front.png",
+          "hd_size": [
+            266,
+            237
+          ],
+          "pixel_file": "bed_medieval/head_front_px.png",
+          "pixel_size": [
+            80,
+            71
+          ],
+          "emissive_file": null
+        },
+        "head_back": {
+          "hd_file": "bed_medieval/head_back.png",
+          "hd_size": [
+            266,
+            237
+          ],
+          "pixel_file": "bed_medieval/head_back_px.png",
+          "pixel_size": [
+            80,
+            71
+          ],
+          "emissive_file": null
+        },
+        "blanket": {
+          "hd_file": "bed_medieval/blanket.png",
+          "hd_size": [
+            252,
+            276
+          ],
+          "pixel_file": "bed_medieval/blanket_px.png",
+          "pixel_size": [
+            73,
+            80
+          ],
+          "emissive_file": null
+        }
+      }
+    },
+    {
+      "id": "bed_modern_american",
+      "name": "Modern American",
+      "glow_type": null,
+      "recovery_multiplier": 1.2,
+      "faces": {
+        "top": {
+          "hd_file": "bed_modern_american/top.png",
+          "hd_size": [
+            284,
+            350
+          ],
+          "pixel_file": "bed_modern_american/top_px.png",
+          "pixel_size": [
+            78,
+            96
+          ],
+          "emissive_file": null
+        },
+        "front": {
+          "hd_file": "bed_modern_american/front.png",
+          "hd_size": [
+            314,
+            143
+          ],
+          "pixel_file": "bed_modern_american/front_px.png",
+          "pixel_size": [
+            80,
+            36
+          ],
+          "emissive_file": null
+        },
+        "side": {
+          "hd_file": "bed_modern_american/side.png",
+          "hd_size": [
+            364,
+            233
+          ],
+          "pixel_file": "bed_modern_american/side_px.png",
+          "pixel_size": [
+            96,
+            61
+          ],
+          "emissive_file": null
+        },
+        "head_front": {
+          "hd_file": "bed_modern_american/head_front.png",
+          "hd_size": [
+            312,
+            281
+          ],
+          "pixel_file": "bed_modern_american/head_front_px.png",
+          "pixel_size": [
+            80,
+            72
+          ],
+          "emissive_file": null
+        },
+        "head_back": {
+          "hd_file": "bed_modern_american/head_back.png",
+          "hd_size": [
+            313,
+            281
+          ],
+          "pixel_file": "bed_modern_american/head_back_px.png",
+          "pixel_size": [
+            80,
+            72
+          ],
+          "emissive_file": null
+        },
+        "blanket": {
+          "hd_file": "bed_modern_american/blanket.png",
+          "hd_size": [
+            258,
+            229
+          ],
+          "pixel_file": "bed_modern_american/blanket_px.png",
+          "pixel_size": [
+            80,
+            71
+          ],
+          "emissive_file": null
+        }
+      }
+    },
+    {
+      "id": "bed_poor",
+      "name": "Poor House",
+      "glow_type": null,
+      "recovery_multiplier": 0.7,
+      "faces": {
+        "top": {
+          "hd_file": "bed_poor/top.png",
+          "hd_size": [
+            240,
+            350
+          ],
+          "pixel_file": "bed_poor/top_px.png",
+          "pixel_size": [
+            66,
+            96
+          ],
+          "emissive_file": null
+        },
+        "front": {
+          "hd_file": "bed_poor/front.png",
+          "hd_size": [
+            261,
+            129
+          ],
+          "pixel_file": "bed_poor/front_px.png",
+          "pixel_size": [
+            80,
+            40
+          ],
+          "emissive_file": null
+        },
+        "side": {
+          "hd_file": "bed_poor/side.png",
+          "hd_size": [
+            341,
+            129
+          ],
+          "pixel_file": "bed_poor/side_px.png",
+          "pixel_size": [
+            96,
+            36
+          ],
+          "emissive_file": null
+        },
+        "head_front": {
+          "hd_file": "bed_poor/head_front.png",
+          "hd_size": [
+            266,
+            224
+          ],
+          "pixel_file": "bed_poor/head_front_px.png",
+          "pixel_size": [
+            80,
+            67
+          ],
+          "emissive_file": null
+        },
+        "head_back": {
+          "hd_file": "bed_poor/head_back.png",
+          "hd_size": [
+            265,
+            224
+          ],
+          "pixel_file": "bed_poor/head_back_px.png",
+          "pixel_size": [
+            80,
+            68
+          ],
+          "emissive_file": null
+        },
+        "blanket": {
+          "hd_file": "bed_poor/blanket.png",
+          "hd_size": [
+            204,
+            214
+          ],
+          "pixel_file": "bed_poor/blanket_px.png",
+          "pixel_size": [
+            76,
+            80
+          ],
+          "emissive_file": null
+        }
+      }
+    },
+    {
+      "id": "bed_luxury",
+      "name": "Luxury",
+      "glow_type": null,
+      "recovery_multiplier": 1.45,
+      "faces": {
+        "top": {
+          "hd_file": "bed_luxury/top.png",
+          "hd_size": [
+            296,
+            343
+          ],
+          "pixel_file": "bed_luxury/top_px.png",
+          "pixel_size": [
+            83,
+            96
+          ],
+          "emissive_file": null
+        },
+        "front": {
+          "hd_file": "bed_luxury/front.png",
+          "hd_size": [
+            318,
+            184
+          ],
+          "pixel_file": "bed_luxury/front_px.png",
+          "pixel_size": [
+            80,
+            46
+          ],
+          "emissive_file": null
+        },
+        "side": {
+          "hd_file": "bed_luxury/side.png",
+          "hd_size": [
+            364,
+            184
+          ],
+          "pixel_file": "bed_luxury/side_px.png",
+          "pixel_size": [
+            96,
+            49
+          ],
+          "emissive_file": null
+        },
+        "head_front": {
+          "hd_file": "bed_luxury/head_front.png",
+          "hd_size": [
+            318,
+            301
+          ],
+          "pixel_file": "bed_luxury/head_front_px.png",
+          "pixel_size": [
+            80,
+            76
+          ],
+          "emissive_file": null
+        },
+        "head_back": {
+          "hd_file": "bed_luxury/head_back.png",
+          "hd_size": [
+            318,
+            301
+          ],
+          "pixel_file": "bed_luxury/head_back_px.png",
+          "pixel_size": [
+            80,
+            76
+          ],
+          "emissive_file": null
+        },
+        "blanket": {
+          "hd_file": "bed_luxury/blanket.png",
+          "hd_size": [
+            288,
+            230
+          ],
+          "pixel_file": "bed_luxury/blanket_px.png",
+          "pixel_size": [
+            80,
+            64
+          ],
+          "emissive_file": null
+        }
+      }
+    },
+    {
+      "id": "bed_japanese",
+      "name": "Japanese",
+      "glow_type": null,
+      "recovery_multiplier": 1.1,
+      "faces": {
+        "top": {
+          "hd_file": "bed_japanese/top.png",
+          "hd_size": [
+            284,
+            334
+          ],
+          "pixel_file": "bed_japanese/top_px.png",
+          "pixel_size": [
+            82,
+            96
+          ],
+          "emissive_file": null
+        },
+        "front": {
+          "hd_file": "bed_japanese/front.png",
+          "hd_size": [
+            284,
+            88
+          ],
+          "pixel_file": "bed_japanese/front_px.png",
+          "pixel_size": [
+            80,
+            25
+          ],
+          "emissive_file": null
+        },
+        "side": {
+          "hd_file": "bed_japanese/side.png",
+          "hd_size": [
+            364,
+            90
+          ],
+          "pixel_file": "bed_japanese/side_px.png",
+          "pixel_size": [
+            96,
+            24
+          ],
+          "emissive_file": null
+        },
+        "head_front": {
+          "hd_file": "bed_japanese/head_front.png",
+          "hd_size": [
+            266,
+            169
+          ],
+          "pixel_file": "bed_japanese/head_front_px.png",
+          "pixel_size": [
+            80,
+            51
+          ],
+          "emissive_file": null
+        },
+        "head_back": {
+          "hd_file": "bed_japanese/head_back.png",
+          "hd_size": [
+            266,
+            170
+          ],
+          "pixel_file": "bed_japanese/head_back_px.png",
+          "pixel_size": [
+            80,
+            51
+          ],
+          "emissive_file": null
+        },
+        "blanket": {
+          "hd_file": "bed_japanese/blanket.png",
+          "hd_size": [
+            203,
+            204
+          ],
+          "pixel_file": "bed_japanese/blanket_px.png",
+          "pixel_size": [
+            80,
+            80
+          ],
+          "emissive_file": null
+        }
+      }
+    },
+    {
+      "id": "bed_indonesian",
+      "name": "Indonesian",
+      "glow_type": null,
+      "recovery_multiplier": 1.25,
+      "faces": {
+        "top": {
+          "hd_file": "bed_indonesian/top.png",
+          "hd_size": [
+            258,
+            348
+          ],
+          "pixel_file": "bed_indonesian/top_px.png",
+          "pixel_size": [
+            71,
+            96
+          ],
+          "emissive_file": null
+        },
+        "front": {
+          "hd_file": "bed_indonesian/front.png",
+          "hd_size": [
+            295,
+            144
+          ],
+          "pixel_file": "bed_indonesian/front_px.png",
+          "pixel_size": [
+            80,
+            39
+          ],
+          "emissive_file": null
+        },
+        "side": {
+          "hd_file": "bed_indonesian/side.png",
+          "hd_size": [
+            333,
+            222
+          ],
+          "pixel_file": "bed_indonesian/side_px.png",
+          "pixel_size": [
+            96,
+            64
+          ],
+          "emissive_file": null
+        },
+        "head_front": {
+          "hd_file": "bed_indonesian/head_front.png",
+          "hd_size": [
+            296,
+            287
+          ],
+          "pixel_file": "bed_indonesian/head_front_px.png",
+          "pixel_size": [
+            80,
+            78
+          ],
+          "emissive_file": null
+        },
+        "head_back": {
+          "hd_file": "bed_indonesian/head_back.png",
+          "hd_size": [
+            296,
+            287
+          ],
+          "pixel_file": "bed_indonesian/head_back_px.png",
+          "pixel_size": [
+            80,
+            78
+          ],
+          "emissive_file": null
+        },
+        "blanket": {
+          "hd_file": "bed_indonesian/blanket.png",
+          "hd_size": [
+            250,
+            196
+          ],
+          "pixel_file": "bed_indonesian/blanket_px.png",
+          "pixel_size": [
+            80,
+            63
+          ],
+          "emissive_file": null
+        }
+      }
+    },
+    {
+      "id": "bed_futuristic",
+      "name": "Futuristic",
+      "glow_type": "cyan",
+      "recovery_multiplier": 1.5,
+      "faces": {
+        "top": {
+          "hd_file": "bed_futuristic/top.png",
+          "hd_size": [
+            252,
+            362
+          ],
+          "pixel_file": "bed_futuristic/top_px.png",
+          "pixel_size": [
+            67,
+            96
+          ],
+          "emissive_file": "bed_futuristic/top_emissive.png"
+        },
+        "front": {
+          "hd_file": "bed_futuristic/front.png",
+          "hd_size": [
+            265,
+            95
+          ],
+          "pixel_file": "bed_futuristic/front_px.png",
+          "pixel_size": [
+            80,
+            29
+          ],
+          "emissive_file": "bed_futuristic/front_emissive.png"
+        },
+        "side": {
+          "hd_file": "bed_futuristic/side.png",
+          "hd_size": [
+            361,
+            102
+          ],
+          "pixel_file": "bed_futuristic/side_px.png",
+          "pixel_size": [
+            96,
+            27
+          ],
+          "emissive_file": "bed_futuristic/side_emissive.png"
+        },
+        "head_front": {
+          "hd_file": "bed_futuristic/head_front.png",
+          "hd_size": [
+            314,
+            128
+          ],
+          "pixel_file": "bed_futuristic/head_front_px.png",
+          "pixel_size": [
+            80,
+            33
+          ],
+          "emissive_file": "bed_futuristic/head_front_emissive.png"
+        },
+        "head_back": {
+          "hd_file": "bed_futuristic/head_back.png",
+          "hd_size": [
+            314,
+            127
+          ],
+          "pixel_file": "bed_futuristic/head_back_px.png",
+          "pixel_size": [
+            80,
+            32
+          ],
+          "emissive_file": "bed_futuristic/head_back_emissive.png"
+        },
+        "blanket": {
+          "hd_file": "bed_futuristic/blanket.png",
+          "hd_size": [
+            207,
+            312
+          ],
+          "pixel_file": "bed_futuristic/blanket_px.png",
+          "pixel_size": [
+            53,
+            80
+          ],
+          "emissive_file": null
+        }
+      }
+    },
+    {
+      "id": "bed_unique",
+      "name": "Unique Cradle",
+      "glow_type": null,
+      "recovery_multiplier": 1.35,
+      "faces": {
+        "top": {
+          "hd_file": "bed_unique/top.png",
+          "hd_size": [
+            304,
+            360
+          ],
+          "pixel_file": "bed_unique/top_px.png",
+          "pixel_size": [
+            81,
+            96
+          ],
+          "emissive_file": null
+        },
+        "front": {
+          "hd_file": "bed_unique/front.png",
+          "hd_size": [
+            324,
+            211
+          ],
+          "pixel_file": "bed_unique/front_px.png",
+          "pixel_size": [
+            80,
+            52
+          ],
+          "emissive_file": null
+        },
+        "side": {
+          "hd_file": "bed_unique/side.png",
+          "hd_size": [
+            376,
+            251
+          ],
+          "pixel_file": "bed_unique/side_px.png",
+          "pixel_size": [
+            96,
+            64
+          ],
+          "emissive_file": null
+        },
+        "head_front": {
+          "hd_file": "bed_unique/head_front.png",
+          "hd_size": [
+            332,
+            312
+          ],
+          "pixel_file": "bed_unique/head_front_px.png",
+          "pixel_size": [
+            80,
+            75
+          ],
+          "emissive_file": null
+        },
+        "head_back": {
+          "hd_file": "bed_unique/head_back.png",
+          "hd_size": [
+            332,
+            312
+          ],
+          "pixel_file": "bed_unique/head_back_px.png",
+          "pixel_size": [
+            80,
+            75
+          ],
+          "emissive_file": null
+        },
+        "blanket": {
+          "hd_file": "bed_unique/blanket.png",
+          "hd_size": [
+            260,
+            187
+          ],
+          "pixel_file": "bed_unique/blanket_px.png",
+          "pixel_size": [
+            80,
+            58
+          ],
+          "emissive_file": null
+        }
+      }
+    },
+    {
+      "id": "bed_alien",
+      "name": "Alien Xenotech",
+      "glow_type": "teal",
+      "recovery_multiplier": 1.6,
+      "faces": {
+        "top": {
+          "hd_file": "bed_alien/top.png",
+          "hd_size": [
+            256,
+            362
+          ],
+          "pixel_file": "bed_alien/top_px.png",
+          "pixel_size": [
+            68,
+            96
+          ],
+          "emissive_file": "bed_alien/top_emissive.png"
+        },
+        "front": {
+          "hd_file": "bed_alien/front.png",
+          "hd_size": [
+            279,
+            202
+          ],
+          "pixel_file": "bed_alien/front_px.png",
+          "pixel_size": [
+            80,
+            58
+          ],
+          "emissive_file": "bed_alien/front_emissive.png"
+        },
+        "side": {
+          "hd_file": "bed_alien/side.png",
+          "hd_size": [
+            364,
+            201
+          ],
+          "pixel_file": "bed_alien/side_px.png",
+          "pixel_size": [
+            96,
+            53
+          ],
+          "emissive_file": "bed_alien/side_emissive.png"
+        },
+        "head_front": {
+          "hd_file": "bed_alien/head_front.png",
+          "hd_size": [
+            336,
+            345
+          ],
+          "pixel_file": "bed_alien/head_front_px.png",
+          "pixel_size": [
+            78,
+            80
+          ],
+          "emissive_file": "bed_alien/head_front_emissive.png"
+        },
+        "head_back": {
+          "hd_file": "bed_alien/head_back.png",
+          "hd_size": [
+            337,
+            346
+          ],
+          "pixel_file": "bed_alien/head_back_px.png",
+          "pixel_size": [
+            78,
+            80
+          ],
+          "emissive_file": null
+        },
+        "blanket": {
+          "hd_file": "bed_alien/blanket.png",
+          "hd_size": [
+            221,
+            290
+          ],
+          "pixel_file": "bed_alien/blanket_px.png",
+          "pixel_size": [
+            61,
+            80
+          ],
+          "emissive_file": null
+        }
+      }
+    }
+  ]
+}
