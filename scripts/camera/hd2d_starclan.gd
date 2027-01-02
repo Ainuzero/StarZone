@@ -10,11 +10,11 @@ extends RefCounted
 ## Semua aset diambil dari DIR. Nama node Body/Head/Tail/Wings/Nozzles dipertahankan.
 
 const U := 32.0
-const CX := 1345.5
-const CY := 552.0
+const CX := 1240.0  ## pusat footprint interior (x 218..2262)
+const CY := 552.0  ## pusat footprint interior (y 170..934)
 const OX := 0.35
-const SX := 148.0
-const SZ := 148.0
+const SX := 155.0  ## 2044 px / 13.2 satuan panjang
+const SZ := 139.0  ## 764 px / 5.5 satuan lebar badan
 const YK := 3.05
 const Y_LIFT := 0.05
 const DIR := "res://assets/art/ships/apollo_starclan_exterior/parts"
@@ -75,8 +75,11 @@ static func _ring(x: float, y0: float, y1: float, z: float, by: float, bz: float
 ## Sisi datar-bevel pada prisma. Indeks sisi: 0 atas, 2 kanan, 4 bawah, 6 kiri.
 const _SIDE_KEYS := ["top", "bev", "stbd", "bev", "bot", "bev", "port", "bev"]
 
-static func _quad_face(a: Vector3, b: Vector3, c: Vector3, d: Vector3, mat: Material) -> Dictionary:
-	return {"p": [a, b, c, d], "uv": [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)], "k": mat}
+static func _quad_face(a: Vector3, b: Vector3, c: Vector3, d: Vector3, mat: Material, mirror := false) -> Dictionary:
+	var uv: Array = [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]
+	if mirror:
+		uv = [Vector2(1, 0), Vector2(0, 0), Vector2(0, 1), Vector2(1, 1)]
+	return {"p": [a, b, c, d], "uv": uv, "k": mat}
 
 ## Penutup planar: UV diproyeksikan dari posisi titik pada bidang cincin.
 static func _cap_face(ring: Array, mat: Material) -> Dictionary:
@@ -346,11 +349,12 @@ static func build(root: Node3D) -> Node3D:
 		var mat_wt := _mat_tex("wing_%s_top" % tag, 0.40)
 		var mat_wb := _mat_tex("wing_%s_bottom" % tag, 0.40)
 		var mat_we := _mat_tex("wing_edge", 0.40)
-		sf.append(_quad_face(top_pts[0], top_pts[1], top_pts[2], top_pts[3], mat_wt))
-		sf.append(_quad_face(bot_pts[3], bot_pts[2], bot_pts[1], bot_pts[0], mat_wb))
+		var mir: bool = side < 0.0
+		sf.append(_quad_face(top_pts[0], top_pts[1], top_pts[2], top_pts[3], mat_wt, mir))
+		sf.append(_quad_face(bot_pts[3], bot_pts[2], bot_pts[1], bot_pts[0], mat_wb, mir))
 		for i in 4:
 			var ni: int = (i + 1) % 4
-			sf.append(_quad_face(top_pts[i], top_pts[ni], bot_pts[ni], bot_pts[i], mat_we))
+			sf.append(_quad_face(top_pts[i], top_pts[ni], bot_pts[ni], bot_pts[i], mat_we, mir))
 		_poly_mesh(wings, "wing_%s" % tag, sf, Vector3((w_x0 + w_x1) * 0.5, (w_yt + w_yb) * 0.5, (z_in + z_out) * 0.5))
 
 	# 6. PELAT BELAKANG — di belakang 3 nosel, menempel pada tail_back

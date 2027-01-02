@@ -71,3 +71,11 @@ APK uji: https://github.com/Ainuzero/StarZone/releases/download/latest/StarZone-
 - Sambungan buntut memakai `hull_patch_panel`.
 - Paket v4 `.patch` dibuat untuk commit 603c4b9 dan tidak bisa diterapkan ke main; aset-asetnya saja yang dipakai.
 - Sayap belum diubah di putaran ini. Preview: `docs/preview_moncong_v4.png`.
+
+## Sinkron interior-eksterior dan sayap (v1.14)
+- Pemetaan kulit StarClan kini mengikuti footprint interior dari `assets/ship/parts/parts.json` (x 218..2262, y 170..934):
+  CX=1240, CY=552, SX=155, SZ=139. Sebelumnya pusat bergeser sekitar 105 px dan panjang lebih pendek.
+- Sayap kiri (port): UV dicerminkan agar arah garis sama dengan sayap kanan (`_quad_face(..., mirror)`).
+- Aset tidak terpakai dihapus dari `parts/`: body_right, head_front, head_right, tail_right, thruster_side, weapon_side.
+  `wing_*` dan `engine_glow` tetap (dipakai lewat nama dinamis).
+- Preview: `docs/preview_sinkron_v1.png`. Belum diuji di HP; glitch saat transisi zoom dan masuk-keluar belum dicek ulang.
