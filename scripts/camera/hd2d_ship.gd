@@ -53,7 +53,7 @@ var _legacy_hull: Node3D
 var _skirt: Node3D
 var _stars: Node3D
 const ROOF_Y := 2.05
-const FACETED_ROOF := 1.62  ## sedikit di atas puncak atap StarClan (2.38 * 0.62 + 0.14 = 1.6156)
+const FACETED_ROOF := 11.15  ## puncak atap StarClan (2.38 * 4.625 + 0.05 = 11.0575)
 var _clip_frame := 0
 var _clip_dirty := false
 var _exterior: Array = []  ## node selalu tampil (selain isi interior)

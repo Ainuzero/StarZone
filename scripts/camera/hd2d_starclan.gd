@@ -12,10 +12,10 @@ const U := 32.0
 const CX := 1345.5    ## pusat denah (x)
 const CY := 552.0     ## pusat denah (z)
 const OX := 0.35      ## pusat lokal x (buntut -6.25 .. kepala 6.95)
-const SX := 178.0     ## piksel denah per satuan x
-const SZ := 138.0     ## piksel denah per satuan z
-const YK := 0.62      ## tinggi dunia per satuan y
-const Y_LIFT := 0.14  ## angkat sedikit agar bebas z-fighting terhadap bidang dasar
+const SX := 148.0     ## piksel denah per satuan x (seragam dengan SZ)
+const SZ := 148.0     ## piksel denah per satuan z (kx = kz = 4.625)
+const YK := 4.625     ## skala tinggi seragam 1:1 (SX / U = 4.625) — hilangkan gepeng
+const Y_LIFT := 0.05  ## angkat tipis agar bebas z-fighting terhadap bidang dasar
 const DIR := "res://assets/art/ships/apollo_starclan_exterior/parts"
 
 const COL_METAL_DARK := Color(0.24, 0.28, 0.34)
@@ -39,7 +39,7 @@ static func _mat_tex(tex_name: String, cut := 0.45, priority := 4) -> StandardMa
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 	m.alpha_scissor_threshold = cut
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.render_priority = priority
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	return m
 
 
@@ -48,7 +48,6 @@ static func _mat_col(color: Color, priority := 3) -> StandardMaterial3D:
 	m.albedo_color = color
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.render_priority = priority
 	return m
 
 
@@ -106,8 +105,8 @@ static func _group(root: Node3D, node_name: String) -> Node3D:
 static func _add_apollo_nozzle(parent: Node3D, idx: int, tz: float) -> void:
 	var holder := _group(parent, "nozzle_%d" % idx)
 	holder.position = _w(Vector3(-6.26, 1.15, tz))
-	# Sesuaikan tinggi Y agar pas di dalam tinggi tail_back (~1.15 satuan dunia)
-	holder.scale = Vector3(1.0, 0.33, 1.0)
+	# Skala 1:1 karena YK sudah seragam dengan SX/SZ (tail_back tinggi 8.60 satuan dunia)
+	holder.scale = Vector3.ONE
 	var mat_bell := _mat_col(COL_METAL_DARK, 3)
 	var mat_rim := _mat_col(COL_METAL_MID, 3)
 	var mat_inner := _mat_col(COL_NOZZLE_INNER, 4)
@@ -118,7 +117,7 @@ static func _add_apollo_nozzle(parent: Node3D, idx: int, tz: float) -> void:
 	mount.top_radius = 0.28 * 3.8
 	mount.bottom_radius = 0.31 * 3.8
 	mount.height = 1.65
-	mount.radial_segments = 12
+	mount.radial_segments = 10
 	var m_mi := MeshInstance3D.new()
 	m_mi.mesh = mount
 	m_mi.material_override = mat_rim
@@ -131,7 +130,7 @@ static func _add_apollo_nozzle(parent: Node3D, idx: int, tz: float) -> void:
 	ring.top_radius = 0.32 * 3.8
 	ring.bottom_radius = 0.32 * 3.8
 	ring.height = 0.38
-	ring.radial_segments = 12
+	ring.radial_segments = 10
 	var r_mi := MeshInstance3D.new()
 	r_mi.mesh = ring
 	r_mi.material_override = mat_copper
@@ -144,7 +143,7 @@ static func _add_apollo_nozzle(parent: Node3D, idx: int, tz: float) -> void:
 	bell.top_radius = 0.26 * 3.8
 	bell.bottom_radius = 0.44 * 3.8
 	bell.height = 3.1
-	bell.radial_segments = 14
+	bell.radial_segments = 10
 	var b_mi := MeshInstance3D.new()
 	b_mi.mesh = bell
 	b_mi.material_override = mat_bell
@@ -157,7 +156,7 @@ static func _add_apollo_nozzle(parent: Node3D, idx: int, tz: float) -> void:
 	lip.top_radius = 0.45 * 3.8
 	lip.bottom_radius = 0.45 * 3.8
 	lip.height = 0.32
-	lip.radial_segments = 14
+	lip.radial_segments = 10
 	var l_mi := MeshInstance3D.new()
 	l_mi.mesh = lip
 	l_mi.material_override = mat_rim
@@ -170,7 +169,7 @@ static func _add_apollo_nozzle(parent: Node3D, idx: int, tz: float) -> void:
 	core.top_radius = 0.35 * 3.8
 	core.bottom_radius = 0.35 * 3.8
 	core.height = 0.14
-	core.radial_segments = 12
+	core.radial_segments = 10
 	var c_mi := MeshInstance3D.new()
 	c_mi.mesh = core
 	c_mi.material_override = mat_inner
@@ -178,13 +177,13 @@ static func _add_apollo_nozzle(parent: Node3D, idx: int, tz: float) -> void:
 	c_mi.position = Vector3(-4.62, 0, 0)
 	holder.add_child(c_mi)
 
-	# Pendaran biru lembut di mulut nosel
+	# Pendaran biru lembut di mulut nosel (tegak keluar -X + silang horizontal)
 	var glow := MeshInstance3D.new()
 	var qm := QuadMesh.new()
 	qm.size = Vector2(2.6, 2.6)
 	glow.mesh = qm
 	glow.position = Vector3(-5.0, 0, 0)
-	glow.rotation_degrees = Vector3(-90, 0, 0)
+	glow.rotation_degrees = Vector3(0, 90, 0)
 	var gm := StandardMaterial3D.new()
 	var glow_path := "%s/engine_glow.png" % DIR
 	if ResourceLoader.exists(glow_path):
@@ -194,9 +193,14 @@ static func _add_apollo_nozzle(parent: Node3D, idx: int, tz: float) -> void:
 	gm.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	gm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	gm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
-	gm.render_priority = 6
 	glow.material_override = gm
 	holder.add_child(glow)
+	var glow_h := MeshInstance3D.new()
+	glow_h.mesh = qm
+	glow_h.position = Vector3(-5.0, 0, 0)
+	glow_h.rotation_degrees = Vector3(-90, 0, 0)
+	glow_h.material_override = gm
+	holder.add_child(glow_h)
 
 
 ## Bangun seluruh kulit luar Apollo. Mengembalikan Node3D induk; visibility diatur pemanggil.
@@ -238,8 +242,8 @@ static func build(root: Node3D) -> Node3D:
 	# - wing_stbd_top: pangkal lebar di v=0 (atas), ujung runcing di v=1 (bawah)
 	# - wing_port_top: ujung runcing di v=0 (atas), pangkal lebar di v=1 (bawah)
 	var wings := _group(shell, "Wings")
-	var w_yt := 1.10; var w_yb := 0.90; var w_x0 := -4.05; var w_x1 := 0.05
-	var zr := 2.72; var zt_tip := 5.18
+	var w_yt := 1.24; var w_yb := 0.92; var w_x0 := -4.05; var w_x1 := 0.05
+	var zr := 2.68; var zt_tip := 5.18
 	# Starboard (+Z, sisi bawah layar)
 	_quad_tex(wings, "wing_stbd_top", "wing_stbd_top",
 		Vector3(w_x0, w_yt, zr), Vector3(w_x1, w_yt, zr),
