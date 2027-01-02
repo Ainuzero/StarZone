@@ -97,7 +97,7 @@ func _process(_delta: float) -> void:
 	var t := Time.get_ticks_msec() * 0.001
 	for i in _clouds.size():
 		var s := _clouds[i]
-		var span := view / s.scale.x + Vector2(64, 64)
+		var span := view * 3.5 / s.scale.x + Vector2(64, 64)  # lebih lebar dari layar: kamera HD melihat lebih luas
 		s.position = camera.global_position
 		s.region_rect = Rect2(camera.global_position / s.scale.x - span * 0.5 + Vector2(t * (7.0 + 5.0 * i), 170.0 * i), span)
 		s.modulate.a = smoothstep(0.55 - 0.2 * i, 0.2 - 0.05 * i, z) * (0.75 - 0.25 * i)

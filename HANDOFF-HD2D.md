@@ -25,4 +25,6 @@ Badan kapal, kanopi moncong, dan nozzle 3D di hd2d_body.gd. Cek bentuk, posisi, 
 hd2d_ship3d.gd: ranjang/meja direbahkan, dinding dan pintu 3D, tombol berlabel HD v7.
 
 ## Zoom planet (belum diuji)
-HD otomatis pindah ke 2D saat zoom jauh (ambang 1.6 di hd2d_cine.gd).
+Diperbaiki 2 Jan: HD tidak lagi pindah ke 2D saat zoom jauh. Bidang tanah, kabut, dan jarak kamera membesar mengikuti
+zoom (PULL_MAX di hd2d_view.gd). Interior kapal juga tetap HD; lambung luar ditampilkan di 3D. Editor kapal tetap 2D.
+Belum diuji di HP, terutama performa saat jauh.

@@ -5,6 +5,7 @@ const PITCH := 32.0
 const DIST := 21.0
 const EDGE := 11.2      ## ubin di utara pemain tempat tanah berakhir dan langit mulai
 const GROUND_PX := 2048
+const PULL_MAX := 14.0   ## kamera ikut menjauh sampai bola planet menutup layar
 const ART := "res://assets/env/rumah/%s.png"
 const STYLE := {"cottage": ["batu", "plester", "genteng_merah"], "cottage_wood": ["kayu", "kayu", "jerami"],
 	"town": ["batu", "batu", "genteng_batu"], "town_red": ["batu", "plester", "genteng_merah"], "merchant": ["batu", "kayu", "genteng_merah"]}
@@ -356,7 +357,7 @@ func _process(delta: float) -> void:
 	if _view.size != size:
 		_view.size = size
 	var zoom: float = surface.player.camera.zoom.x
-	var pull: float = clampf(ZoomCamera.NORMAL / zoom, 0.6, 4.0)
+	var pull: float = clampf(ZoomCamera.NORMAL / zoom, 0.6, PULL_MAX)
 	var c: Vector2 = surface.player.global_position
 	var p: Vector2 = c / U
 	var span: float = 1440.0 * maxf(1.0, pull)

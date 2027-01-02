@@ -62,6 +62,7 @@ void fragment() {
 
 var _rocket := Node3D.new()
 var _rocket_of := 0
+var _env: Environment
 
 func _shader(code: String, mat: ShaderMaterial) -> void:
 	var used: String = code
@@ -82,6 +83,7 @@ func _build_env() -> void:
 	for child: Node in _root.get_children():
 		if child is WorldEnvironment:
 			var env: Environment = (child as WorldEnvironment).environment
+			_env = env
 			env.background_mode = Environment.BG_COLOR
 			env.background_color = Color(0.36, 0.34, 0.24)
 			env.fog_light_color = Color(0.62, 0.50, 0.42)
@@ -89,22 +91,20 @@ func _build_env() -> void:
 			env.fog_depth_end = 80.0
 
 func _process(delta: float) -> void:
-	if on and surface.player != null:
-		var far: bool = surface.player.camera.zoom.x < ZoomCamera.NORMAL / 1.6
-		if _screen.visible == far:
-			_apply(not far)
-			on = true
-		if far:
-			return
 	super(delta)
 	if not on or surface.player == null:
 		return
 	var c: Vector2 = surface.player.global_position
-	var centre: Vector2 = c + Vector2(0, -260)
-	var k: float = GROUND_PX / SPAN
+	# Saat dijauhkan, tanah dan kabut ikut membesar supaya tetap HD.
+	var pull: float = clampf(ZoomCamera.NORMAL / surface.player.camera.zoom.x, 1.0, PULL_MAX)
+	var span: float = SPAN * (1.0 if pull <= 1.0 else pull * 1.15)
+	var centre: Vector2 = c + Vector2(0, -260 * pull)
+	var k: float = GROUND_PX / span
+	_env.fog_depth_begin = 32.0 * pull
+	_env.fog_depth_end = 80.0 * pull
 	_ground.canvas_transform = Transform2D(0.0, Vector2(k, k), 0.0, Vector2(GROUND_PX, GROUND_PX) * 0.5 - centre * k)
 	_plane.position = Vector3(centre.x / U, 0, centre.y / U)
-	(_plane.mesh as PlaneMesh).size = Vector2(SPAN, SPAN) / U
+	(_plane.mesh as PlaneMesh).size = Vector2(span, span) / U
 	_sync_rocket()
 
 ## Pod dirakit ulang di viewport sendiri, diputar 90 derajat: moncong ke atas.

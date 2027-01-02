@@ -16,6 +16,7 @@ const HullBody := preload("res://scripts/camera/hd2d_body.gd")
 
 var _walls := {}
 var _active := false
+var _shell: Sprite3D   ## lambung luar, tampil saat dijauhkan
 
 func _shader(code: String, mat: ShaderMaterial) -> void:
 	var used: String = code
@@ -62,7 +63,7 @@ func _process(_delta: float) -> void:
 	# Editor kapal dan tampilan lambung luar tetap memakai 2D.
 	var hud: Variant = ship.get_parent().get("hud")
 	var editing: bool = hud != null and not hud.visible
-	var want: bool = on and not editing and ship._hull.modulate.a < 0.05
+	var want: bool = on and not editing
 	if want != _active:
 		_switch(want)
 	if not want:
@@ -78,10 +79,11 @@ func _process(_delta: float) -> void:
 		(_plane.mesh as PlaneMesh).size = PLAN / U
 	var camera: Camera2D = player.camera
 	var centre: Vector2 = player.global_position / U
-	var distance: float = DIST * clampf(ZoomCamera.NORMAL / camera.zoom.x, 0.6, 4.0)
+	var distance: float = DIST * clampf(ZoomCamera.NORMAL / camera.zoom.x, 0.6, PULL_MAX)
 	var a: float = deg_to_rad(PITCH)
 	_cam.position = Vector3(centre.x, 0.8, centre.y - 2.0) + Vector3(0, sin(a), cos(a)) * distance
 	_post.set_shader_parameter("inside", 0.0)
+	_sync_shell(ship._hull)
 	var tint := Color(0.92, 0.93, 1.0)
 	var seen := {}
 	var walls_seen := {}
@@ -106,6 +108,21 @@ func _process(_delta: float) -> void:
 		if not walls_seen.has(id):
 			_walls[id].queue_free()
 			_walls.erase(id)
+
+## Lambung luar direbahkan di atas ruangan dan memudar masuk seperti versi 2D.
+func _sync_shell(hull: Sprite2D) -> void:
+	hull.visibility_layer = 2
+	if _shell == null:
+		_shell = _sprite(hull.texture)
+		_shell.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+		_shell.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+		_shell.rotation_degrees.x = -90
+		_shell.render_priority = 10
+		_root.add_child(_shell)
+	_shell.visible = hull.modulate.a > 0.01
+	_shell.modulate.a = hull.modulate.a
+	_shell.pixel_size = hull.scale.x / U
+	_shell.position = Vector3(hull.position.x / U, 2.0, hull.position.y / U)
 
 ## Dinding: gambar denah ditumpuk ke atas sehingga punya tinggi.
 func _raise_wall(wall: Sprite2D, seen: Dictionary) -> void:
