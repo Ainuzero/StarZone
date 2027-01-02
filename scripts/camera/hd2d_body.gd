@@ -14,6 +14,21 @@ static func bar(view: Node, root: Node3D, a: Vector3, b: Vector3, thick: float, 
     var m: MeshInstance3D = view._box(root, Vector3(thick, thick, a.distance_to(b)), (a + b) * 0.5, color)
     m.look_at_from_position(m.position, b, Vector3.UP)
 
+## Dinding tegak di sekeliling lambung dari lantai sampai atap (y 2.0). Menutup celah
+## yang membuat interior terlihat dari samping. Dibuat sebagai holder sendiri agar
+## hanya tampil saat kapal dijauhkan (di luar).
+static func skirt(view: Node, root: Node3D) -> Node3D:
+    var holder := Node3D.new()
+    holder.name = "Skirt"
+    root.add_child(holder)
+    for i: int in HULL.size():
+        var a: Vector2 = HULL[i]
+        var b: Vector2 = HULL[(i + 1) % HULL.size()]
+        var light: float = 0.6 + 0.2 * maxf(0.0, (b - a).normalized().orthogonal().y * -1.0)
+        view._face(holder, null, [at(a, 0.0), at(b, 0.0), at(b, 2.0), at(a, 2.0)], Color(light * 0.9, light * 0.94, light))
+        view._face(holder, null, [at(a, 0.0), at(b, 0.0), at(b, 0.35), at(a, 0.35)], Color(0.85, 0.45, 0.2))
+    return holder
+
 static func build(view: Node, root: Node3D) -> void:
     for i: int in HULL.size():
         var a: Vector2 = HULL[i]

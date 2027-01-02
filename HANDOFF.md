@@ -14,6 +14,13 @@ APK uji: https://github.com/Ainuzero/StarZone/releases/download/latest/StarZone-
 - Preview: `docs/preview_kulit_faceted.png`.
 - Editor kapal juga HD-2D: ketuk/geser diproyeksikan lewat `screen_to_plan` di `hd2d_ship.gd`.
 
+## Lambung 2D (v1.9)
+- `HullBody.skirt()` (`hd2d_body.gd`): dinding tegak dari lantai ke atap di sekeliling denah. Menutup celah yang
+  memperlihatkan interior dari samping. Tampil hanya saat kapal dijauhkan.
+- Saat di luar (alpha lambung > 0.5), semua perabot 3D di `_root` disembunyikan agar tidak menembus atap.
+  Node lambung dicatat di `_exterior` sebelum perabot dibuat.
+- Preview: `docs/preview_lambung_skirt.png`.
+
 ## Batasan kulit faceted (v1)
 - Warna polos per kelompok, belum memakai tekstur. Tinggi diskala `YK = 0.72`, perlu disetel di HP.
 - Kulit langsung hilang saat masuk (tidak memudar), karena ia memakai visibilitas, bukan alpha.

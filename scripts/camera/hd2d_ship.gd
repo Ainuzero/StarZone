@@ -19,6 +19,8 @@ const FACETED_SHELL := false
 var _walls := {}
 var _active := false
 var _faceted: Node3D
+var _skirt: Node3D
+var _exterior: Array = []  ## node lambung yang selalu tampil (dibuat sebelum perabot)
 var _shell: Sprite3D   ## lambung luar, tampil saat dijauhkan
 
 func _shader(code: String, mat: ShaderMaterial) -> void:
@@ -30,6 +32,8 @@ func _shader(code: String, mat: ShaderMaterial) -> void:
 func _build_env() -> void:
 	super()
 	HullBody.build(self, _root)
+	_skirt = HullBody.skirt(self, _root)
+	_exterior = _root.get_children()
 	for child: Node in _root.get_children():
 		if child is WorldEnvironment:
 			var env: Environment = (child as WorldEnvironment).environment
@@ -141,6 +145,14 @@ func _sync_shell(hull: Sprite2D) -> void:
 			_faceted = Faceted.build(_root)
 		_faceted.visible = hull.modulate.a > 0.01
 	_shell.visible = hull.modulate.a > 0.01 and not (_faceted != null and _faceted.visible)
+	# Di luar: atap dan dinding penutup tampil, perabot 3D disembunyikan agar tidak menembus atap.
+	var outside: bool = hull.modulate.a > 0.5
+	_skirt.visible = outside
+	for child: Node in _root.get_children():
+		if child == _shell or child == _skirt or child == _faceted or child in _exterior:
+			continue
+		if child is Node3D:
+			(child as Node3D).visible = not outside
 	_shell.modulate.a = hull.modulate.a
 	_shell.pixel_size = hull.scale.x / U
 	_shell.position = Vector3(hull.position.x / U, 2.0, hull.position.y / U)
