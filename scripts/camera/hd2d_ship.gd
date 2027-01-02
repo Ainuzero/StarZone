@@ -1,5 +1,12 @@
 extends "res://scripts/camera/hd2d_cine.gd"
-## HD-2D untuk interior pesawat. `surface` = proxy; `surface.world` = node ShipInterior.
+## HD-2D untuk interior & eksterior pesawat Apollo 01.
+## Perbaikan utama:
+## 1) Saat zoom-out ke eksterior (outside == true), _plane (lantai 2D + isi ruangan) ikut
+##    disembunyikan penuh sehingga perabot/lantai tidak lagi menembus atap pesawat.
+## 2) HullBody lama (balok putih-oranye, kaca biru, 3 silinder besar) dibungkus dalam _legacy_hull
+##    dan disembunyikan saat FACETED_SHELL == true sehingga tidak lagi bertumpuk di bawah kulit StarClan.
+## 3) Post-processing shader khusus luar angkasa (SHIP_CINE) agar lambung putih-abu retro-NASA
+##    tetap tajam & netral tanpa overexposure kuning-oranye dari shader planet.
 
 const FLAT := """
 shader_type spatial;
@@ -11,6 +18,29 @@ void fragment() {
 	ALBEDO = c.rgb;
 }
 """
+
+const SHIP_CINE := """
+shader_type canvas_item;
+uniform vec4 room;
+uniform float inside;
+void fragment() {
+	vec2 unit = TEXTURE_PIXEL_SIZE / (TEXTURE_PIXEL_SIZE.y * 720.0);
+	vec3 base = texture(TEXTURE, UV).rgb;
+	vec3 around = (texture(TEXTURE, UV + vec2(unit.x, 0.0)).rgb + texture(TEXTURE, UV - vec2(unit.x, 0.0)).rgb
+		+ texture(TEXTURE, UV + vec2(0.0, unit.y)).rgb + texture(TEXTURE, UV - vec2(0.0, unit.y)).rgb) * 0.25;
+	// Sedikit penajaman agar garis panel pixel tetap garing
+	vec3 c = base + (base - around) * 0.35;
+	// Tint netral-dingin sangat ringan supaya putih retro-NASA tidak menguning
+	float l = dot(c, vec3(0.299, 0.587, 0.114));
+	c = mix(vec3(l), c, 1.04);
+	c *= mix(vec3(0.95, 0.97, 1.04), vec3(1.00, 1.00, 1.01), smoothstep(0.18, 0.85, l));
+	// Vignette ruang angkasa halus
+	float v = distance(UV * vec2(1.0, 0.92), vec2(0.5, 0.48));
+	c *= 1.0 - smoothstep(0.38, 0.88, v) * 0.38;
+	COLOR = vec4(clamp(c, 0.0, 1.0), 1.0);
+}
+"""
+
 const PLAN := Vector2(2576, 1104)
 const HullBody := preload("res://scripts/camera/hd2d_body.gd")
 const Faceted := preload("res://scripts/camera/hd2d_starclan.gd")
@@ -19,35 +49,45 @@ const FACETED_SHELL := true
 var _walls := {}
 var _active := false
 var _faceted: Node3D
+var _legacy_hull: Node3D
 var _skirt: Node3D
+var _stars: Node3D
 const ROOF_Y := 2.05
-const FACETED_ROOF := 1.52  ## atap kulit faceted (YB_TOP 2.58 * YK 0.72)
+const FACETED_ROOF := 1.62  ## sedikit di atas puncak atap StarClan (2.38 * 0.62 + 0.14 = 1.6156)
 var _clip_frame := 0
 var _clip_dirty := false
-var _exterior: Array = []  ## node lambung yang selalu tampil (dibuat sebelum perabot)
-var _shell: Sprite3D   ## lambung luar, tampil saat dijauhkan
+var _exterior: Array = []  ## node selalu tampil (selain isi interior)
+var _shell: Sprite3D   ## lambung luar 2D fallback
 
 func _shader(code: String, mat: ShaderMaterial) -> void:
 	var used: String = code
 	if code == GROUND:
 		used = FLAT
+	elif code == POST:
+		used = SHIP_CINE
 	super(used, mat)
 
 func _build_env() -> void:
 	super()
-	HullBody.build(self, _root)
+	_legacy_hull = Node3D.new()
+	_legacy_hull.name = "LegacyHull"
+	_root.add_child(_legacy_hull)
+	HullBody.build(self, _legacy_hull)
 	_skirt = HullBody.skirt(self, _root)
-	_exterior = _root.get_children()
+	_stars = Node3D.new()
+	_stars.name = "StarField"
+	_root.add_child(_stars)
 	for child: Node in _root.get_children():
 		if child is WorldEnvironment:
 			var env: Environment = (child as WorldEnvironment).environment
-			env.background_color = Color(0.03, 0.03, 0.08)
+			env.background_color = Color(0.025, 0.028, 0.065)
 			env.fog_enabled = false
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
 	for i: int in 220:
 		var at := Vector3(rng.randf_range(-30.0, 110.0), -6.0, rng.randf_range(-30.0, 60.0))
-		_box(_root, Vector3.ONE * rng.randf_range(0.05, 0.14), at, Color(0.80, 0.85, 1.0))
+		_box(_stars, Vector3.ONE * rng.randf_range(0.05, 0.14), at, Color(0.80, 0.85, 1.0))
+	_exterior = [_legacy_hull, _skirt, _stars]
 
 func _apply(value: bool) -> void:
 	on = value
@@ -133,7 +173,7 @@ func _process(_delta: float) -> void:
 			_walls[id].queue_free()
 			_walls.erase(id)
 
-## Lambung luar direbahkan di atas ruangan dan memudar masuk seperti versi 2D.
+## Lambung luar tampil saat kamera dijauhkan. Interior & lantai 2D dimatikan total agar tidak tembus.
 func _sync_shell(hull: Sprite2D) -> void:
 	hull.visibility_layer = 2
 	if _shell == null:
@@ -143,27 +183,36 @@ func _sync_shell(hull: Sprite2D) -> void:
 		_shell.rotation_degrees.x = -90
 		_shell.render_priority = 10
 		_root.add_child(_shell)
-	# Kulit faceted masih dalam uji (FACETED_SHELL = false: pakai lambung 2D yang sudah bagus).
+	var outside: bool = hull.modulate.a > 0.35
 	if FACETED_SHELL:
 		if _faceted == null:
 			_faceted = Faceted.build(_root)
-		_faceted.visible = hull.modulate.a > 0.01
+		_faceted.visible = outside
 	_shell.visible = hull.modulate.a > 0.01 and not FACETED_SHELL
 	_shell.modulate.a = hull.modulate.a
 	_shell.pixel_size = hull.scale.x / U
 	_shell.position = Vector3(hull.position.x / U, 2.0, hull.position.y / U)
-	# Di luar: atap dan dinding penutup tampil, perabot 3D disembunyikan agar tidak menembus atap.
-	var outside: bool = hull.modulate.a > 0.5
-	_skirt.visible = outside and not FACETED_SHELL
+	# Sembunyikan HullBody lama & skirt saat kulit StarClan aktif
+	if _legacy_hull != null:
+		_legacy_hull.visible = outside and not FACETED_SHELL
+	if _skirt != null:
+		_skirt.visible = outside and not FACETED_SHELL
+	# KUNCI: Sembunyikan _plane (lantai 2D + seluruh gambar interior) saat tampilan luar!
+	if _plane != null:
+		_plane.visible = not outside
+	if _interior != null:
+		_interior.visible = not outside
+	# Sembunyikan seluruh perabot/dinding/pintu/karakter 3D yang berada di _root
 	for child: Node in _root.get_children():
-		if child == _shell or child == _skirt or child == _faceted or child in _exterior:
+		if child == _shell or child == _skirt or child == _faceted or child == _legacy_hull or child == _stars:
 			continue
-		if child is Node3D and not child.has_meta("roof_hidden"):
+		if child is Camera3D or child is WorldEnvironment or child == _far:
+			continue
+		if child is Node3D:
 			(child as Node3D).visible = not outside
 	_roof_clip(outside)
 
-## Benda 3D yang puncaknya di atas atap (ROOF_Y) disembunyikan saat kapal dijauhkan.
-## Ditelusuri dari seluruh tampilan, karena perabot tertanam di banyak induk.
+## Jaring pengaman tambahan: pastikan tidak ada node interior tersisa saat outside == true.
 func _roof_clip(outside: bool) -> void:
 	if not outside and _clip_dirty == false:
 		return
@@ -178,7 +227,7 @@ func _roof_clip(outside: bool) -> void:
 		if not (n is Node3D) or n is Camera3D or n is WorldEnvironment:
 			continue
 		var node := n as Node3D
-		if node == _skirt or node == _shell or node == _faceted or _is_exterior(node):
+		if node == _skirt or node == _shell or node == _faceted or node == _legacy_hull or node == _stars or _is_exterior(node):
 			continue
 		if outside:
 			var top: float = node.global_position.y
@@ -197,7 +246,7 @@ func _roof_clip(outside: bool) -> void:
 func _is_exterior(node: Node) -> bool:
 	var n: Node = node
 	while n != null:
-		if n in _exterior or n == _skirt:
+		if n in _exterior or n == _skirt or n == _faceted or n == _legacy_hull or n == _stars:
 			return true
 		n = n.get_parent()
 	return false
