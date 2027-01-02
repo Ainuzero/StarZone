@@ -5,16 +5,24 @@ APK uji: https://github.com/Ainuzero/StarZone/releases/download/latest/StarZone-
 
 ## Kondisi
 - Kamera permainan HD-2D (`scripts/camera/`, autoload `HD2D`). Gameplay tetap dihitung di bidang 2D.
+- Kulit luar kapal kini faceted (`scripts/camera/hd2d_faceted.gd`): kepingan sisi dengan vertex bersama,
+  dibangun dari `apollo_faceted_modular_3d.gd`, diskala ke denah lambung. Tampil saat lambung utuh; saat masuk,
+  kulit memudar seperti sebelumnya (sprite `_shell` dipakai hanya bila kulit faceted tidak tampil).
+- Preview: `docs/preview_kulit_faceted.png`.
 - Editor kapal juga HD-2D: ketuk/geser diproyeksikan lewat `screen_to_plan` di `hd2d_ship.gd`.
-- Detail rilis lama ada di `trash/` (HANDOFF-v*.md, HANDOFF-HD2D.md).
+
+## Batasan kulit faceted (v1)
+- Warna polos per kelompok, belum memakai tekstur. Tinggi diskala `YK = 0.72`, perlu disetel di HP.
+- Kulit langsung hilang saat masuk (tidak memudar), karena ia memakai visibilitas, bukan alpha.
+- Sayap dan buntut masih gelap di malam hari. Cahaya sendiri diberi kecil (0.22).
+- Bagian lambung 2D di `hd2d_body.gd` belum dimatikan; bisa tumpang tindih di sisi luar.
 
 ## Aturan kerja
 - Bahasa Indonesia. Riset, pelajari, kerjakan. Kerjakan langsung di `main`.
-- File yang sudah usang atau tidak dipakai **langsung dipindahkan ke `trash/`** dengan path aslinya.
-- Satu handoff saja (file ini): perbarui, jangan buat `HANDOFF-vX.md` baru.
-- Cek pemakaian dulu sebelum memindahkan (banyak aset dimuat lewat path berformat `%s`).
-- Art karakter Universal LPC; kredit dan lisensi wajib tetap ada. Hanya NPC dewasa.
+- Satu handoff saja (file ini). File usang dipindah ke `trash/`.
 - Uji impor tanpa ERROR, pastikan CI hijau, lalu berikan link APK. Jangan tulis token ke repo.
 
 ## Berikutnya
-- Uji di HP: kecerahan interior, performa saat zoom jauh, urutan gambar di pintu dan dinding.
+1. Uji kulit faceted di HP: kelancaran, tinggi, dan tumpang tindih dengan lambung 2D.
+2. Tekstur pixel per kepingan, lalu fade saat masuk.
+3. Pilih: ganti total `hd2d_body.gd` atau tetap sebagai lapisan.

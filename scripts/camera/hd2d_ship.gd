@@ -13,9 +13,11 @@ void fragment() {
 """
 const PLAN := Vector2(2576, 1104)
 const HullBody := preload("res://scripts/camera/hd2d_body.gd")
+const Faceted := preload("res://scripts/camera/hd2d_faceted.gd")
 
 var _walls := {}
 var _active := false
+var _faceted: Node3D
 var _shell: Sprite3D   ## lambung luar, tampil saat dijauhkan
 
 func _shader(code: String, mat: ShaderMaterial) -> void:
@@ -132,7 +134,10 @@ func _sync_shell(hull: Sprite2D) -> void:
 		_shell.rotation_degrees.x = -90
 		_shell.render_priority = 10
 		_root.add_child(_shell)
-	_shell.visible = hull.modulate.a > 0.01
+	if _faceted == null:
+		_faceted = Faceted.build(_root)
+	_faceted.visible = hull.modulate.a > 0.01
+	_shell.visible = hull.modulate.a > 0.01 and not _faceted.visible
 	_shell.modulate.a = hull.modulate.a
 	_shell.pixel_size = hull.scale.x / U
 	_shell.position = Vector3(hull.position.x / U, 2.0, hull.position.y / U)
