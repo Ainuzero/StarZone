@@ -28,6 +28,11 @@ APK uji: https://github.com/Ainuzero/StarZone/releases/download/latest/StarZone-
   (`apollo01_exterior.png`) dengan UV dari koordinat denah; material tanpa bayangan agar warnanya sama
   dengan sprite 2D. Lambung 2D dan dinding penutup disembunyikan saat kulit faceted tampil.
   Atap faceted `FACETED_ROOF = 1.92`; perabot di atas atap disembunyikan. Preview: `docs/preview_kulit_faceted_v2.png`.
+- v1.11: kulit StarClan (`scripts/camera/hd2d_starclan.gd`) dari paket pemilik, tekstur di
+  `assets/art/ships/apollo_starclan_exterior/parts/`, ortografis di `assets/reference/starclan/`.
+  Koordinat lokal dari `apollo_starclan_shell_3d.gd`, dipetakan ke denah dengan SX/SZ/YK. Atap `FACETED_ROOF = 1.52`.
+  Unshaded. Preview: `docs/preview_kulit_starclan.png`.
+  `hd2d_faceted.gd` (versi lama) tidak lagi dipakai.
 - Sisi bawah sayap masih gelap dan perlu tekstur bawah sendiri; transisi zoom menengah belum dirapikan.
 
 ## Batasan kulit faceted (v1)

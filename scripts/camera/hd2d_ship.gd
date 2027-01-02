@@ -13,7 +13,7 @@ void fragment() {
 """
 const PLAN := Vector2(2576, 1104)
 const HullBody := preload("res://scripts/camera/hd2d_body.gd")
-const Faceted := preload("res://scripts/camera/hd2d_faceted.gd")
+const Faceted := preload("res://scripts/camera/hd2d_starclan.gd")
 const FACETED_SHELL := true
 
 var _walls := {}
@@ -21,7 +21,7 @@ var _active := false
 var _faceted: Node3D
 var _skirt: Node3D
 const ROOF_Y := 2.05
-const FACETED_ROOF := 1.92  ## atap kulit faceted (YB_TOP 2.58 * YK 0.72)
+const FACETED_ROOF := 1.52  ## atap kulit faceted (YB_TOP 2.58 * YK 0.72)
 var _clip_frame := 0
 var _clip_dirty := false
 var _exterior: Array = []  ## node lambung yang selalu tampil (dibuat sebelum perabot)

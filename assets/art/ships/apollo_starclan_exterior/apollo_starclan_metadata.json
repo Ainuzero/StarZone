@@ -1,0 +1,184 @@
+{
+  "ship": "Apollo",
+  "source": [
+    "1127191.jpg",
+    "1127193.jpg"
+  ],
+  "parts": {
+    "body_top": {
+      "file": "parts/body_top.png",
+      "size_px": [
+        1169,
+        797
+      ]
+    },
+    "body_bottom": {
+      "file": "parts/body_bottom.png",
+      "size_px": [
+        384,
+        295
+      ]
+    },
+    "body_left": {
+      "file": "parts/body_left.png",
+      "size_px": [
+        381,
+        233
+      ]
+    },
+    "body_right": {
+      "file": "parts/body_right.png",
+      "size_px": [
+        383,
+        235
+      ]
+    },
+    "head_top": {
+      "file": "parts/head_top.png",
+      "size_px": [
+        653,
+        601
+      ]
+    },
+    "head_bottom": {
+      "file": "parts/head_bottom.png",
+      "size_px": [
+        214,
+        223
+      ]
+    },
+    "head_left": {
+      "file": "parts/head_left.png",
+      "size_px": [
+        225,
+        188
+      ]
+    },
+    "head_right": {
+      "file": "parts/head_right.png",
+      "size_px": [
+        225,
+        189
+      ]
+    },
+    "head_front": {
+      "file": "parts/head_front.png",
+      "size_px": [
+        360,
+        281
+      ]
+    },
+    "tail_top": {
+      "file": "parts/tail_top.png",
+      "size_px": [
+        321,
+        545
+      ]
+    },
+    "tail_bottom": {
+      "file": "parts/tail_bottom.png",
+      "size_px": [
+        105,
+        203
+      ]
+    },
+    "tail_left": {
+      "file": "parts/tail_left.png",
+      "size_px": [
+        111,
+        188
+      ]
+    },
+    "tail_right": {
+      "file": "parts/tail_right.png",
+      "size_px": [
+        112,
+        190
+      ]
+    },
+    "tail_back": {
+      "file": "parts/tail_back.png",
+      "size_px": [
+        352,
+        282
+      ]
+    },
+    "wing_port_top": {
+      "file": "parts/wing_port_top.png",
+      "size_px": [
+        621,
+        307
+      ]
+    },
+    "wing_stbd_top": {
+      "file": "parts/wing_stbd_top.png",
+      "size_px": [
+        621,
+        307
+      ]
+    },
+    "wing_port_bottom": {
+      "file": "parts/wing_port_bottom.png",
+      "size_px": [
+        204,
+        114
+      ]
+    },
+    "wing_stbd_bottom": {
+      "file": "parts/wing_stbd_bottom.png",
+      "size_px": [
+        204,
+        114
+      ]
+    },
+    "thruster_side": {
+      "file": "parts/thruster_side.png",
+      "size_px": [
+        83,
+        179
+      ]
+    },
+    "thruster_back": {
+      "file": "parts/thruster_back.png",
+      "size_px": [
+        266,
+        146
+      ]
+    },
+    "weapon_side": {
+      "file": "parts/weapon_side.png",
+      "size_px": [
+        310,
+        123
+      ]
+    },
+    "wing_edge": {
+      "file": "parts/wing_edge.png",
+      "size_px": [
+        192,
+        32
+      ]
+    },
+    "body_right_aligned": {
+      "file": "parts/body_right_aligned.png",
+      "size_px": [
+        383,
+        235
+      ]
+    },
+    "head_right_aligned": {
+      "file": "parts/head_right_aligned.png",
+      "size_px": [
+        225,
+        189
+      ]
+    },
+    "tail_right_aligned": {
+      "file": "parts/tail_right_aligned.png",
+      "size_px": [
+        112,
+        190
+      ]
+    }
+  }
+}
