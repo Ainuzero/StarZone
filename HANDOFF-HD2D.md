@@ -1,16 +1,16 @@
 # Handoff: Star Zone HD-2D (branch `hd2d`)
 
 ## Status
-- v2 sudah diuji pemilik di HP: tampilan desa dan interior disukai.
-- v3 (belum diuji): latar pohon/langit dihapus, filter sinematik, pod berdiri seperti roket, perabot dirapikan (data/houses.json, sekat dihapus), benda luar disembunyikan saat di dalam rumah.
-- Gameplay tidak diubah. Tabrakan pod masih memakai tapak mendatar lama.
+- Planet: tampilan desa dan interior rumah disukai pemilik. v3 (filter sinematik, pod roket, perabot rapi) menunggu umpan balik.
+- v4 (belum diuji): interior pesawat memakai kamera HD-2D (`hd2d_ship.gd`). Editor kapal dan zoom lambung luar otomatis kembali ke 2D.
+- Gameplay tidak diubah. Tabrakan pod masih tapak mendatar.
 
 ## File
-`scripts/camera/hd2d.gd` (autoload), `hd2d_view.gd` (dasar), `hd2d_cine.gd` (revisi v3, menimpa fungsi dasar; yang dipakai).
+`scripts/camera/`: `hd2d.gd` (autoload), `hd2d_view.gd` (dasar), `hd2d_cine.gd` (planet), `hd2d_ship.gd` (kapal).
 Workflow: `.github/workflows/build-hd2d.yml`. Patch: https://github.com/Ainuzero/StarZone/compare/main...hd2d.patch
 
 ## Berikutnya
-Uji v3 di HP (tepi jauh tanah, pod, tata letak tiap lantai, tangga, kelancaran). Jalankan juga workflow utama untuk tes game sebelum merge ke main.
+Uji di HP: pesawat (dinding, pintu, urutan gambar, AKSI, editor kapal, zoom). Jalankan workflow utama (tes game) sebelum merge ke main.
 
 ## Prompt lanjutan
 Lanjutkan repo Ainuzero/StarZone branch hd2d. Baca HANDOFF-HD2D.md, HANDOFF.md, PROMPT-lanjutan.md. Riset, pelajari, kerjakan; bahasa Indonesia. Hanya ubah tampilan. Beri tipe variabel eksplisit di GDScript. Push ke hd2d, sebutkan yang belum diuji, perbarui handoff.
