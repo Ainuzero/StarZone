@@ -5,7 +5,10 @@ APK uji: https://github.com/Ainuzero/StarZone/releases/download/latest/StarZone-
 
 ## Kondisi
 - Kamera permainan HD-2D (`scripts/camera/`, autoload `HD2D`). Gameplay tetap dihitung di bidang 2D.
-- Kulit luar kapal kini faceted (`scripts/camera/hd2d_faceted.gd`): kepingan sisi dengan vertex bersama,
+- Kulit luar kapal: default kembali ke lambung 2D (`FACETED_SHELL = false` di `hd2d_ship.gd`).
+  Kulit faceted (`hd2d_faceted.gd`) masih dalam uji: bagian atas memakai gambar kulit asli, tetapi hasilnya
+  masih terlalu gelap di zoom jauh. Diaktifkan lagi hanya setelah tampilannya disetujui.
+- (Catatan lama) Kulit luar kapal kini faceted (`scripts/camera/hd2d_faceted.gd`): kepingan sisi dengan vertex bersama,
   dibangun dari `apollo_faceted_modular_3d.gd`, diskala ke denah lambung. Tampil saat lambung utuh; saat masuk,
   kulit memudar seperti sebelumnya (sprite `_shell` dipakai hanya bila kulit faceted tidak tampil).
 - Preview: `docs/preview_kulit_faceted.png`.

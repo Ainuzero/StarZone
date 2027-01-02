@@ -14,6 +14,7 @@ void fragment() {
 const PLAN := Vector2(2576, 1104)
 const HullBody := preload("res://scripts/camera/hd2d_body.gd")
 const Faceted := preload("res://scripts/camera/hd2d_faceted.gd")
+const FACETED_SHELL := false
 
 var _walls := {}
 var _active := false
@@ -134,10 +135,12 @@ func _sync_shell(hull: Sprite2D) -> void:
 		_shell.rotation_degrees.x = -90
 		_shell.render_priority = 10
 		_root.add_child(_shell)
-	if _faceted == null:
-		_faceted = Faceted.build(_root)
-	_faceted.visible = hull.modulate.a > 0.01
-	_shell.visible = hull.modulate.a > 0.01 and not _faceted.visible
+	# Kulit faceted masih dalam uji (FACETED_SHELL = false: pakai lambung 2D yang sudah bagus).
+	if FACETED_SHELL:
+		if _faceted == null:
+			_faceted = Faceted.build(_root)
+		_faceted.visible = hull.modulate.a > 0.01
+	_shell.visible = hull.modulate.a > 0.01 and not (_faceted != null and _faceted.visible)
 	_shell.modulate.a = hull.modulate.a
 	_shell.pixel_size = hull.scale.x / U
 	_shell.position = Vector3(hull.position.x / U, 2.0, hull.position.y / U)

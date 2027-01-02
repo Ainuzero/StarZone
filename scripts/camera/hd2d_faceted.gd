@@ -9,6 +9,19 @@ const CENTER_X := 0.475
 const S := 173.0     ## piksel denah per satuan lokal (panjang kapal = 2347 px)
 const YK := 0.72     ## skala tinggi (satuan dunia per satuan lokal)
 const U := 32.0
+## Gambar kulit asli (apollo01_exterior.png) dipasang di posisi dan skala sprite lambung 2D.
+const TEX_W := 2316.0
+const TEX_H := 1346.0
+const HULL_X := 1286.5
+const HULL_Y := 552.5
+const HULL_SCALE := 1.0672
+static var _tex: Texture2D
+static var _tex_mat: StandardMaterial3D
+
+static func _uv(p: Vector3) -> Vector2:
+	var px := p.x * U
+	var pz := p.z * U
+	return Vector2((px - HULL_X) / (TEX_W * HULL_SCALE) + 0.5, (pz - HULL_Y) / (TEX_H * HULL_SCALE) + 0.5)
 
 static func _p(x: float, y: float, z: float) -> Vector3:
 	return Vector3((CX + (x - CENTER_X) * S) / U, y * YK, (CY + z * S) / U)
@@ -30,8 +43,14 @@ static func _panel(parent: Node3D, node_name: String, mat: Material, a: Vector3,
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var n := (c - a).cross(b - a).normalized()
+	# Bagian atas (menghadap ke atas) dan bukan kaca memakai gambar kulit asli.
+	var textured := n.y > 0.6 and mat != _glass_mat and _tex_mat != null
+	if textured:
+		mat = _tex_mat
 	for v in [a, b, c, a, c, d]:
 		st.set_normal(n)
+		if textured:
+			st.set_uv(_uv(v))
 		st.add_vertex(v)
 	var mi := MeshInstance3D.new()
 	mi.name = node_name
@@ -40,7 +59,19 @@ static func _panel(parent: Node3D, node_name: String, mat: Material, a: Vector3,
 	parent.add_child(mi)
 
 ## Kepingan lokal: [nama, warna, [4 titik]] dengan titik (x, y, z) lokal. Kelompok memakai warna sama.
+static var _glass_mat: StandardMaterial3D
+
 static func build(root: Node3D) -> Node3D:
+	if _tex == null:
+		_tex = load("res://assets/ship/apollo01_exterior.png")
+	_tex_mat = StandardMaterial3D.new()
+	_tex_mat.albedo_texture = _tex
+	_tex_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	_tex_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_tex_mat.roughness = 0.5
+	_tex_mat.emission_enabled = true
+	_tex_mat.emission_texture = _tex
+	_tex_mat.emission_energy_multiplier = 0.12
 	var hull := Node3D.new()
 	hull.name = "FacetedHull"
 	root.add_child(hull)
@@ -57,6 +88,7 @@ static func build(root: Node3D) -> Node3D:
 	var m_body := _mat(body)
 	var m_head := _mat(head)
 	var m_glass := _mat(glass, true)
+	_glass_mat = m_glass
 	var m_dark := _mat(dark)
 	var m_accent := _mat(accent)
 	var pn := func(nm, m, a, b, c, d): _panel(hull, nm, m, _p(a[0], a[1], a[2]), _p(b[0], b[1], b[2]), _p(c[0], c[1], c[2]), _p(d[0], d[1], d[2]))
