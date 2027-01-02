@@ -14,13 +14,14 @@ void fragment() {
 const PLAN := Vector2(2576, 1104)
 const HullBody := preload("res://scripts/camera/hd2d_body.gd")
 const Faceted := preload("res://scripts/camera/hd2d_faceted.gd")
-const FACETED_SHELL := false
+const FACETED_SHELL := true
 
 var _walls := {}
 var _active := false
 var _faceted: Node3D
 var _skirt: Node3D
 const ROOF_Y := 2.05
+const FACETED_ROOF := 1.92  ## atap kulit faceted (YB_TOP 2.58 * YK 0.72)
 var _clip_frame := 0
 var _clip_dirty := false
 var _exterior: Array = []  ## node lambung yang selalu tampil (dibuat sebelum perabot)
@@ -147,13 +148,13 @@ func _sync_shell(hull: Sprite2D) -> void:
 		if _faceted == null:
 			_faceted = Faceted.build(_root)
 		_faceted.visible = hull.modulate.a > 0.01
-	_shell.visible = hull.modulate.a > 0.01 and not (_faceted != null and _faceted.visible)
+	_shell.visible = hull.modulate.a > 0.01 and not FACETED_SHELL
 	_shell.modulate.a = hull.modulate.a
 	_shell.pixel_size = hull.scale.x / U
 	_shell.position = Vector3(hull.position.x / U, 2.0, hull.position.y / U)
 	# Di luar: atap dan dinding penutup tampil, perabot 3D disembunyikan agar tidak menembus atap.
 	var outside: bool = hull.modulate.a > 0.5
-	_skirt.visible = outside
+	_skirt.visible = outside and not FACETED_SHELL
 	for child: Node in _root.get_children():
 		if child == _shell or child == _skirt or child == _faceted or child in _exterior:
 			continue
@@ -183,7 +184,10 @@ func _roof_clip(outside: bool) -> void:
 			var top: float = node.global_position.y
 			if node is MeshInstance3D and (node as MeshInstance3D).mesh != null:
 				top += (node as MeshInstance3D).get_aabb().end.y
-			if top > ROOF_Y and node.visible:
+			elif node is Sprite3D and (node as Sprite3D).texture != null:
+				top += (node as Sprite3D).texture.get_height() * (node as Sprite3D).pixel_size
+			var roof: float = FACETED_ROOF if FACETED_SHELL else ROOF_Y
+			if top > roof and node.visible:
 				node.visible = false
 				node.set_meta("roof_hidden", true)
 		elif node.has_meta("roof_hidden"):

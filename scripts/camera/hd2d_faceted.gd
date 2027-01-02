@@ -30,13 +30,7 @@ static func _mat(c: Color, glass := false) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = c
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	m.roughness = 0.55
-	m.metallic = 0.15 if not glass else 0.4
-	m.specular_mode = BaseMaterial3D.SPECULAR_SCHLICK_GGX
-	# Sedikit cahaya sendiri supaya sisi kapal tetap terbaca saat malam.
-	m.emission_enabled = true
-	m.emission = c
-	m.emission_energy_multiplier = 0.22
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	return m
 
 static func _panel(parent: Node3D, node_name: String, mat: Material, a: Vector3, b: Vector3, c: Vector3, d: Vector3) -> void:
@@ -68,10 +62,7 @@ static func build(root: Node3D) -> Node3D:
 	_tex_mat.albedo_texture = _tex
 	_tex_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	_tex_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	_tex_mat.roughness = 0.5
-	_tex_mat.emission_enabled = true
-	_tex_mat.emission_texture = _tex
-	_tex_mat.emission_energy_multiplier = 0.12
+	_tex_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	var hull := Node3D.new()
 	hull.name = "FacetedHull"
 	root.add_child(hull)

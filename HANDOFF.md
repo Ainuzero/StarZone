@@ -24,6 +24,11 @@ APK uji: https://github.com/Ainuzero/StarZone/releases/download/latest/StarZone-
   `hd2d_ship.gd`, ditelusuri dari seluruh tampilan, bukan hanya anak `_root`). Tampil lagi saat masuk.
   Dinding penutup naik ke 2.12 agar menutup tepi atap. Preview: `docs/preview_atap_bersih.png`.
 - Belum diuji di HP.
+- v1.10: kulit faceted AKTIF (`FACETED_SHELL = true`). Bagian atas kepingan memakai gambar kulit asli
+  (`apollo01_exterior.png`) dengan UV dari koordinat denah; material tanpa bayangan agar warnanya sama
+  dengan sprite 2D. Lambung 2D dan dinding penutup disembunyikan saat kulit faceted tampil.
+  Atap faceted `FACETED_ROOF = 1.92`; perabot di atas atap disembunyikan. Preview: `docs/preview_kulit_faceted_v2.png`.
+- Sisi bawah sayap masih gelap dan perlu tekstur bawah sendiri; transisi zoom menengah belum dirapikan.
 
 ## Batasan kulit faceted (v1)
 - Warna polos per kelompok, belum memakai tekstur. Tinggi diskala `YK = 0.72`, perlu disetel di HP.
