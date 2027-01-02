@@ -5,10 +5,6 @@ const BEDS := ["bed", "bunk"]
 const WALL_H := 1.5
 var _doors := {}
 
-func _build_button() -> void:
-    super()
-    (get_child(get_child_count() - 1).get_child(0) as Button).text = "HD v7"
-
 func _update(n: Node, m: Node3D, feet: float, order: int, tint: Color) -> void:
     super(n, m, feet, order, tint)
     if not (n is Sprite2D) or n.texture == null:

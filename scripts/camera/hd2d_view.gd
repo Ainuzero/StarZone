@@ -115,7 +115,6 @@ func _ready() -> void:
 	_shader(POST, _post)
 	rect.material = _post
 	_screen.add_child(rect)
-	_build_button()
 	_apply(true)
 
 func _build_env() -> void:
@@ -314,23 +313,6 @@ func _house(at: Vector2, w: float, d: float, wall: float, style: Array, towers: 
 				m.uv1_scale = Vector3(8, 2 * part[2], 1)
 				_mesh(back, c, m, Vector3(sx * (x + 0.6), part[4], -d * 0.6))
 	return house
-
-func _build_button() -> void:
-	var layer := CanvasLayer.new()
-	layer.layer = 2
-	add_child(layer)
-	var b := Button.new()
-	b.text = "2D/HD"
-	b.focus_mode = Control.FOCUS_NONE
-	b.add_theme_font_size_override("font_size", 12)
-	b.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	b.offset_left = -176.0
-	b.offset_right = -124.0
-	b.offset_top = 56.0
-	b.offset_bottom = 96.0
-	b.add_to_group("no_pinch")
-	b.pressed.connect(func(): _apply(not on))
-	layer.add_child(b)
 
 func _apply(value: bool) -> void:
 	on = value

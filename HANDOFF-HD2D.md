@@ -1,4 +1,9 @@
-# Handoff: Star Zone HD-2D (branch `hd2d`)
+# Handoff: Star Zone HD-2D
+
+## Keputusan pemilik (3 Jan 2027)
+HD-2D sudah di `main` dan menjadi satu-satunya kamera permainan. Tombol 2D/HD dihapus. Kerjakan langsung di `main`.
+Satu pengecualian: editor kapal masih tampak atas 2D (pemilihan perabot memakai koordinat 2D).
+Catatan bagian di bawah yang menyebut branch `hd2d` adalah riwayat.
 
 ## Status
 - Planet: tampilan desa dan interior rumah disukai pemilik. v3 (filter sinematik, pod roket, perabot rapi) menunggu umpan balik.
