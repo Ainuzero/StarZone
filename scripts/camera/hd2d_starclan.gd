@@ -14,12 +14,13 @@ const CY := 552.0     ## pusat denah (z)
 const OX := 0.35      ## pusat lokal x (buntut -6.25 .. kepala 6.95)
 const SX := 148.0     ## piksel denah per satuan x (seragam dengan SZ)
 const SZ := 148.0     ## piksel denah per satuan z (kx = kz = 4.625)
-const YK := 4.625     ## skala tinggi seragam 1:1 (SX / U = 4.625) — hilangkan gepeng
+const YK := 3.05      ## tinggi proporsional retro-NASA (sleek 3D, hindari double-box)
 const Y_LIFT := 0.05  ## angkat tipis agar bebas z-fighting terhadap bidang dasar
 const DIR := "res://assets/art/ships/apollo_starclan_exterior/parts"
 
 const COL_METAL_DARK := Color(0.24, 0.28, 0.34)
 const COL_METAL_MID := Color(0.42, 0.47, 0.54)
+const COL_HULL_CORE := Color(0.20, 0.24, 0.30)
 const COL_NOZZLE_INNER := Color(0.08, 0.11, 0.17)
 const COL_COPPER := Color(0.76, 0.46, 0.26)
 const COL_GLOW := Color(0.32, 0.72, 1.0, 0.85)
@@ -100,6 +101,19 @@ static func _group(root: Node3D, node_name: String) -> Node3D:
 	n.name = node_name
 	root.add_child(n)
 	return n
+
+
+static func _add_core(parent: Node3D, node_name: String, p_min: Vector3, p_max: Vector3, mat: Material) -> void:
+	var a := _w(p_min)
+	var b := _w(p_max)
+	var bm := BoxMesh.new()
+	bm.size = Vector3(absf(b.x - a.x), absf(b.y - a.y), absf(b.z - a.z))
+	var mi := MeshInstance3D.new()
+	mi.name = node_name
+	mi.mesh = bm
+	mi.position = (a + b) * 0.5
+	mi.material_override = mat
+	parent.add_child(mi)
 
 
 static func _add_apollo_nozzle(parent: Node3D, idx: int, tz: float) -> void:
@@ -207,14 +221,16 @@ static func _add_apollo_nozzle(parent: Node3D, idx: int, tz: float) -> void:
 static func build(root: Node3D) -> Node3D:
 	var shell := _group(root, "StarClanShell")
 	var mat_bulk := _mat_col(COL_METAL_DARK, 3)
+	var mat_core := _mat_col(COL_HULL_CORE, 2)
 
 	# 1. BADAN UTAMA
 	var body := _group(shell, "Body")
 	var xb0 := -4.2; var xb1 := 3.2; var yb0 := 0.0; var yb1 := 2.38; var zb := 2.75
-	_quad_tex(body, "body_top", "body_top", Vector3(xb0, yb1, -zb), Vector3(xb1, yb1, -zb), Vector3(xb1, yb1, zb), Vector3(xb0, yb1, zb), 0.40, 5)
-	_quad_tex(body, "body_bottom", "body_bottom", Vector3(xb0, yb0, zb), Vector3(xb1, yb0, zb), Vector3(xb1, yb0, -zb), Vector3(xb0, yb0, -zb), 0.40, 3)
-	_quad_tex(body, "body_left", "body_left", Vector3(xb0, yb1, zb), Vector3(xb1, yb1, zb), Vector3(xb1, yb0, zb), Vector3(xb0, yb0, zb), 0.40, 4)
-	_quad_tex(body, "body_right", "body_right_aligned", Vector3(xb1, yb1, -zb), Vector3(xb0, yb1, -zb), Vector3(xb0, yb0, -zb), Vector3(xb1, yb0, -zb), 0.40, 4)
+	_add_core(body, "body_core", Vector3(xb0 + 0.04, yb0 + 0.03, -zb + 0.04), Vector3(xb1 - 0.04, yb1 - 0.03, zb - 0.04), mat_core)
+	_quad_tex(body, "body_top", "body_top", Vector3(xb0, yb1, -zb), Vector3(xb1, yb1, -zb), Vector3(xb1, yb1, zb), Vector3(xb0, yb1, zb), 0.22, 5)
+	_quad_tex(body, "body_bottom", "body_bottom", Vector3(xb0, yb0, zb), Vector3(xb1, yb0, zb), Vector3(xb1, yb0, -zb), Vector3(xb0, yb0, -zb), 0.22, 3)
+	_quad_tex(body, "body_left", "body_left", Vector3(xb0, yb1, zb), Vector3(xb1, yb1, zb), Vector3(xb1, yb0, zb), Vector3(xb0, yb0, zb), 0.22, 4)
+	_quad_tex(body, "body_right", "body_right_aligned", Vector3(xb1, yb1, -zb), Vector3(xb0, yb1, -zb), Vector3(xb0, yb0, -zb), Vector3(xb1, yb0, -zb), 0.22, 4)
 	# Sekat depan & belakang warna baja solid agar tidak ada tekstur UV melar
 	_quad(body, "bulk_f", mat_bulk, Vector3(xb1, yb1, -zb), Vector3(xb1, yb1, zb), Vector3(xb1, yb0, zb), Vector3(xb1, yb0, -zb))
 	_quad(body, "bulk_r", mat_bulk, Vector3(xb0, yb1, zb), Vector3(xb0, yb1, -zb), Vector3(xb0, yb0, -zb), Vector3(xb0, yb0, zb))
@@ -222,40 +238,42 @@ static func build(root: Node3D) -> Node3D:
 	# 2. KEPALA / KOKPIT
 	var head := _group(shell, "Head")
 	var xh0 := 3.2; var xh1 := 6.95; var yh0 := 0.22; var yh1 := 2.02; var zh := 2.05
-	_quad_tex(head, "head_top", "head_top", Vector3(xh0, yh1, -zh), Vector3(xh1, yh1, -zh), Vector3(xh1, yh1, zh), Vector3(xh0, yh1, zh), 0.35, 5)
-	_quad_tex(head, "head_bottom", "head_bottom", Vector3(xh0, yh0, zh), Vector3(xh1, yh0, zh), Vector3(xh1, yh0, -zh), Vector3(xh0, yh0, -zh), 0.35, 3)
-	_quad_tex(head, "head_left", "head_left", Vector3(xh0, yh1, zh), Vector3(xh1, yh1, zh), Vector3(xh1, yh0, zh), Vector3(xh0, yh0, zh), 0.35, 4)
-	_quad_tex(head, "head_right", "head_right_aligned", Vector3(xh1, yh1, -zh), Vector3(xh0, yh1, -zh), Vector3(xh0, yh0, -zh), Vector3(xh1, yh0, -zh), 0.35, 4)
-	_quad_tex(head, "head_front", "head_front", Vector3(xh1, yh1, -zh * 0.96), Vector3(xh1, yh1, zh * 0.96), Vector3(xh1, yh0, zh * 0.96), Vector3(xh1, yh0, -zh * 0.96), 0.32, 4)
+	_add_core(head, "head_core", Vector3(xh0 - 0.06, yh0 + 0.03, -zh + 0.05), Vector3(xh1 - 0.06, yh1 - 0.03, zh - 0.05), mat_core)
+	_quad_tex(head, "head_top", "head_top", Vector3(xh0, yh1, -zh), Vector3(xh1, yh1, -zh), Vector3(xh1, yh1, zh), Vector3(xh0, yh1, zh), 0.22, 5)
+	_quad_tex(head, "head_bottom", "head_bottom", Vector3(xh0, yh0, zh), Vector3(xh1, yh0, zh), Vector3(xh1, yh0, -zh), Vector3(xh0, yh0, -zh), 0.22, 3)
+	_quad_tex(head, "head_left", "head_left", Vector3(xh0, yh1, zh), Vector3(xh1, yh1, zh), Vector3(xh1, yh0, zh), Vector3(xh0, yh0, zh), 0.22, 4)
+	_quad_tex(head, "head_right", "head_right_aligned", Vector3(xh1, yh1, -zh), Vector3(xh0, yh1, -zh), Vector3(xh0, yh0, -zh), Vector3(xh1, yh0, -zh), 0.22, 4)
+	_quad_tex(head, "head_front", "head_front", Vector3(xh1, yh1, -zh * 0.96), Vector3(xh1, yh1, zh * 0.96), Vector3(xh1, yh0, zh * 0.96), Vector3(xh1, yh0, -zh * 0.96), 0.22, 4)
 
 	# 3. BUNTUT / RUANG MESIN
 	var tail := _group(shell, "Tail")
 	var xt0 := -6.25; var xt1 := -4.2; var yt0 := 0.22; var yt1 := 2.08; var zt := 1.92
-	_quad_tex(tail, "tail_top", "tail_top", Vector3(xt0, yt1, -zt), Vector3(xt1, yt1, -zt), Vector3(xt1, yt1, zt), Vector3(xt0, yt1, zt), 0.40, 5)
-	_quad_tex(tail, "tail_bottom", "tail_bottom", Vector3(xt0, yt0, zt), Vector3(xt1, yt0, zt), Vector3(xt1, yt0, -zt), Vector3(xt0, yt0, -zt), 0.40, 3)
-	_quad_tex(tail, "tail_left", "tail_left", Vector3(xt0, yt1, zt), Vector3(xt1, yt1, zt), Vector3(xt1, yt0, zt), Vector3(xt0, yt0, zt), 0.40, 4)
-	_quad_tex(tail, "tail_right", "tail_right_aligned", Vector3(xt1, yt1, -zt), Vector3(xt0, yt1, -zt), Vector3(xt0, yt0, -zt), Vector3(xt1, yt0, -zt), 0.40, 4)
-	_quad_tex(tail, "tail_back", "tail_back", Vector3(xt0, yt1, zt), Vector3(xt0, yt1, -zt), Vector3(xt0, yt0, -zt), Vector3(xt0, yt0, zt), 0.40, 4)
+	_add_core(tail, "tail_core", Vector3(xt0 + 0.04, yt0 + 0.03, -zt + 0.05), Vector3(xt1 + 0.06, yt1 - 0.03, zt - 0.05), mat_core)
+	_quad_tex(tail, "tail_top", "tail_top", Vector3(xt0, yt1, -zt), Vector3(xt1, yt1, -zt), Vector3(xt1, yt1, zt), Vector3(xt0, yt1, zt), 0.22, 5)
+	_quad_tex(tail, "tail_bottom", "tail_bottom", Vector3(xt0, yt0, zt), Vector3(xt1, yt0, zt), Vector3(xt1, yt0, -zt), Vector3(xt0, yt0, -zt), 0.22, 3)
+	_quad_tex(tail, "tail_left", "tail_left", Vector3(xt0, yt1, zt), Vector3(xt1, yt1, zt), Vector3(xt1, yt0, zt), Vector3(xt0, yt0, zt), 0.22, 4)
+	_quad_tex(tail, "tail_right", "tail_right_aligned", Vector3(xt1, yt1, -zt), Vector3(xt0, yt1, -zt), Vector3(xt0, yt0, -zt), Vector3(xt1, yt0, -zt), 0.22, 4)
+	_quad_tex(tail, "tail_back", "tail_back", Vector3(xt0, yt1, zt), Vector3(xt0, yt1, -zt), Vector3(xt0, yt0, -zt), Vector3(xt0, yt0, zt), 0.22, 4)
 
 	# 4. SAYAP (tanpa slab segitiga wing_edge yang sebelumnya salah posisi!)
 	# Verifikasi orientasi alpha PNG asli (621x307):
 	# - wing_stbd_top: pangkal lebar di v=0 (atas), ujung runcing di v=1 (bawah)
 	# - wing_port_top: ujung runcing di v=0 (atas), pangkal lebar di v=1 (bawah)
 	var wings := _group(shell, "Wings")
-	var w_yt := 1.24; var w_yb := 0.92; var w_x0 := -4.05; var w_x1 := 0.05
+	var w_yt := 1.12; var w_yb := 1.02; var w_x0 := -4.05; var w_x1 := 0.05
 	var zr := 2.68; var zt_tip := 5.18
 	# Starboard (+Z, sisi bawah layar)
 	_quad_tex(wings, "wing_stbd_top", "wing_stbd_top",
 		Vector3(w_x0, w_yt, zr), Vector3(w_x1, w_yt, zr),
 		Vector3(w_x1, w_yt, zt_tip), Vector3(w_x0, w_yt, zt_tip), 0.40, 5)
-	_quad_tex(wings, "wing_stbd_bottom", "wing_stbd_bottom",
+	_quad_tex(wings, "wing_stbd_bottom", "wing_stbd_top",
 		Vector3(w_x0, w_yb, zt_tip), Vector3(w_x1, w_yb, zt_tip),
 		Vector3(w_x1, w_yb, zr), Vector3(w_x0, w_yb, zr), 0.40, 3)
 	# Port (-Z, sisi atas layar)
 	_quad_tex(wings, "wing_port_top", "wing_port_top",
 		Vector3(w_x0, w_yt, -zt_tip), Vector3(w_x1, w_yt, -zt_tip),
 		Vector3(w_x1, w_yt, -zr), Vector3(w_x0, w_yt, -zr), 0.40, 5)
-	_quad_tex(wings, "wing_port_bottom", "wing_port_bottom",
+	_quad_tex(wings, "wing_port_bottom", "wing_port_top",
 		Vector3(w_x0, w_yb, -zr), Vector3(w_x1, w_yb, -zr),
 		Vector3(w_x1, w_yb, -zt_tip), Vector3(w_x0, w_yb, -zt_tip), 0.40, 3)
 
