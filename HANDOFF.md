@@ -54,3 +54,12 @@ APK uji: https://github.com/Ainuzero/StarZone/releases/download/latest/StarZone-
 1. Uji kulit faceted di HP: kelancaran, tinggi, dan tumpang tindih dengan lambung 2D.
 2. Tekstur pixel per kepingan, lalu fade saat masuk.
 3. Pilih: ganti total `hd2d_body.gd` atau tetap sebagai lapisan.
+
+## Kulit StarClan — Poly Apply (v1.12)
+- `scripts/camera/hd2d_starclan.gd` dibangun ulang sebagai mesh poligon berindeks (SurfaceTool + index()).
+  Prisma segi-8 untuk Body/Head/Tail, sisi per material dengan UV per sisi, normal dihitung dan dibalik ke arah luar.
+- Kerah transisi `Collars` (bulkhead_armor_plate), hidung kokpit (cockpit_oct_front), pelat `Backing` (thruster_back)
+  di belakang `Nozzles`. Sayap `Wings` = slab atas/bawah/keliling (wing_edge).
+- Nama node `StarClanShell`, `Body`, `Head`, `Tail`, `Wings`, `Nozzles` dipertahankan.
+- Jumlah: 51 MeshInstance3D, sekitar 2.000 segitiga untuk kulit.
+- Belum diuji di HP. Sisi sayap bawah sedikit bertumpuk dengan keliling di sudut ujung.
