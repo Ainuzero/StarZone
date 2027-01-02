@@ -14,3 +14,6 @@ Uji di HP: pesawat (dinding, pintu, urutan gambar, AKSI, editor kapal, zoom). Ja
 
 ## Prompt lanjutan
 Lanjutkan repo Ainuzero/StarZone branch hd2d. Baca HANDOFF-HD2D.md, HANDOFF.md, PROMPT-lanjutan.md. Riset, pelajari, kerjakan; bahasa Indonesia. Hanya ubah tampilan. Beri tipe variabel eksplisit di GDScript. Push ke hd2d, sebutkan yang belum diuji, perbarui handoff.
+
+## v5 (belum diuji)
+HD kapal tidak muncul saat game dibuka karena autoload memantau di _ready; dipindah ke _enter_tree. Kamera kapal disamakan dengan planet.

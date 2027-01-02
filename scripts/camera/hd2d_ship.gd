@@ -75,11 +75,10 @@ func _process(_delta: float) -> void:
 		_plane.position = Vector3(PLAN.x * 0.5 / U, 0, PLAN.y * 0.5 / U)
 		(_plane.mesh as PlaneMesh).size = PLAN / U
 	var camera: Camera2D = player.camera
-	var centre: Vector2 = camera.get_screen_center_position() / U
-	var tall: float = get_viewport().get_visible_rect().size.y / camera.zoom.y / U
-	var distance: float = tall / 0.65
+	var centre: Vector2 = player.global_position / U
+	var distance: float = DIST * clampf(ZoomCamera.NORMAL / camera.zoom.x, 0.6, 4.0)
 	var a: float = deg_to_rad(PITCH)
-	_cam.position = Vector3(centre.x, 0.6, centre.y) + Vector3(0, sin(a), cos(a)) * distance
+	_cam.position = Vector3(centre.x, 0.8, centre.y - 2.0) + Vector3(0, sin(a), cos(a)) * distance
 	_post.set_shader_parameter("inside", 0.0)
 	var tint := Color(0.92, 0.93, 1.0)
 	var seen := {}

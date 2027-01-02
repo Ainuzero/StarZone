@@ -9,7 +9,7 @@ class Proxy extends Node2D:
 	var player: Node2D
 	var _pod: Node2D
 
-func _ready() -> void:
+func _enter_tree() -> void:
 	if DisplayServer.get_name() != "headless":
 		get_tree().node_added.connect(_added)
 
