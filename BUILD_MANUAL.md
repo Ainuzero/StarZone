@@ -1,6 +1,6 @@
 # Build & tes manual
 
-1. GitHub → repo Star-Zone → tab **Actions** → **Star Zone Android Debug APK**.
-2. **Run workflow** → branch `main` → (opsional) centang "Perbarui rilis latest" → Run.
-3. Setelah hijau, buka run tersebut → **Artifacts** → unduh `StarZone-debug-apk` (ZIP, berlaku 14 hari).
-4. Uninstall versi lama, ekstrak ZIP, pasang APK.
+1. GitHub → repo **StarZone** → tab **Actions** → **Star Zone Android Test APK**.
+2. **Run workflow** → branch `main` → Run.
+3. Setelah hijau, unduh APK dari **Artifacts** atau dari link di `README.md`.
+4. Kalau gagal dipasang di atas versi lama, uninstall dulu (data simpanan ikut hilang).
