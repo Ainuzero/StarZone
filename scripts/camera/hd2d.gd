@@ -1,7 +1,7 @@
 extends Node
 ## Autoload: memasang tampilan HD-2D di planet dan interior pesawat. Gameplay tetap 2D.
 const View := preload("res://scripts/camera/hd2d_cine.gd")
-const ShipView := preload("res://scripts/camera/hd2d_ship.gd")
+const ShipView := preload("res://scripts/camera/hd2d_ship3d.gd")
 
 ## Pengganti `surface` untuk kapal.
 class Proxy extends Node2D:

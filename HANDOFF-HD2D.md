@@ -20,3 +20,6 @@ HD kapal tidak muncul saat game dibuka karena autoload memantau di _ready; dipin
 
 ## v6 (belum diuji)
 Badan kapal, kanopi moncong, dan nozzle 3D di hd2d_body.gd. Cek bentuk, posisi, dan apakah kanopi menutupi kokpit.
+
+## v7 (belum diuji)
+hd2d_ship3d.gd: ranjang/meja direbahkan, dinding dan pintu 3D, tombol berlabel HD v7.
