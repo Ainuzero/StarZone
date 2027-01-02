@@ -1,6 +1,7 @@
 extends "res://scripts/camera/hd2d_ship.gd"
 ## Perabot rendah direbahkan di atas balok, dinding dan pintu jadi benda 3D.
-const LOW := ["bed", "bunk", "dining", "briefing"]
+const LOW := ["dining", "briefing"]
+const BEDS := ["bed", "bunk"]
 const WALL_H := 1.5
 var _doors := {}
 
@@ -12,7 +13,11 @@ func _update(n: Node, m: Node3D, feet: float, order: int, tint: Color) -> void:
     super(n, m, feet, order, tint)
     if not (n is Sprite2D) or n.texture == null:
         return
-    var key: String = n.texture.resource_path.get_file().get_basename().get_slice("@", 0)
+    var file: String = n.texture.resource_path.get_file().get_basename()
+    var key: String = file.get_slice("@", 0)
+    if BEDS.has(key):
+        _ship_bed(n, m as Sprite3D, key, int(file.get_slice("@", 1)) if "@" in file else 0)
+        return
     if not LOW.has(key):
         return
     var s: Sprite3D = m as Sprite3D
@@ -23,6 +28,36 @@ func _update(n: Node, m: Node3D, feet: float, order: int, tint: Color) -> void:
     s.position = Vector3(c.x / U, 0.55, c.y / U)
     if s.get_child_count() == 0:
         _box(s, Vector3(size.x * 0.86, size.y * 0.86, 0.5), Vector3(0, 0, -0.28), Color(0.45, 0.50, 0.62))
+
+## Ranjang pesawat: model spaceship 3D; ranjang kru = dua buah. view 0..3 = arah putaran di editor.
+func _ship_bed(n: Sprite2D, s: Sprite3D, key: String, view: int) -> void:
+    var size: Vector2 = n.texture.get_size() / U
+    var box: Rect2 = n.global_transform * n.get_rect()
+    var sideways: bool = view % 2 == 1
+    var along: float = size.x * 0.92 if sideways else size.y * 0.64  # sisakan ruang untuk sandaran di depan dinding
+    var across: float = size.y * 0.82 if sideways else size.x * 0.94
+    var south: float = box.end.y / U
+    s.texture = null
+    s.rotation_degrees = Vector3.ZERO
+    s.scale = Vector3.ONE
+    s.position = Vector3(box.get_center().x / U, 0.02, south - (across if sideways else along) * 0.5)
+    var yaw: float = [0.0, 90.0, 180.0, -90.0][view]
+    if n.flip_h and sideways:
+        yaw = -yaw
+    if n.flip_v and not sideways:
+        yaw += 180.0
+    var tag: String = "%s:%d:%d" % [key, view, int(yaw)]
+    if s.get_meta("bed", "") == tag:
+        return
+    s.set_meta("bed", tag)
+    for child: Node in s.get_children():
+        child.queue_free()
+    var count: int = 2 if key == "bunk" else 1
+    for i: int in count:
+        var bed: Node3D = BedRig.make(0, across / count * 0.96, along, yaw)
+        var shift: float = (i - (count - 1) * 0.5) * across / count
+        bed.position = Vector3(0, 0, shift) if sideways else Vector3(shift, 0, 0)
+        s.add_child(bed)
 
 func _raise_wall(wall: Sprite2D, seen: Dictionary) -> void:
     var id: int = wall.get_instance_id()

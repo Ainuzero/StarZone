@@ -7,6 +7,9 @@ const EDGE := 11.2      ## ubin di utara pemain tempat tanah berakhir dan langit
 const GROUND_PX := 2048
 const PULL_MAX := 14.0   ## kamera ikut menjauh sampai bola planet menutup layar
 const ART := "res://assets/env/rumah/%s.png"
+const BedRig := preload("res://scripts/camera/hd2d_bed.gd")
+## Gambar ranjang rumah -> model BedModular3D (1 = medieval, 4 = luxury).
+const HOUSE_BEDS := {"res://assets/medieval_housing/parts/bed.png": 1, "res://assets/env/rumah/kasur.png": 4}
 const STYLE := {"cottage": ["batu", "plester", "genteng_merah"], "cottage_wood": ["kayu", "kayu", "jerami"],
 	"town": ["batu", "batu", "genteng_batu"], "town_red": ["batu", "plester", "genteng_merah"], "merchant": ["batu", "kayu", "genteng_merah"]}
 const GROUND := """
@@ -530,6 +533,18 @@ func _mirror_group(top: Node, tint: Color, seen: Dictionary, edge: float) -> voi
 		elif _inside != null and m.position.z > _inside.at.y / U + 0.4 and absf(m.position.x - _inside.at.x / U) < 5.0:
 			m.visible = false
 
+## Sprite datar diganti ranjang 3D di lantai.
+func _house_bed(s: Sprite3D, path: String, size: Vector2, center: Vector2, feet: float) -> void:
+	var along: float = size.y * 0.9 / U
+	if _inside != null:  # sandaran kepala jangan masuk ke dinding belakang
+		var wall: float = _inside.at.y / U - _room_size(_inside).z + 0.12
+		along = minf(along, maxf(feet / U - wall, 1.2))
+	s.texture = null
+	s.scale = Vector3.ONE
+	s.position = Vector3(center.x / U, 0.02, feet / U - along * 0.5)
+	if s.get_child_count() == 0:
+		s.add_child(BedRig.make(HOUSE_BEDS[path], size.x / U, along, 0.0))
+
 func _rect(n: Node) -> Rect2:
 	if n is Sprite2D:
 		return n.get_rect() if n.texture != null else Rect2()
@@ -614,3 +629,5 @@ func _update(n: Node, m: Node3D, feet: float, order: int, tint: Color) -> void:
 	else:
 		s.scale = Vector3(scl.x, scl.y * 1.15, 1)
 		s.position = Vector3(center.x / U, (feet - center.y) * 1.15 / U, feet / U + order * 0.002)
+	if n is Sprite2D and n.texture != null and HOUSE_BEDS.has(n.texture.resource_path):
+		_house_bed(s, n.texture.resource_path, r.size, center, feet)

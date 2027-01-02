@@ -28,3 +28,6 @@ hd2d_ship3d.gd: ranjang/meja direbahkan, dinding dan pintu 3D, tombol berlabel H
 Diperbaiki 2 Jan: HD tidak lagi pindah ke 2D saat zoom jauh. Bidang tanah, kabut, dan jarak kamera membesar mengikuti
 zoom (PULL_MAX di hd2d_view.gd). Interior kapal juga tetap HD; lambung luar ditampilkan di 3D. Editor kapal tetap 2D.
 Belum diuji di HP, terutama performa saat jauh.
+
+## Ranjang baru
+Ranjang memakai BedModular3D lewat `scripts/camera/hd2d_bed.gd` (pesawat: spaceship, rumah: medieval). Belum diuji di HP.
