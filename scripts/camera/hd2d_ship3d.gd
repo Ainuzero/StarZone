@@ -98,17 +98,7 @@ func _process(delta: float) -> void:
         seen[id] = true
         var wide: float = (float(p.h) if p.vertical else float(p.w)) / U
         if not _doors.has(id):
-            var holder := Node3D.new()
-            holder.position = Vector3(door.position.x / U, 0, door.position.y / U)
-            holder.rotation_degrees.y = 90.0 if p.vertical else 0.0
-            _root.add_child(holder)
-            for side: float in [-1.0, 1.0]:
-                _box(holder, Vector3(0.18, WALL_H + 0.2, 0.4), Vector3(side * wide * 0.5, (WALL_H + 0.2) * 0.5, 0), Color(0.30, 0.34, 0.46))
-            for side: float in [-1.0, 1.0]:
-                var leaf: MeshInstance3D = _box(holder, Vector3(wide * 0.5 - 0.09, WALL_H - 0.1, 0.16), Vector3(side * wide * 0.25, WALL_H * 0.5, 0), Color(0.62, 0.68, 0.80))
-                leaf.set_meta("side", side)
-                _box(leaf, Vector3(wide * 0.5 - 0.09, 0.12, 0.18), Vector3.ZERO, Color(0.92, 0.55, 0.22))
-            _doors[id] = holder
+            _doors[id] = _make_door(door, p, wide)
         var open: bool = player.position.distance_to(door.position) < 72.0
         for leaf: Node in _doors[id].get_children():
             if leaf.has_meta("side"):
@@ -118,3 +108,42 @@ func _process(delta: float) -> void:
         if not seen.has(id):
             _doors[id].queue_free()
             _doors.erase(id)
+
+## Pintu dibuat sebidang dan setebal dinding, dengan kusen dan ambang atas sewarna dinding.
+func _make_door(door: Node2D, p: Dictionary, wide: float) -> Node3D:
+    var body := Color(0.52, 0.57, 0.68)
+    var cap := Color(0.88, 0.90, 0.94)
+    var holder := Node3D.new()
+    var z: float = door.position.y / U
+    var thick := 0.35
+    if p.vertical:
+        thick = float(p.w) / U + 0.04
+        thick = maxf(thick, 0.5)
+    else:
+        # Sama dengan pusat balok dinding melintang di _raise_wall.
+        z += float(p.h) / U * 0.5 - 0.38
+    holder.position = Vector3(door.position.x / U, 0, z)
+    holder.rotation_degrees.y = 90.0 if p.vertical else 0.0
+    _root.add_child(holder)
+    var head := 0.34
+    for side: float in [-1.0, 1.0]:
+        _box(holder, Vector3(0.14, WALL_H, thick + 0.04), Vector3(side * (wide * 0.5 - 0.05), WALL_H * 0.5, 0), body)
+    _box(holder, Vector3(wide, head, thick), Vector3(0, WALL_H - head * 0.5, 0), body)
+    _box(holder, Vector3(wide + 0.02, 0.08, thick + 0.07), Vector3(0, WALL_H, 0.01), cap)
+    if not p.vertical:
+        # Bagian atas tekstur dinding diteruskan melintasi ambang pintu.
+        var tex: Texture2D = load("res://assets/ship/parts/h_lobi_103.png")
+        var face: Sprite3D = _sprite(tex)
+        face.region_enabled = true
+        face.region_rect = Rect2(0, 0, tex.get_width(), tex.get_height() * head / WALL_H)
+        face.scale = Vector3(wide * U / tex.get_width(), WALL_H / (tex.get_height() / U), 1.0)
+        face.position = Vector3(0, WALL_H - head * 0.5, thick * 0.5 + 0.015)
+        holder.add_child(face)
+    var leaf_h: float = WALL_H - head
+    var leaf_w: float = wide * 0.5 - 0.06
+    for side: float in [-1.0, 1.0]:
+        var leaf: MeshInstance3D = _box(holder, Vector3(leaf_w, leaf_h, 0.12), Vector3(side * wide * 0.25, leaf_h * 0.5, 0), Color(0.66, 0.72, 0.83))
+        leaf.set_meta("side", side)
+        _box(leaf, Vector3(leaf_w, 0.1, 0.14), Vector3(0, -0.1, 0), Color(0.92, 0.55, 0.22))
+        _box(leaf, Vector3(0.05, leaf_h, 0.14), Vector3(-side * leaf_w * 0.5, 0, 0), Color(0.34, 0.39, 0.52))
+    return holder
