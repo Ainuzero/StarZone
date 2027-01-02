@@ -20,6 +20,9 @@ var _walls := {}
 var _active := false
 var _faceted: Node3D
 var _skirt: Node3D
+const ROOF_Y := 2.05
+var _clip_frame := 0
+var _clip_dirty := false
 var _exterior: Array = []  ## node lambung yang selalu tampil (dibuat sebelum perabot)
 var _shell: Sprite3D   ## lambung luar, tampil saat dijauhkan
 
@@ -145,17 +148,55 @@ func _sync_shell(hull: Sprite2D) -> void:
 			_faceted = Faceted.build(_root)
 		_faceted.visible = hull.modulate.a > 0.01
 	_shell.visible = hull.modulate.a > 0.01 and not (_faceted != null and _faceted.visible)
+	_shell.modulate.a = hull.modulate.a
+	_shell.pixel_size = hull.scale.x / U
+	_shell.position = Vector3(hull.position.x / U, 2.0, hull.position.y / U)
 	# Di luar: atap dan dinding penutup tampil, perabot 3D disembunyikan agar tidak menembus atap.
 	var outside: bool = hull.modulate.a > 0.5
 	_skirt.visible = outside
 	for child: Node in _root.get_children():
 		if child == _shell or child == _skirt or child == _faceted or child in _exterior:
 			continue
-		if child is Node3D:
+		if child is Node3D and not child.has_meta("roof_hidden"):
 			(child as Node3D).visible = not outside
-	_shell.modulate.a = hull.modulate.a
-	_shell.pixel_size = hull.scale.x / U
-	_shell.position = Vector3(hull.position.x / U, 2.0, hull.position.y / U)
+	_roof_clip(outside)
+
+## Benda 3D yang puncaknya di atas atap (ROOF_Y) disembunyikan saat kapal dijauhkan.
+## Ditelusuri dari seluruh tampilan, karena perabot tertanam di banyak induk.
+func _roof_clip(outside: bool) -> void:
+	if not outside and _clip_dirty == false:
+		return
+	_clip_frame += 1
+	if outside and _clip_frame % 6 != 0:
+		return
+	_clip_dirty = outside
+	var stack: Array = [self]
+	while stack.size() > 0:
+		var n: Node = stack.pop_back()
+		stack.append_array(n.get_children())
+		if not (n is Node3D) or n is Camera3D or n is WorldEnvironment:
+			continue
+		var node := n as Node3D
+		if node == _skirt or node == _shell or node == _faceted or _is_exterior(node):
+			continue
+		if outside:
+			var top: float = node.global_position.y
+			if node is MeshInstance3D and (node as MeshInstance3D).mesh != null:
+				top += (node as MeshInstance3D).get_aabb().end.y
+			if top > ROOF_Y and node.visible:
+				node.visible = false
+				node.set_meta("roof_hidden", true)
+		elif node.has_meta("roof_hidden"):
+			node.visible = true
+			node.remove_meta("roof_hidden")
+
+func _is_exterior(node: Node) -> bool:
+	var n: Node = node
+	while n != null:
+		if n in _exterior or n == _skirt:
+			return true
+		n = n.get_parent()
+	return false
 
 ## Dinding: gambar denah ditumpuk ke atas sehingga punya tinggi.
 func _raise_wall(wall: Sprite2D, seen: Dictionary) -> void:

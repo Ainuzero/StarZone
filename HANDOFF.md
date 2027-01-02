@@ -20,6 +20,10 @@ APK uji: https://github.com/Ainuzero/StarZone/releases/download/latest/StarZone-
 - Saat di luar (alpha lambung > 0.5), semua perabot 3D di `_root` disembunyikan agar tidak menembus atap.
   Node lambung dicatat di `_exterior` sebelum perabot dibuat.
 - Preview: `docs/preview_lambung_skirt.png`.
+- v1.9.1: benda 3D yang puncaknya di atas `ROOF_Y` (2.05) disembunyikan saat di luar (`_roof_clip` di
+  `hd2d_ship.gd`, ditelusuri dari seluruh tampilan, bukan hanya anak `_root`). Tampil lagi saat masuk.
+  Dinding penutup naik ke 2.12 agar menutup tepi atap. Preview: `docs/preview_atap_bersih.png`.
+- Belum diuji di HP.
 
 ## Batasan kulit faceted (v1)
 - Warna polos per kelompok, belum memakai tekstur. Tinggi diskala `YK = 0.72`, perlu disetel di HP.

@@ -25,7 +25,7 @@ static func skirt(view: Node, root: Node3D) -> Node3D:
         var a: Vector2 = HULL[i]
         var b: Vector2 = HULL[(i + 1) % HULL.size()]
         var light: float = 0.6 + 0.2 * maxf(0.0, (b - a).normalized().orthogonal().y * -1.0)
-        view._face(holder, null, [at(a, 0.0), at(b, 0.0), at(b, 2.0), at(a, 2.0)], Color(light * 0.9, light * 0.94, light))
+        view._face(holder, null, [at(a, 0.0), at(b, 0.0), at(b, 2.12), at(a, 2.12)], Color(light * 0.9, light * 0.94, light))
         view._face(holder, null, [at(a, 0.0), at(b, 0.0), at(b, 0.35), at(a, 0.35)], Color(0.85, 0.45, 0.2))
     return holder
 
