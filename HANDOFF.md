@@ -63,3 +63,11 @@ APK uji: https://github.com/Ainuzero/StarZone/releases/download/latest/StarZone-
 - Nama node `StarClanShell`, `Body`, `Head`, `Tail`, `Wings`, `Nozzles` dipertahankan.
 - Jumlah: 51 MeshInstance3D, sekitar 2.000 segitiga untuk kulit.
 - Belum diuji di HP. Sisi sayap bawah sedikit bertumpuk dengan keliling di sudut ujung.
+
+## Moncong dan tambalan (v1.13)
+- Aset baru dari lampiran: `hull_side_strip.png` (dari lembar pelat 4096x1024), `hull_patch_panel.png` (potongan panel
+  2048x2048 tanpa lingkaran pintu). Aset v4 (`cockpit_oct_front`, `bulkhead_armor_plate`, `hull_bevel_strip`) menggantikan versi lama.
+- Moncong `cockpit_nose` = prisma segi-8 dari cincin kepala ke bidang depan (0.92 x ukuran kepala), penutup memakai `cockpit_oct_front`.
+- Sambungan buntut memakai `hull_patch_panel`.
+- Paket v4 `.patch` dibuat untuk commit 603c4b9 dan tidak bisa diterapkan ke main; aset-asetnya saja yang dipakai.
+- Sayap belum diubah di putaran ini. Preview: `docs/preview_moncong_v4.png`.

@@ -282,17 +282,24 @@ static func build(root: Node3D) -> Node3D:
 	var head_mats := {
 		"top": _mat_tex("head_top", 0.22), "bot": _mat_tex("head_bottom", 0.22),
 		"stbd": _mat_tex("head_left", 0.22), "port": _mat_tex("head_right_aligned", 0.22),
-		"bev": mat_bev, "cap0": mat_core, "cap1": mat_cockpit,
+		"bev": mat_bev, "cap0": mat_core, "cap1": mat_core,
 	}
 	faces = []
 	var r_head0: Array = _ring(xh0 - 0.06, yh0 + 0.02, yh1 - 0.02, zh - 0.02, hb_y, hb_z)
 	var r_head1: Array = _ring(hx_top, hy_bot, hy_top, zh * tap, hb_y * tap, hb_z * tap)
 	_prism_faces(faces, r_head0, r_head1, head_mats)
 	_poly_mesh(head, "head_oct", faces, Vector3((xh0 + hx_top) * 0.5, hyc, 0.0))
-	# Hidung kokpit: kerucut pendek dari cincin atap ke ujung depan
+	# Moncong: prisma segi-8 dari cincin kepala ke bidang depan, sisi memakai pelat lembar,
+	# penutup depan memakai cockpit_oct_front (bingkai oktagonal asli).
 	var nose_faces: Array = []
-	var r_nose: Array = _ring(xh1, hyc - (hyc - hy_bot) * 0.5, hyc + (hy_top - hyc) * 0.5, zh * tap * 0.5, hb_y * 0.5, hb_z * 0.5)
-	_frustum_faces(nose_faces, r_head1, r_nose, mat_cockpit)
+	var nose_mats := {
+		"top": _mat_tex("hull_side_strip", 0.1), "bot": _mat_tex("hull_side_strip", 0.1),
+		"stbd": _mat_tex("hull_side_strip", 0.1), "port": _mat_tex("hull_side_strip", 0.1),
+		"bev": mat_bev, "cap0": mat_core, "cap1": mat_cockpit,
+	}
+	var nyc: float = hyc
+	var r_nose: Array = _ring(xh1, nyc - (nyc - hy_bot) * 0.92, nyc + (hy_top - nyc) * 0.92, zh * tap * 0.92, hb_y * 0.92, hb_z * 0.92)
+	_prism_faces(nose_faces, r_head1, r_nose, nose_mats)
 	_poly_mesh(head, "cockpit_nose", nose_faces, Vector3((hx_top + xh1) * 0.5, hyc, 0.0))
 
 	# 3. BUNTUT — prisma segi-8 dengan penutup belakang tail_back
@@ -314,6 +321,7 @@ static func build(root: Node3D) -> Node3D:
 	# 4. KERAH TRANSISI — menutup celah di sambungan badan-kepala dan badan-buntut
 	var collars := _group(shell, "Collars")
 	var cf: Array = []
+	var mat_patch := _mat_tex("hull_patch_panel", 0.1)
 	_frustum_faces(cf,
 		_ring(3.18, 0.04, 2.34, zb - 0.05, 0.28, 0.30),
 		_ring(3.26, 0.20, 2.04, zh - 0.05, 0.30, 0.30), mat_bulk)
@@ -321,7 +329,7 @@ static func build(root: Node3D) -> Node3D:
 	cf = []
 	_frustum_faces(cf,
 		_ring(-4.24, 0.04, 2.34, zb - 0.05, 0.28, 0.30),
-		_ring(-4.12, 0.20, 2.06, zt - 0.01, 0.24, 0.28), mat_bulk)
+		_ring(-4.12, 0.20, 2.06, zt - 0.01, 0.24, 0.28), mat_patch)
 	_poly_mesh(collars, "collar_tail", cf, Vector3(-4.18, 1.2, 0.0))
 
 	# 5. SAYAP — slab tipis: permukaan atas, bawah, dan keliling (wing_edge)
