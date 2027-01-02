@@ -23,3 +23,6 @@ Badan kapal, kanopi moncong, dan nozzle 3D di hd2d_body.gd. Cek bentuk, posisi, 
 
 ## v7 (belum diuji)
 hd2d_ship3d.gd: ranjang/meja direbahkan, dinding dan pintu 3D, tombol berlabel HD v7.
+
+## Zoom planet (belum diuji)
+HD otomatis pindah ke 2D saat zoom jauh (ambang 1.6 di hd2d_cine.gd).

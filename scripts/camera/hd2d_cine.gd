@@ -89,6 +89,13 @@ func _build_env() -> void:
 			env.fog_depth_end = 80.0
 
 func _process(delta: float) -> void:
+	if on and surface.player != null:
+		var far: bool = surface.player.camera.zoom.x < ZoomCamera.NORMAL / 1.6
+		if _screen.visible == far:
+			_apply(not far)
+			on = true
+		if far:
+			return
 	super(delta)
 	if not on or surface.player == null:
 		return
