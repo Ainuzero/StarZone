@@ -18,9 +18,9 @@ const YK := 3.05      ## tinggi proporsional retro-NASA (sleek 3D, hindari doubl
 const Y_LIFT := 0.05  ## angkat tipis agar bebas z-fighting terhadap bidang dasar
 const DIR := "res://assets/art/ships/apollo_starclan_exterior/parts"
 
-const COL_METAL_DARK := Color(0.24, 0.28, 0.34)
+const COL_METAL_DARK := Color(0.32, 0.37, 0.44)
 const COL_METAL_MID := Color(0.42, 0.47, 0.54)
-const COL_HULL_CORE := Color(0.20, 0.24, 0.30)
+const COL_HULL_CORE := Color(0.82, 0.85, 0.89)  ## putih-abu armor Apollo agar sudut tidak hitam bolong
 const COL_NOZZLE_INNER := Color(0.08, 0.11, 0.17)
 const COL_COPPER := Color(0.76, 0.46, 0.26)
 const COL_GLOW := Color(0.32, 0.72, 1.0, 0.85)
@@ -35,12 +35,12 @@ static func _mat_tex(tex_name: String, cut := 0.45, priority := 4) -> StandardMa
 	var path := "%s/%s.png" % [DIR, tex_name]
 	if ResourceLoader.exists(path):
 		m.albedo_texture = load(path)
-	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-	m.alpha_scissor_threshold = cut
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		m.alpha_scissor_threshold = cut
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	return m
 
 
@@ -103,17 +103,49 @@ static func _group(root: Node3D, node_name: String) -> Node3D:
 	return n
 
 
-static func _add_core(parent: Node3D, node_name: String, p_min: Vector3, p_max: Vector3, mat: Material) -> void:
-	var a := _w(p_min)
-	var b := _w(p_max)
-	var bm := BoxMesh.new()
-	bm.size = Vector3(absf(b.x - a.x), absf(b.y - a.y), absf(b.z - a.z))
-	var mi := MeshInstance3D.new()
-	mi.name = node_name
-	mi.mesh = bm
-	mi.position = (a + b) * 0.5
-	mi.material_override = mat
-	parent.add_child(mi)
+static func _oct_ring(x: float, y0: float, y1: float, z_half: float, by: float, bz: float, yc: float, taper: float) -> Array[Vector3]:
+	var dy0: float = (y0 - yc) * taper
+	var dy1: float = (y1 - yc) * taper
+	var zh: float = z_half * taper
+	var bt_y: float = by * taper
+	var bt_z: float = bz * taper
+	return [
+		Vector3(x, yc + dy1, -zh + bt_z),      # 0: top-port
+		Vector3(x, yc + dy1, zh - bt_z),       # 1: top-stbd
+		Vector3(x, yc + dy1 - bt_y, zh),       # 2: stbd-top
+		Vector3(x, yc + dy0 + bt_y, zh),       # 3: stbd-bot
+		Vector3(x, yc + dy0, zh - bt_z),       # 4: bot-stbd
+		Vector3(x, yc + dy0, -zh + bt_z),      # 5: bot-port
+		Vector3(x, yc + dy0 + bt_y, -zh),      # 6: port-bot
+		Vector3(x, yc + dy1 - bt_y, -zh),      # 7: port-top
+	]
+
+
+## Prisma segi-8 (papercraft chamfered hull): 4 sisi datar + 4 bidang bevel 45 derajat.
+## Menghilangkan sudut kotak gelap kaku dan menutup rapat seluruh celah lambung.
+static func _add_oct_prism(
+	parent: Node3D,
+	node_name: String,
+	x0: float,
+	x1: float,
+	y0: float,
+	y1: float,
+	z_half: float,
+	by: float,
+	bz: float,
+	mat_core: Material,
+	mat_bevel: Material,
+	front_taper := 1.0
+) -> void:
+	var grp := _group(parent, node_name)
+	var yc: float = (y0 + y1) * 0.5
+	var r0 := _oct_ring(x0, y0, y1, z_half, by, bz, yc, 1.0)
+	var r1 := _oct_ring(x1, y0, y1, z_half, by, bz, yc, front_taper)
+	for i in 8:
+		var ni: int = (i + 1) % 8
+		var is_bevel: bool = (i % 2 == 1)
+		var m: Material = mat_bevel if is_bevel else mat_core
+		_quad(grp, "f_%d" % i, m, r0[i], r1[i], r1[ni], r0[ni])
 
 
 static func _add_apollo_nozzle(parent: Node3D, idx: int, tz: float) -> void:
@@ -202,11 +234,11 @@ static func _add_apollo_nozzle(parent: Node3D, idx: int, tz: float) -> void:
 	var glow_path := "%s/engine_glow.png" % DIR
 	if ResourceLoader.exists(glow_path):
 		gm.albedo_texture = load(glow_path)
-	gm.albedo_color = COL_GLOW
-	gm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	gm.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	gm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	gm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+		gm.albedo_color = COL_GLOW
+		gm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		gm.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		gm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		gm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 	glow.material_override = gm
 	holder.add_child(glow)
 	var glow_h := MeshInstance3D.new()
@@ -221,39 +253,49 @@ static func _add_apollo_nozzle(parent: Node3D, idx: int, tz: float) -> void:
 static func build(root: Node3D) -> Node3D:
 	var shell := _group(root, "StarClanShell")
 	var mat_bulk := _mat_col(COL_METAL_DARK, 3)
+	var mat_bulk_tex := _mat_tex("bulkhead_armor_plate", 0.1, 3)
+	var mat_bevel := _mat_tex("hull_bevel_strip", 0.1, 3)
 	var mat_core := _mat_col(COL_HULL_CORE, 2)
 
-	# 1. BADAN UTAMA
+	# 1. BADAN UTAMA (segi-8 papercraft dengan bevel 45 derajat)
 	var body := _group(shell, "Body")
 	var xb0 := -4.2; var xb1 := 3.2; var yb0 := 0.0; var yb1 := 2.38; var zb := 2.75
-	_add_core(body, "body_core", Vector3(xb0 + 0.04, yb0 + 0.03, -zb + 0.04), Vector3(xb1 - 0.04, yb1 - 0.03, zb - 0.04), mat_core)
-	_quad_tex(body, "body_top", "body_top", Vector3(xb0, yb1, -zb), Vector3(xb1, yb1, -zb), Vector3(xb1, yb1, zb), Vector3(xb0, yb1, zb), 0.22, 5)
-	_quad_tex(body, "body_bottom", "body_bottom", Vector3(xb0, yb0, zb), Vector3(xb1, yb0, zb), Vector3(xb1, yb0, -zb), Vector3(xb0, yb0, -zb), 0.22, 3)
-	_quad_tex(body, "body_left", "body_left", Vector3(xb0, yb1, zb), Vector3(xb1, yb1, zb), Vector3(xb1, yb0, zb), Vector3(xb0, yb0, zb), 0.22, 4)
-	_quad_tex(body, "body_right", "body_right_aligned", Vector3(xb1, yb1, -zb), Vector3(xb0, yb1, -zb), Vector3(xb0, yb0, -zb), Vector3(xb1, yb0, -zb), 0.22, 4)
-	# Sekat depan & belakang warna baja solid agar tidak ada tekstur UV melar
-	_quad(body, "bulk_f", mat_bulk, Vector3(xb1, yb1, -zb), Vector3(xb1, yb1, zb), Vector3(xb1, yb0, zb), Vector3(xb1, yb0, -zb))
-	_quad(body, "bulk_r", mat_bulk, Vector3(xb0, yb1, zb), Vector3(xb0, yb1, -zb), Vector3(xb0, yb0, -zb), Vector3(xb0, yb0, zb))
+	var b_by := 0.28; var b_bz := 0.30
+	_add_oct_prism(body, "body_oct", xb0 + 0.02, xb1 - 0.02, yb0 + 0.02, yb1 - 0.02, zb - 0.02, b_by, b_bz, mat_core, mat_bevel, 1.0)
+	_quad_tex(body, "body_top", "body_top", Vector3(xb0, yb1, -zb + b_bz), Vector3(xb1, yb1, -zb + b_bz), Vector3(xb1, yb1, zb - b_bz), Vector3(xb0, yb1, zb - b_bz), 0.22, 5)
+	_quad_tex(body, "body_bottom", "body_bottom", Vector3(xb0, yb0, zb - b_bz), Vector3(xb1, yb0, zb - b_bz), Vector3(xb1, yb0, -zb + b_bz), Vector3(xb0, yb0, -zb + b_bz), 0.22, 3)
+	_quad_tex(body, "body_left", "body_left", Vector3(xb0, yb1 - b_by, zb), Vector3(xb1, yb1 - b_by, zb), Vector3(xb1, yb0 + b_by, zb), Vector3(xb0, yb0 + b_by, zb), 0.22, 4)
+	_quad_tex(body, "body_right", "body_right_aligned", Vector3(xb1, yb1 - b_by, -zb), Vector3(xb0, yb1 - b_by, -zb), Vector3(xb0, yb0 + b_by, -zb), Vector3(xb1, yb0 + b_by, -zb), 0.22, 4)
+	# Sekat depan & belakang dengan pelat bulkhead retro-NASA
+	_quad(body, "bulk_f", mat_bulk_tex, Vector3(xb1, yb1 - 0.04, -zb + 0.08), Vector3(xb1, yb1 - 0.04, zb - 0.08), Vector3(xb1, yb0 + 0.04, zb - 0.08), Vector3(xb1, yb0 + 0.04, -zb + 0.08))
+	_quad(body, "bulk_r", mat_bulk_tex, Vector3(xb0, yb1 - 0.04, zb - 0.08), Vector3(xb0, yb1 - 0.04, -zb + 0.08), Vector3(xb0, yb0 + 0.04, -zb + 0.08), Vector3(xb0, yb0 + 0.04, zb - 0.08))
 
-	# 2. KEPALA / KOKPIT
+	# 2. KEPALA / KOKPIT (segi-8 meruncing + kaca depan miring papercraft)
 	var head := _group(shell, "Head")
 	var xh0 := 3.2; var xh1 := 6.95; var yh0 := 0.22; var yh1 := 2.02; var zh := 2.05
-	_add_core(head, "head_core", Vector3(xh0 - 0.06, yh0 + 0.03, -zh + 0.05), Vector3(xh1 - 0.06, yh1 - 0.03, zh - 0.05), mat_core)
-	_quad_tex(head, "head_top", "head_top", Vector3(xh0, yh1, -zh), Vector3(xh1, yh1, -zh), Vector3(xh1, yh1, zh), Vector3(xh0, yh1, zh), 0.22, 5)
-	_quad_tex(head, "head_bottom", "head_bottom", Vector3(xh0, yh0, zh), Vector3(xh1, yh0, zh), Vector3(xh1, yh0, -zh), Vector3(xh0, yh0, -zh), 0.22, 3)
-	_quad_tex(head, "head_left", "head_left", Vector3(xh0, yh1, zh), Vector3(xh1, yh1, zh), Vector3(xh1, yh0, zh), Vector3(xh0, yh0, zh), 0.22, 4)
-	_quad_tex(head, "head_right", "head_right_aligned", Vector3(xh1, yh1, -zh), Vector3(xh0, yh1, -zh), Vector3(xh0, yh0, -zh), Vector3(xh1, yh0, -zh), 0.22, 4)
-	_quad_tex(head, "head_front", "head_front", Vector3(xh1, yh1, -zh * 0.96), Vector3(xh1, yh1, zh * 0.96), Vector3(xh1, yh0, zh * 0.96), Vector3(xh1, yh0, -zh * 0.96), 0.22, 4)
+	var h_by := 0.36; var h_bz := 0.40; var h_tap := 0.78
+	var h_slope := 0.55
+	var h_yc := (yh0 + yh1) * 0.5
+	var h_xtop := xh1 - h_slope
+	var h_ytop := h_yc + (yh1 - h_yc) * h_tap
+	var h_ybot := h_yc + (yh0 - h_yc) * h_tap
+	_add_oct_prism(head, "head_oct", xh0 - 0.06, h_xtop, yh0 + 0.02, yh1 - 0.02, zh - 0.02, h_by, h_bz, mat_core, mat_bevel, h_tap)
+	_quad_tex(head, "head_top", "head_top", Vector3(xh0, yh1, -zh + h_bz), Vector3(h_xtop, h_ytop, (-zh + h_bz) * h_tap), Vector3(h_xtop, h_ytop, (zh - h_bz) * h_tap), Vector3(xh0, yh1, zh - h_bz), 0.22, 5)
+	_quad_tex(head, "head_bottom", "head_bottom", Vector3(xh0, yh0, zh - h_bz), Vector3(xh1, h_ybot, (zh - h_bz) * h_tap), Vector3(xh1, h_ybot, (-zh + h_bz) * h_tap), Vector3(xh0, yh0, -zh + h_bz), 0.22, 3)
+	_quad_tex(head, "head_left", "head_left", Vector3(xh0, yh1 - h_by, zh), Vector3(h_xtop, h_yc + (yh1 - h_by - h_yc) * h_tap, zh * h_tap), Vector3(xh1, h_yc + (yh0 + h_by - h_yc) * h_tap, zh * h_tap), Vector3(xh0, yh0 + h_by, zh), 0.22, 4)
+	_quad_tex(head, "head_right", "head_right_aligned", Vector3(h_xtop, h_yc + (yh1 - h_by - h_yc) * h_tap, -zh * h_tap), Vector3(xh0, yh1 - h_by, -zh), Vector3(xh0, yh0 + h_by, -zh), Vector3(xh1, h_yc + (yh0 + h_by - h_yc) * h_tap, -zh * h_tap), 0.22, 4)
+	_quad_tex(head, "head_front", "cockpit_oct_front", Vector3(h_xtop + 0.02, h_ytop, -zh * h_tap), Vector3(h_xtop + 0.02, h_ytop, zh * h_tap), Vector3(xh1 + 0.02, h_ybot, zh * h_tap), Vector3(xh1 + 0.02, h_ybot, -zh * h_tap), 0.45, 4)
 
-	# 3. BUNTUT / RUANG MESIN
+	# 3. BUNTUT / RUANG MESIN (segi-8 papercraft)
 	var tail := _group(shell, "Tail")
 	var xt0 := -6.25; var xt1 := -4.2; var yt0 := 0.22; var yt1 := 2.08; var zt := 1.92
-	_add_core(tail, "tail_core", Vector3(xt0 + 0.04, yt0 + 0.03, -zt + 0.05), Vector3(xt1 + 0.06, yt1 - 0.03, zt - 0.05), mat_core)
-	_quad_tex(tail, "tail_top", "tail_top", Vector3(xt0, yt1, -zt), Vector3(xt1, yt1, -zt), Vector3(xt1, yt1, zt), Vector3(xt0, yt1, zt), 0.22, 5)
-	_quad_tex(tail, "tail_bottom", "tail_bottom", Vector3(xt0, yt0, zt), Vector3(xt1, yt0, zt), Vector3(xt1, yt0, -zt), Vector3(xt0, yt0, -zt), 0.22, 3)
-	_quad_tex(tail, "tail_left", "tail_left", Vector3(xt0, yt1, zt), Vector3(xt1, yt1, zt), Vector3(xt1, yt0, zt), Vector3(xt0, yt0, zt), 0.22, 4)
-	_quad_tex(tail, "tail_right", "tail_right_aligned", Vector3(xt1, yt1, -zt), Vector3(xt0, yt1, -zt), Vector3(xt0, yt0, -zt), Vector3(xt1, yt0, -zt), 0.22, 4)
-	_quad_tex(tail, "tail_back", "tail_back", Vector3(xt0, yt1, zt), Vector3(xt0, yt1, -zt), Vector3(xt0, yt0, -zt), Vector3(xt0, yt0, zt), 0.22, 4)
+	var t_by := 0.24; var t_bz := 0.28
+	_add_oct_prism(tail, "tail_oct", xt0 + 0.02, xt1 + 0.06, yt0 + 0.02, yt1 - 0.02, zt - 0.02, t_by, t_bz, mat_core, mat_bevel, 1.0)
+	_quad_tex(tail, "tail_top", "tail_top", Vector3(xt0, yt1, -zt + t_bz), Vector3(xt1, yt1, -zt + t_bz), Vector3(xt1, yt1, zt - t_bz), Vector3(xt0, yt1, zt - t_bz), 0.22, 5)
+	_quad_tex(tail, "tail_bottom", "tail_bottom", Vector3(xt0, yt0, zt - t_bz), Vector3(xt1, yt0, zt - t_bz), Vector3(xt1, yt0, -zt + t_bz), Vector3(xt0, yt0, -zt + t_bz), 0.22, 3)
+	_quad_tex(tail, "tail_left", "tail_left", Vector3(xt0, yt1 - t_by, zt), Vector3(xt1, yt1 - t_by, zt), Vector3(xt1, yt0 + t_by, zt), Vector3(xt0, yt0 + t_by, zt), 0.22, 4)
+	_quad_tex(tail, "tail_right", "tail_right_aligned", Vector3(xt1, yt1 - t_by, -zt), Vector3(xt0, yt1 - t_by, -zt), Vector3(xt0, yt0 + t_by, -zt), Vector3(xt1, yt0 + t_by, -zt), 0.22, 4)
+	_quad_tex(tail, "tail_back", "tail_back", Vector3(xt0, yt1 - 0.04, zt - 0.06), Vector3(xt0, yt1 - 0.04, -zt + 0.06), Vector3(xt0, yt0 + 0.04, -zt + 0.06), Vector3(xt0, yt0 + 0.04, zt - 0.06), 0.22, 4)
 
 	# 4. SAYAP (tanpa slab segitiga wing_edge yang sebelumnya salah posisi!)
 	# Verifikasi orientasi alpha PNG asli (621x307):
@@ -277,10 +319,10 @@ static func build(root: Node3D) -> Node3D:
 		Vector3(w_x0, w_yb, -zr), Vector3(w_x1, w_yb, -zr),
 		Vector3(w_x1, w_yb, -zt_tip), Vector3(w_x0, w_yb, -zt_tip), 0.40, 3)
 
-	# 5. TIGA NOSEL BELAKANG (3D metallic Apollo + ring tembaga + pendaran biru)
-	var thr := _group(shell, "Thrusters")
-	var tz_list := [-1.02, 0.0, 1.02]
-	for i in tz_list.size():
-		_add_apollo_nozzle(thr, i, tz_list[i])
+	# 5. 3 NOSEL ROKET 3D METALLIC DI BUNTUT (menggantikan thruster_side.png)
+	var nozzles := _group(shell, "Nozzles")
+	for i in range(3):
+		var tz := (-1.15 + float(i) * 1.15)
+		_add_apollo_nozzle(nozzles, i, tz)
 
 	return shell
