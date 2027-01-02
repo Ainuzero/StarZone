@@ -94,31 +94,24 @@ static func build(root: Node3D) -> Node3D:
 			_quad(wings, ba, ba, Vector3(-4.2, yb, a), Vector3(-0.1, yb, a), Vector3(-0.1, yb, b), Vector3(-4.2, yb, b), Vector2.ZERO, Vector2.ONE, 0.35)
 			_quad(wings, "wing_le_" + tag, "wing_edge", Vector3(-2.15, yt, -5.18), Vector3(-0.1, yt, a), Vector3(-0.1, yb, a), Vector3(-2.15, yb, -5.18))
 			_quad(wings, "wing_te_" + tag, "wing_edge", Vector3(-4.2, yt, a), Vector3(-3.55, yt, -5.18), Vector3(-3.55, yb, -5.18), Vector3(-4.2, yb, a))
-	# TIGA THRUSTER + CAHAYA
+	# TIGA NOZZEL (potongan asli thruster_side, sejajar sumbu) + cahaya bulat di ujungnya
 	var thr := _group(shell, "Thrusters")
 	for tz in [-0.98, 0.0, 0.98]:
-		var cyl := MeshInstance3D.new()
-		var cm := CylinderMesh.new()
-		cm.top_radius = 0.36 * 0.5; cm.bottom_radius = 0.48 * 0.5; cm.height = 1.65 * SX / U * 0.5; cm.radial_segments = 10
-		cyl.mesh = cm
-		cyl.rotation_degrees = Vector3(0, 0, 90)
-		cyl.position = _w(Vector3(-7.025, GLOW_Y, tz))
-		cyl.material_override = _mat("thruster_side", 0.5)
-		thr.add_child(cyl)
+		var zc: float = tz * SZ / SZ
+		_quad(thr, "nozzle_%s" % str(tz), "thruster_side", Vector3(-7.75, 1.28, tz - 0.34), Vector3(-6.3, 1.28, tz - 0.34), Vector3(-6.3, 0.74, tz + 0.34), Vector3(-7.75, 0.74, tz + 0.34), Vector2.ZERO, Vector2.ONE, 0.5)
 		var glow := MeshInstance3D.new()
 		var qm := QuadMesh.new()
-		qm.size = Vector2(0.56, 0.56)
+		qm.size = Vector2(0.42, 0.42)
 		glow.mesh = qm
-		glow.position = _w(Vector3(-7.89, GLOW_Y, tz))
-		glow.rotation_degrees = Vector3(0, -90, 0)
+		glow.position = _w(Vector3(-7.86, 1.01, tz))
+		glow.rotation_degrees = Vector3(-90, 0, 0)
 		var gm := StandardMaterial3D.new()
-		gm.albedo_color = Color(0.45, 0.85, 1.0, 0.88)
-		gm.emission_enabled = true
-		gm.emission = Color(0.35, 0.85, 1.0)
-		gm.emission_energy_multiplier = 2.4
+		gm.albedo_texture = load("%s/engine_glow.png" % DIR)
+		gm.albedo_color = Color(1, 1, 1, 0.9)
 		gm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		gm.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 		gm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		gm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 		glow.material_override = gm
 		thr.add_child(glow)
 	return shell

@@ -33,6 +33,10 @@ APK uji: https://github.com/Ainuzero/StarZone/releases/download/latest/StarZone-
   Koordinat lokal dari `apollo_starclan_shell_3d.gd`, dipetakan ke denah dengan SX/SZ/YK. Atap `FACETED_ROOF = 1.52`.
   Unshaded. Preview: `docs/preview_kulit_starclan.png`.
   `hd2d_faceted.gd` (versi lama) tidak lagi dipakai.
+- v1.11.1: nozzle thruster dari potongan asli `thruster_side.png` (tiga, sejajar sumbu); cahaya bulat
+  `engine_glow.png` menggantikan kotak biru. Analisis: `docs/analisis_kulit_vs_referensi.png`.
+  Masih belum sesuai referensi: sayap bawah pipih dan melebar ke luar badan (rasio tekstur tidak sama dengan
+  geometri), ujung sayap atas menjorok; kepala sedikit lebih pendek dari ortografis.
 - Sisi bawah sayap masih gelap dan perlu tekstur bawah sendiri; transisi zoom menengah belum dirapikan.
 
 ## Batasan kulit faceted (v1)
