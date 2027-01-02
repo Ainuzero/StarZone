@@ -17,6 +17,8 @@ const SX := 155.0  ## 2044 px / 13.2 satuan panjang
 const SZ := 139.0  ## 764 px / 5.5 satuan lebar badan
 const YK := 3.05
 const Y_LIFT := 0.05
+const USE_V2 := true  ## true = Apollo Paper-Craft V2 (spaceship_skin_v2); false = V1 kit
+const ApolloV2 := preload("res://spaceship_skin_v2/scripts/ApolloPaperCraftV2.gd")
 const LEGACY_FUSELAGE := false  ## true = pakai badan/kepala/buntut lama (poly)
 const DIR := "res://assets/art/ships/apollo_starclan_exterior/parts"
 
@@ -253,6 +255,13 @@ static func _add_apollo_nozzle(parent: Node3D, idx: int, tz: float) -> void:
 ## Bangun seluruh kulit luar Apollo. Mengembalikan Node3D induk; visibility diatur pemanggil.
 static func build(root: Node3D) -> Node3D:
 	var shell := _group(root, "StarClanShell")
+	if USE_V2:
+		# V2 membangun fuselage dan sayap sendiri; nosel tetap dari kode ini.
+		ApolloV2.build(shell)
+		var nz_v2 := _group(shell, "Nozzles")
+		for i in range(3):
+			_add_apollo_nozzle(nz_v2, i, -1.15 + float(i) * 1.15)
+		return shell
 	var mat_core := _mat_col(COL_HULL_CORE)
 	var mat_bev := _mat_tex("hull_bevel_strip", 0.1)
 	var mat_bulk := _mat_tex("bulkhead_armor_plate", 0.1)

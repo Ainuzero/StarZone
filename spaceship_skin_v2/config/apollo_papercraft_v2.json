@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "source_repository": "Ainuzero/StarZone",
+  "source_branch": "main",
+  "source_files": [
+    "assets/ship/parts/parts.json",
+    "scripts/camera/hd2d_starclan.gd",
+    "scripts/camera/hd2d_ship.gd"
+  ],
+  "coordinate_contract": {
+    "U": 32.0,
+    "CX": 1240.0,
+    "CY": 552.0,
+    "OX": 0.35,
+    "SX": 155.0,
+    "SZ": 139.0,
+    "YK": 3.05,
+    "Y_LIFT": 0.05
+  },
+  "inside_rectangles_px": [
+    [
+      218,
+      375,
+      418,
+      371
+    ],
+    [
+      636,
+      170,
+      1179,
+      764
+    ],
+    [
+      1810,
+      368,
+      452,
+      378
+    ]
+  ],
+  "station_half_widths_local": [
+    [
+      -6.6,
+      0.82
+    ],
+    [
+      -6.25,
+      1.38
+    ],
+    [
+      -5.9,
+      1.38
+    ],
+    [
+      -3.72,
+      1.38
+    ],
+    [
+      -3.48,
+      1.7
+    ],
+    [
+      -3.18,
+      2.2
+    ],
+    [
+      -2.78,
+      2.748
+    ],
+    [
+      2.78,
+      2.748
+    ],
+    [
+      3.18,
+      2.2
+    ],
+    [
+      3.48,
+      1.7
+    ],
+    [
+      3.72,
+      1.38
+    ],
+    [
+      6.45,
+      1.38
+    ],
+    [
+      6.85,
+      1.38
+    ],
+    [
+      7.02,
+      1.2
+    ],
+    [
+      7.22,
+      0.72
+    ]
+  ],
+  "notes": "Station profile is an envelope approximation derived from the three interior rectangles and old StarClan dimensions; verify in top orthographic view before production."
+}

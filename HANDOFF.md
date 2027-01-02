@@ -101,3 +101,21 @@ Sumber: `Starship_PaperCraft_SkinKit_Claude.zip`. Ikuti `spaceship_skin/docs/CLA
 1. Tambah lipatan dan chamfer (strip bevel) di sudut dan tepi atap sesuai poin 3 kit.
 2. Pisahkan tekstur per panel dari aset bersih (bukan crop).
 3. Uji di HP pada zoom-out yang sama dengan video sumber.
+
+## Apollo Paper-Craft V2 (v1.16)
+Sumber: `StarZone_Apollo_PaperCraft_V2.zip`. Disalin ke `spaceship_skin_v2/` (script, tekstur, config, docs).
+- `scripts/camera/hd2d_starclan.gd`: `USE_V2 := true`. V2 membangun fuselage dan sayap di dalam `StarClanShell`;
+  nosel dari kode ini tetap dipakai. `USE_V2 := false` kembali ke V1 kit (`spaceship_skin/`), rollback aman.
+- Transform dunia tidak diubah: `CX 1240, CY 552, OX 0.35, SX 155, SZ 139, YK 3.05, Y_LIFT 0.05`.
+- Preview: `docs/preview_papercraft_v2.png` (zoom jauh, menengah, dekat). Semua tes lolos.
+- Diverifikasi: V2 berjalan di Godot 4.8 tanpa error; sayap menyambung ke badan di zoom jauh; denah interior tetap sejajar.
+
+### Belum diverifikasi
+- Garis tepi (`fold_edge_strip`) dan bevel bahu belum dicek dari sudut dekat.
+- Ujung buntut dan moncong masih perlu dicocokkan dengan ortografis (kit: "Nose/engine taper").
+- Belum diuji di HP. Transisi masuk-keluar belum dicek ulang.
+
+### Langkah berikutnya
+1. Top orthographic: bandingkan silhouette dengan tiga rect interior.
+2. Cek pangkal sayap dari sudut miring.
+3. Sesuaikan profil `station_half_widths_local` di config bila perlu, tanpa mengubah layout interior.
